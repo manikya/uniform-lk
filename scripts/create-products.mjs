@@ -16,9 +16,9 @@ import { promisify } from 'node:util';
 import { wcFetch, requireEnv } from './lib.mjs';
 import { ensureCategories } from './create-categories.mjs';
 import { uploadMedia } from './upload-media.mjs';
+import { buildImageIndex, imagePaths, resolveExistingImage } from './image-paths.mjs';
 
 const exec = promisify(execFile);
-const IMAGES_DIR = path.resolve('wp-content/themes/uniform-lk/assets/generated/images');
 
 requireEnv('WP_URL', 'WC_CONSUMER_KEY', 'WC_CONSUMER_SECRET', 'WP_USERNAME', 'WP_APP_PASSWORD');
 
@@ -52,9 +52,11 @@ function buildProductCategories(product, idByName, categoryIds) {
 }
 
 /** Generate image locally if not already present, then return its path. */
-async function ensureImage(product) {
-  const imagePath = path.join(IMAGES_DIR, `${product.image}.webp`);
-  if (await fileExists(imagePath)) return imagePath;
+async function ensureImage(product, index) {
+  const imagePath = imagePaths(product.image, index).webp;
+  if (await resolveExistingImage(product.image, index)) {
+    return imagePaths(product.image, index).webp;
+  }
 
   console.log(`  Generating missing image "${product.image}"...`);
   await exec('node', [
@@ -83,6 +85,7 @@ async function ensureUploaded(imagePath, product) {
 }
 
 try {
+  const index = await buildImageIndex();
   const seed = JSON.parse(await fs.readFile('prompts/product-seed.json', 'utf8'));
 
   console.log('Ensuring categories...');
@@ -106,7 +109,7 @@ try {
       }
 
       console.log(`Creating ${product.sku} — ${product.name}`);
-      const imagePath = await ensureImage(product);
+      const imagePath = await ensureImage(product, index);
       const media = await ensureUploaded(imagePath, product);
 
       const body = {

@@ -6,10 +6,9 @@
 import path from 'node:path';
 import { wcFetch, requireEnv } from './lib.mjs';
 import { uploadMedia } from './upload-media.mjs';
+import { IMAGES_ROOT, imagePaths } from './image-paths.mjs';
 
 requireEnv('WP_URL', 'WC_CONSUMER_KEY', 'WC_CONSUMER_SECRET', 'WP_USERNAME', 'WP_APP_PASSWORD');
-
-const IMAGES_DIR = path.resolve('wp-content/themes/uniform-lk/assets/generated/images');
 
 const CATEGORY_IMAGES = [
   { slug: 'corporate-uniforms', file: 'category-corporate.webp', title: 'Corporate Uniforms' },
@@ -33,7 +32,7 @@ async function main() {
       const category = bySlug.get(entry.slug);
       if (!category) throw new Error(`Category slug "${entry.slug}" not found`);
 
-      const filePath = path.join(IMAGES_DIR, entry.file);
+      const filePath = path.join(IMAGES_ROOT, 'categories', entry.file);
       console.log(`Uploading ${entry.file} for "${category.name}" (id ${category.id})...`);
       const media = await uploadMedia({
         file: filePath,

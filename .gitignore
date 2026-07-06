@@ -8,8 +8,18 @@ node_modules/
 # OS
 .DS_Store
 
+# Runtime data (see data/README.md)
+data/database/*
+!data/database/.gitkeep
+data/wordpress-core/*
+!data/wordpress-core/.gitkeep
+data/backups/*
+!data/backups/.gitkeep
+
 # WordPress runtime
-wp-content/uploads/
+wp-content/uploads/*
+!wp-content/uploads/customer-logos/
+!wp-content/uploads/customer-logos/.gitkeep
 wp-content/upgrade/
 wp-content/plugins/
 !wp-content/plugins/index.php

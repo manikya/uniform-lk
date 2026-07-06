@@ -12,8 +12,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import sharp from 'sharp';
 import { parseArgs } from './lib.mjs';
-
-const OUT_DIR = path.resolve('wp-content/themes/uniform-lk/assets/generated/images');
+import { buildImageIndex, imagePaths } from './image-paths.mjs';
 
 const args = parseArgs();
 
@@ -160,7 +159,9 @@ async function generate() {
 }
 
 try {
-  await fs.mkdir(OUT_DIR, { recursive: true });
+  const index = await buildImageIndex();
+  const paths = imagePaths(name, index);
+  await fs.mkdir(paths.dir, { recursive: true });
   const modelLabel = provider === 'google' ? googleModelId() : imageModel;
   console.log(`Generating "${name}" (${ratio}, ${resolution}) via ${provider} / ${modelLabel}...`);
 
@@ -168,8 +169,8 @@ try {
   const webp = await sharp(raw).webp({ quality: 88 }).toBuffer();
   const info = await sharp(webp).metadata();
 
-  const filePath = path.join(OUT_DIR, `${name}.webp`);
-  const metaPath = path.join(OUT_DIR, `${name}.json`);
+  const filePath = paths.webp;
+  const metaPath = paths.json;
 
   await fs.writeFile(filePath, webp);
   await fs.writeFile(

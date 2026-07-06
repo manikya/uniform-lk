@@ -6,9 +6,9 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
+import { buildImageIndex, imagePaths, resolveExistingImage } from './image-paths.mjs';
 
 const exec = promisify(execFile);
-const IMAGES_DIR = path.resolve('wp-content/themes/uniform-lk/assets/generated/images');
 const CONCURRENCY = 3;
 const MAX_RETRIES = 3;
 const MIN_BYTES = 20 * 1024;
@@ -21,18 +21,20 @@ const EXISTING_SKUS = new Set([
 
 const onlyNew = process.argv.includes('--only-new');
 
-async function fileOk(imageName) {
+async function fileOk(imageName, index) {
+  const resolved = await resolveExistingImage(imageName, index);
+  if (!resolved) return false;
   try {
-    const stat = await fs.stat(path.join(IMAGES_DIR, `${imageName}.webp`));
+    const stat = await fs.stat(resolved);
     return stat.size >= MIN_BYTES;
   } catch {
     return false;
   }
 }
 
-async function generateOne(product, attempt = 1) {
+async function generateOne(product, index, attempt = 1) {
   const { image, image_prompt: prompt } = product;
-  if (await fileOk(image)) {
+  if (await fileOk(image, index)) {
     console.log(`  = ${image} already exists`);
     return { image, ok: true, skipped: true };
   }
@@ -45,13 +47,13 @@ async function generateOne(product, attempt = 1) {
       '--resolution=2K',
       `--prompt=${prompt}`,
     ], { maxBuffer: 20 * 1024 * 1024 });
-    if (!(await fileOk(image))) throw new Error('file missing or too small after generation');
-    console.log(`  ✓ ${image}`);
+    if (!(await fileOk(image, index))) throw new Error('file missing or too small after generation');
+    console.log(`  ✓ ${imagePaths(image, index).webp}`);
     return { image, ok: true, skipped: false };
   } catch (err) {
     if (attempt < MAX_RETRIES) {
       console.warn(`  ! ${image} failed: ${err.message} — retrying`);
-      return generateOne(product, attempt + 1);
+      return generateOne(product, index, attempt + 1);
     }
     console.error(`  ✗ ${image} failed after ${MAX_RETRIES} attempts: ${err.message}`);
     return { image, ok: false, error: err.message };
@@ -71,13 +73,14 @@ async function runPool(items, worker) {
   return results;
 }
 
+const index = await buildImageIndex();
 const seed = JSON.parse(await fs.readFile('prompts/product-seed.json', 'utf8'));
 const products = onlyNew
   ? seed.products.filter((p) => !EXISTING_SKUS.has(p.sku))
   : seed.products;
 
 console.log(`Generating images for ${products.length} products (concurrency ${CONCURRENCY})...`);
-const results = await runPool(products, generateOne);
+const results = await runPool(products, (product) => generateOne(product, index));
 
 const ok = results.filter((r) => r.ok);
 const failed = results.filter((r) => !r.ok);

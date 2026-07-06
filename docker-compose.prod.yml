@@ -1,0 +1,19 @@
+# Production overrides — use with:
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d
+#
+# WordPress binds localhost only; nginx on the host terminates TLS.
+
+services:
+  wordpress:
+    ports: !override
+      - "127.0.0.1:8091:80"
+    environment:
+      WORDPRESS_DEBUG: "0"
+      WORDPRESS_CONFIG_EXTRA: |
+        define('WP_HOME', 'https://uniformlk.capricon.lk');
+        define('WP_SITEURL', 'https://uniformlk.capricon.lk');
+        define('WP_ENVIRONMENT_TYPE', 'production');
+
+  phpmyadmin:
+    ports: !override
+      - "127.0.0.1:8083:80"

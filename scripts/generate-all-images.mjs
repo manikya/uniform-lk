@@ -9,14 +9,15 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
+import { buildImageIndex, imagePaths } from './image-paths.mjs';
 
 const exec = promisify(execFile);
-const OUT_DIR = path.resolve('wp-content/themes/uniform-lk/assets/generated/images');
 
 async function exists(p) {
   try { await fs.access(p); return true; } catch { return false; }
 }
 
+const index = await buildImageIndex();
 const jobs = [];
 
 const site = JSON.parse(await fs.readFile('prompts/image-prompts.json', 'utf8'));
@@ -39,7 +40,7 @@ for (const p of seed.products) {
 
 let ok = 0, skipped = 0, failed = 0;
 for (const job of jobs) {
-  const file = path.join(OUT_DIR, `${job.name}.webp`);
+  const file = imagePaths(job.name, index).webp;
   if (await exists(file)) { skipped++; console.log(`= skip ${job.name}`); continue; }
   const args = [
     'scripts/generate-image.mjs',

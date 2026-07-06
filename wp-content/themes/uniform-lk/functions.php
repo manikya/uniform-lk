@@ -5,7 +5,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'UNIFORM_LK_VERSION', '1.3.0' );
+define( 'UNIFORM_LK_VERSION', '1.3.1' );
 
 /**
  * Theme supports and editor styles.
@@ -65,13 +65,42 @@ add_action(
 			return;
 		}
 
-		$hero = get_theme_file_uri( 'assets/generated/images/homepage-hero.webp' );
+		$hero = get_theme_file_uri( 'assets/generated/images/site/homepage-hero.webp' );
 		printf(
 			'<link rel="preload" as="image" href="%s" fetchpriority="high">' . "\n",
 			esc_url( $hero )
 		);
 	},
 	1
+);
+
+/**
+ * Theme favicon (red U logo on navy).
+ */
+add_action(
+	'wp_head',
+	function () {
+		$base = get_theme_file_uri( 'assets/images/favicon' );
+		$tags = array(
+			array( 'rel' => 'icon', 'type' => 'image/png', 'sizes' => '32x32', 'href' => $base . '/favicon-32x32.png' ),
+			array( 'rel' => 'icon', 'type' => 'image/png', 'sizes' => '16x16', 'href' => $base . '/favicon-16x16.png' ),
+			array( 'rel' => 'apple-touch-icon', 'sizes' => '180x180', 'href' => $base . '/apple-touch-icon.png' ),
+		);
+
+		foreach ( $tags as $tag ) {
+			$href = $tag['href'];
+			unset( $tag['href'] );
+			$attrs = '';
+			foreach ( $tag as $key => $value ) {
+				if ( '' === $value ) {
+					continue;
+				}
+				$attrs .= sprintf( ' %s="%s"', esc_attr( $key ), esc_attr( $value ) );
+			}
+			printf( '<link%s href="%s">' . "\n", $attrs, esc_url( $href ) );
+		}
+	},
+	2
 );
 
 /**
@@ -280,7 +309,7 @@ function uniform_lk_social_image_url(): string {
 		}
 	}
 
-	return get_theme_file_uri( 'assets/generated/images/homepage-hero.webp' );
+	return get_theme_file_uri( 'assets/generated/images/site/homepage-hero.webp' );
 }
 
 /**
@@ -389,7 +418,7 @@ add_action(
 		$availability = $product->is_in_stock() ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock';
 		$image        = wp_get_attachment_image_url( $product->get_image_id(), 'large' );
 		if ( ! $image ) {
-			$image = get_theme_file_uri( 'assets/generated/images/homepage-hero.webp' );
+			$image = get_theme_file_uri( 'assets/generated/images/site/homepage-hero.webp' );
 		}
 
 		$schema = array(
@@ -531,7 +560,7 @@ add_action(
 
 		$image = get_the_post_thumbnail_url( $post_id, 'large' );
 		if ( ! $image ) {
-			$image = get_theme_file_uri( 'assets/generated/images/about-team.webp' );
+			$image = get_theme_file_uri( 'assets/generated/images/site/about-team.webp' );
 		}
 
 		uniform_lk_print_json_ld(

@@ -10,9 +10,9 @@ import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { wcFetch, requireEnv } from './lib.mjs';
 import { uploadMedia } from './upload-media.mjs';
+import { buildImageIndex, colorSlug, imagePaths, resolveExistingImage } from './image-paths.mjs';
 
 const exec = promisify(execFile);
-const IMAGES_DIR = path.resolve('wp-content/themes/uniform-lk/assets/generated/images');
 const CONCURRENCY = process.env.GOOGLE_API_KEY || process.env.GEMINI_API_KEY ? 1 : 2;
 const GENERATION_DELAY_MS = process.env.GOOGLE_API_KEY || process.env.GEMINI_API_KEY ? 8000 : 0;
 const MAX_RETRIES = 3;
@@ -33,10 +33,6 @@ function parseArgs() {
   return args;
 }
 
-function colorSlug(name) {
-  return name.toLowerCase().trim().replace(/\s+/g, '-');
-}
-
 function promptForColor(basePrompt, colorName) {
   const lower = colorName.toLowerCase();
   if (COLOR_PATTERN.test(basePrompt)) {
@@ -46,17 +42,19 @@ function promptForColor(basePrompt, colorName) {
   return `${basePrompt.replace(/\.\s*$/, '')}, garment color is ${colorName}.`;
 }
 
-async function fileOk(imageName) {
+async function fileOk(imageName, index) {
+  const resolved = await resolveExistingImage(imageName, index);
+  if (!resolved) return false;
   try {
-    const stat = await fs.stat(path.join(IMAGES_DIR, `${imageName}.webp`));
+    const stat = await fs.stat(resolved);
     return stat.size >= MIN_BYTES;
   } catch {
     return false;
   }
 }
 
-async function generateOne(imageName, prompt, attempt = 1) {
-  if (await fileOk(imageName)) {
+async function generateOne(imageName, prompt, index, attempt = 1) {
+  if (await fileOk(imageName, index)) {
     return { ok: true, skipped: true };
   }
   try {
@@ -67,11 +65,11 @@ async function generateOne(imageName, prompt, attempt = 1) {
       '--resolution=2K',
       `--prompt=${prompt}`,
     ], { maxBuffer: 20 * 1024 * 1024 });
-    if (!(await fileOk(imageName))) throw new Error('file missing or too small');
+    if (!(await fileOk(imageName, index))) throw new Error('file missing or too small');
     return { ok: true, skipped: false };
   } catch (err) {
     if (attempt < MAX_RETRIES) {
-      return generateOne(imageName, prompt, attempt + 1);
+      return generateOne(imageName, prompt, index, attempt + 1);
     }
     return { ok: false, error: err.message };
   }
@@ -116,6 +114,7 @@ async function runPool(items, worker) {
 }
 
 const args = parseArgs();
+const index = await buildImageIndex();
 const seed = JSON.parse(await fs.readFile('prompts/product-seed.json', 'utf8'));
 let products = seed.products.filter((p) => Array.isArray(p.colors) && p.colors.length > 0);
 if (args.sku) products = products.filter((p) => p.sku === args.sku);
@@ -156,7 +155,7 @@ for (const product of products) {
       continue;
     }
 
-    const result = await generateOne(imageName, prompt);
+    const result = await generateOne(imageName, prompt, index);
     if (GENERATION_DELAY_MS > 0) {
       await new Promise((resolve) => setTimeout(resolve, GENERATION_DELAY_MS));
     }
@@ -166,7 +165,7 @@ for (const product of products) {
       continue;
     }
 
-    const imagePath = path.join(IMAGES_DIR, `${imageName}.webp`);
+    const imagePath = imagePaths(imageName, index).webp;
     if (!uploadCache.has(imagePath)) {
       uploadCache.set(
         imagePath,

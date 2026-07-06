@@ -3,20 +3,18 @@
  *
  * Usage: node scripts/create-blog-posts.mjs
  */
-import path from 'node:path';
 import { wpFetch, requireEnv } from './lib.mjs';
 import { uploadMedia } from './upload-media.mjs';
+import { imagePaths } from './image-paths.mjs';
 
 requireEnv('WP_URL', 'WP_USERNAME', 'WP_APP_PASSWORD');
-
-const IMAGES_DIR = path.resolve('wp-content/themes/uniform-lk/assets/generated/images');
 
 const POSTS = [
   {
     slug: 'tax-benefits-branded-uniforms-sri-lanka',
     title: 'The Hidden ROI: Tax Benefits of Providing Branded Uniforms in Sri Lanka',
     excerpt: 'How branded uniforms can reduce your tax bill in Sri Lanka — from 100% deductible business expenses to avoiding taxable clothing allowances for staff.',
-    image: 'category-corporate.webp',
+    image: 'category-corporate',
     imageAlt: 'Corporate team in branded uniforms, Sri Lanka',
     content: `<!-- wp:paragraph -->
 <p>When HR managers budget for uniforms, they usually think about cost per garment. What gets overlooked is the tax side — and in Sri Lanka, the difference between providing uniforms and paying a cash clothing allowance can be significant for both the company and the employee.</p>
@@ -90,7 +88,7 @@ const POSTS = [
     slug: 'corporate-uniform-fabrics-gsm-blends-sri-lanka',
     title: 'Corporate Uniform Fabrics: GSM, Blends and Climate Control in Sri Lanka',
     excerpt: 'A practical guide to GSM weights, fabric blends and wash care for corporate uniforms — tailored to Sri Lanka\'s tropical climate and air-conditioned offices.',
-    image: 'category-corporate.webp',
+    image: 'category-corporate',
     imageAlt: 'Corporate uniform fabric guide for Sri Lanka',
     content: `<!-- wp:paragraph -->
 <p>Choosing the right fabric for corporate uniforms is not just about how a shirt looks on day one. In Sri Lanka, it determines whether your team stays comfortable through a Kandy afternoon or a back-to-back meeting schedule in a Colombo high-rise. Understanding GSM, fibre blends and wash care will save you from uniforms that look sharp in the sample but fail after ten laundry cycles.</p>
@@ -180,7 +178,7 @@ const POSTS = [
     slug: 'perfect-uniform-fit-for-your-team',
     title: 'How to Get the Perfect Uniform Fit for Your Whole Team',
     excerpt: 'Measuring tips, international sizing standards and sampling advice to get the right uniform fit for every member of your Sri Lankan team.',
-    image: 'bulk-order-banner.webp',
+    image: 'bulk-order-banner',
     imageAlt: 'Team uniform fitting and bulk order sampling',
     content: `<!-- wp:paragraph -->
 <p>A uniform programme fails quietly when the fit is wrong. The shirt that pulls at the shoulders. The trouser waist that sits too low. Staff stop wearing the uniform properly, appearance standards slip, and HR ends up managing complaints instead of running the programme. Getting the fit right from the start — especially for bulk orders — is one of the highest-return investments you can make.</p>
@@ -278,7 +276,7 @@ const POSTS = [
     slug: 'quality-uniforms-strengthen-your-brand',
     title: '5 Ways Quality Uniforms Strengthen Your Brand',
     excerpt: 'From first impressions to employee retention — five practical ways professional uniforms build brand trust for Sri Lankan businesses.',
-    image: 'category-hotel.webp',
+    image: 'category-hotel',
     imageAlt: 'Professional hotel staff in quality uniforms, Sri Lanka',
     content: `<!-- wp:paragraph -->
 <p>A uniform is not a cost centre. It is one of the most visible brand investments a company makes — seen by every customer, every day, in every location. For Sri Lankan businesses competing on service quality, the difference between a sharp, well-fitted uniform and a generic polo bought in bulk from the nearest textile shop is the difference between looking established and looking improvised.</p>
@@ -387,7 +385,7 @@ async function main() {
       continue;
     }
 
-    const imagePath = path.join(IMAGES_DIR, post.image);
+    const imagePath = imagePaths(post.image).webp;
     let mediaId;
     if (!uploadCache.has(post.image)) {
       console.log(`  Uploading featured image ${post.image}...`);

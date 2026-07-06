@@ -1,16 +1,17 @@
 # Uniform.lk — local WordPress stack
 #
-# PERSISTENCE (survives `docker compose restart` and `docker compose down`):
-#   • Database (products, orders, settings) → volume lanka_uniform_db_data
-#   • WordPress core + wp-config + .htaccess  → volume lanka_uniform_wp_core
-#   • Themes, plugins, media uploads           → ./wp-content on your machine
+# PERSISTENCE (all on disk under this project):
+#   • Database          → ./data/database
+#   • WordPress core    → ./data/wordpress-core
+#   • Themes/plugins/media → ./wp-content
 #
-# Safe restart:  docker compose restart
-# Safe stop/start: docker compose down && docker compose up -d
+# First-time setup:  npm run setup:data
+# Safe restart:     docker compose restart
+# Safe stop/start:  docker compose down && docker compose up -d
 #
-# ⚠ Do NOT run: docker compose down -v   (the -v flag deletes DB + core volumes)
+# ⚠ Do NOT delete ./data/database or ./data/wordpress-core
 #
-# Ports (chosen to not clash with ravestore.lk which uses 8090/8081):
+# Ports (chosen not to clash with ravestore.lk which uses 8090/8081):
 #   WordPress  → http://localhost:8091
 #   phpMyAdmin → http://localhost:8082
 
@@ -27,7 +28,7 @@ services:
       MYSQL_PASSWORD: wordpress
       MYSQL_ROOT_PASSWORD: root
     volumes:
-      - db_data:/var/lib/mysql
+      - ./data/database:/var/lib/mysql
     healthcheck:
       test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
       interval: 10s
@@ -51,8 +52,7 @@ services:
       WORDPRESS_DB_PASSWORD: wordpress
       WORDPRESS_DEBUG: "1"
     volumes:
-      - wp_core:/var/www/html
-      # Local folder: themes, plugins, uploads survive container rebuilds
+      - ./data/wordpress-core:/var/www/html
       - ./wp-content:/var/www/html/wp-content
 
   wpcli:
@@ -69,7 +69,7 @@ services:
       WORDPRESS_DB_USER: wordpress
       WORDPRESS_DB_PASSWORD: wordpress
     volumes:
-      - wp_core:/var/www/html
+      - ./data/wordpress-core:/var/www/html
       - ./wp-content:/var/www/html/wp-content
     user: "33:33"
 
@@ -86,11 +86,3 @@ services:
       PMA_HOST: db
       PMA_USER: root
       PMA_PASSWORD: root
-
-volumes:
-  db_data:
-    name: lanka_uniform_db_data
-    external: true
-  wp_core:
-    name: lanka_uniform_wp_core
-    external: true

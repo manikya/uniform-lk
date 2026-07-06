@@ -16,7 +16,7 @@ const PAGES = [
 <!-- /wp:paragraph -->
 
 <!-- wp:image {"sizeSlug":"large","linkDestination":"none"} -->
-<figure class="wp-block-image size-large"><img src="/wp-content/themes/uniform-lk/assets/generated/images/about-team.webp" alt="Uniform.lk production team in Sri Lanka"/></figure>
+<figure class="wp-block-image size-large"><img src="/wp-content/themes/uniform-lk/assets/generated/images/site/about-team.webp" alt="Uniform.lk production team in Sri Lanka"/></figure>
 <!-- /wp:image -->
 
 <!-- wp:heading -->

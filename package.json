@@ -14,7 +14,12 @@
     "docker:up": "docker compose up -d",
     "docker:down": "docker compose down",
     "docker:restart": "docker compose restart",
-    "docker:logs": "docker compose logs -f wordpress"
+    "docker:logs": "docker compose logs -f wordpress",
+    "setup:data": "node scripts/setup-data-dirs.mjs",
+    "backup:data": "node scripts/backup-data.mjs",
+    "organize:images": "node scripts/organize-product-images.mjs",
+    "build:favicon": "node scripts/build-favicon.mjs",
+    "deploy": "bash scripts/deploy.sh"
   },
   "dependencies": {
     "dotenv": "^16.4.5",
