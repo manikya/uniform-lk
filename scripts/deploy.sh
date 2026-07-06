@@ -47,7 +47,10 @@ fi
 echo "==> Updating WordPress URLs"
 \${COMPOSE} run --rm wpcli wp option update home "https://\${DOMAIN}" --allow-root --quiet || true
 \${COMPOSE} run --rm wpcli wp option update siteurl "https://\${DOMAIN}" --allow-root --quiet || true
-\${COMPOSE} run --rm wpcli wp search-replace 'http://localhost:8091' "https://\${DOMAIN}" --all-tables --skip-columns=guid --allow-root --quiet || true
+\${COMPOSE} run --rm wpcli wp search-replace 'http://localhost:8091' "https://\${DOMAIN}" --all-tables --allow-root --quiet || true
+\${COMPOSE} run --rm wpcli wp search-replace 'assets/generated/images/about-team.webp' 'assets/generated/images/site/about-team.webp' --all-tables --allow-root --quiet || true
+\${COMPOSE} run --rm wpcli wp search-replace 'assets/generated/images/homepage-hero.webp' 'assets/generated/images/site/homepage-hero.webp' --all-tables --allow-root --quiet || true
+\${COMPOSE} run --rm wpcli wp search-replace 'assets/generated/images/bulk-order-banner.webp' 'assets/generated/images/site/bulk-order-banner.webp' --all-tables --allow-root --quiet || true
 \${COMPOSE} run --rm wpcli wp rewrite flush --hard --allow-root --quiet || true
 \${COMPOSE} run --rm wpcli wp cache flush --allow-root --quiet || true
 
