@@ -5,7 +5,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'UNIFORM_LK_VERSION', '1.3.1' );
+define( 'UNIFORM_LK_VERSION', '1.3.6' );
 
 /**
  * Theme supports and editor styles.
@@ -108,6 +108,17 @@ add_action(
  */
 add_filter( 'loop_shop_columns', fn() => 4 );
 add_filter( 'loop_shop_per_page', fn() => 12 );
+
+/**
+ * Hide product reviews on single product pages.
+ */
+add_filter( 'woocommerce_product_tabs', function ( $tabs ) {
+	unset( $tabs['reviews'] );
+	return $tabs;
+}, 98 );
+
+remove_action( 'woocommerce_single_product_summary', 'woocommerce_template_single_rating', 10 );
+add_filter( 'woocommerce_product_review_enabled', '__return_false' );
 
 remove_action( 'woocommerce_before_shop_loop_item', 'woocommerce_show_product_loop_sale_flash', 9 );
 remove_action( 'woocommerce_before_shop_loop_item_title', 'woocommerce_show_product_loop_sale_flash', 10 );
@@ -690,19 +701,172 @@ function uniform_lk_handle_logo_upload( string $file_key ) {
 }
 
 /**
+ * Logo placement options for apparel (shirts, tunics, etc.).
+ *
+ * @return array<string, string>
+ */
+function uniform_lk_apparel_logo_placements(): array {
+	return array(
+		'left_chest'  => __( 'Left chest', 'uniform-lk' ),
+		'right_chest' => __( 'Right chest', 'uniform-lk' ),
+		'sleeve'      => __( 'Sleeve', 'uniform-lk' ),
+		'back'        => __( 'Back', 'uniform-lk' ),
+	);
+}
+
+/**
+ * Logo placement options for towels and linens.
+ *
+ * @return array<string, string>
+ */
+function uniform_lk_towel_logo_placements(): array {
+	return array(
+		'corner_embroidery' => __( 'Corner embroidery', 'uniform-lk' ),
+		'border_band'       => __( 'Border / band embroidery', 'uniform-lk' ),
+		'centre_monogram'   => __( 'Centre monogram', 'uniform-lk' ),
+		'end_strip'         => __( 'End strip branding', 'uniform-lk' ),
+	);
+}
+
+/**
+ * Whether the product belongs to the spa-towels category.
+ *
+ * @param WC_Product|null $product Product.
+ */
+function uniform_lk_is_towel_product( ?WC_Product $product = null ): bool {
+	$product = $product ?? wc_get_product();
+	if ( ! $product ) {
+		return false;
+	}
+
+	return has_term( 'spa-towels', 'product_cat', $product->get_id() );
+}
+
+/**
+ * Product category slugs that use trouser logo placements.
+ *
+ * @return string[]
+ */
+function uniform_lk_trouser_category_slugs(): array {
+	return array(
+		'corporate-trousers',
+		'chef-trousers',
+		'housekeeping-waiter-trousers',
+		'nurse-ward-trousers',
+		'spa-trousers',
+		'work-trousers',
+		'security-trousers',
+		'school-trousers-skirts',
+	);
+}
+
+/**
+ * Logo placement options for trousers and skirts.
+ *
+ * @return array<string, string>
+ */
+function uniform_lk_trouser_logo_placements(): array {
+	return array(
+		'hip_pocket'    => __( 'Hip pocket', 'uniform-lk' ),
+		'back_pocket'   => __( 'Back pocket', 'uniform-lk' ),
+		'side_stripe'   => __( 'Side stripe', 'uniform-lk' ),
+		'waistband'     => __( 'Waistband label', 'uniform-lk' ),
+		'thigh_patch'   => __( 'Thigh patch', 'uniform-lk' ),
+	);
+}
+
+/**
+ * Whether the product belongs to a trousers subcategory.
+ *
+ * @param WC_Product|null $product Product.
+ */
+function uniform_lk_is_trouser_product( ?WC_Product $product = null ): bool {
+	$product = $product ?? wc_get_product();
+	if ( ! $product ) {
+		return false;
+	}
+
+	return has_term( uniform_lk_trouser_category_slugs(), 'product_cat', $product->get_id() );
+}
+
+/**
+ * Logo product type slug for UI and defaults.
+ *
+ * @param WC_Product|null $product Product.
+ */
+function uniform_lk_logo_product_type( ?WC_Product $product = null ): string {
+	if ( uniform_lk_is_towel_product( $product ) ) {
+		return 'towel';
+	}
+
+	if ( uniform_lk_is_trouser_product( $product ) ) {
+		return 'trouser';
+	}
+
+	return 'apparel';
+}
+
+/**
+ * Default logo placement key for a product type.
+ *
+ * @param WC_Product|null $product Product.
+ */
+function uniform_lk_logo_default_placement( ?WC_Product $product = null ): string {
+	$defaults = array(
+		'towel'   => 'corner_embroidery',
+		'trouser' => 'hip_pocket',
+		'apparel' => 'left_chest',
+	);
+
+	$type = uniform_lk_logo_product_type( $product );
+
+	return $defaults[ $type ] ?? 'left_chest';
+}
+
+/**
+ * Helper text under the placement selector.
+ *
+ * @param WC_Product|null $product Product.
+ */
+function uniform_lk_logo_placement_hint( ?WC_Product $product = null ): string {
+	switch ( uniform_lk_logo_product_type( $product ) ) {
+		case 'towel':
+			return __( 'Typical for towels: corner embroidery or a woven border band.', 'uniform-lk' );
+		case 'trouser':
+			return __( 'Typical for trousers: hip pocket, back pocket, or a side stripe.', 'uniform-lk' );
+		default:
+			return __( 'Typical for shirts and tunics: left chest or sleeve.', 'uniform-lk' );
+	}
+}
+
+/**
+ * Logo placement choices for the current (or given) product.
+ *
+ * @param WC_Product|null $product Product.
+ * @return array<string, string>
+ */
+function uniform_lk_logo_placements_for_product( ?WC_Product $product = null ): array {
+	if ( uniform_lk_is_towel_product( $product ) ) {
+		return uniform_lk_towel_logo_placements();
+	}
+
+	if ( uniform_lk_is_trouser_product( $product ) ) {
+		return uniform_lk_trouser_logo_placements();
+	}
+
+	return uniform_lk_apparel_logo_placements();
+}
+
+/**
  * Company logo upload fields on single product add-to-cart form.
  */
 add_action(
 	'woocommerce_before_add_to_cart_button',
 	function () {
-		$placements = array(
-			'left_chest'  => __( 'Left Chest', 'uniform-lk' ),
-			'right_chest' => __( 'Right Chest', 'uniform-lk' ),
-			'sleeve'      => __( 'Sleeve', 'uniform-lk' ),
-			'back'        => __( 'Back', 'uniform-lk' ),
-		);
+		$placements = uniform_lk_logo_placements_for_product();
+		$type       = uniform_lk_logo_product_type();
 		?>
-		<div class="ul-logo-upload" id="ul-logo-upload">
+		<div class="ul-logo-upload" id="ul-logo-upload" data-product-type="<?php echo esc_attr( $type ); ?>">
 			<div class="ul-logo-upload__head">
 				<h3><?php esc_html_e( 'Add your company logo', 'uniform-lk' ); ?></h3>
 				<span class="ul-logo-upload__tag"><?php esc_html_e( 'Optional', 'uniform-lk' ); ?></span>
@@ -724,6 +888,7 @@ add_action(
 							<option value="<?php echo esc_attr( $value ); ?>"><?php echo esc_html( $label ); ?></option>
 						<?php endforeach; ?>
 					</select>
+					<span class="ul-logo-upload__hint"><?php echo esc_html( uniform_lk_logo_placement_hint() ); ?></span>
 				</p>
 				<p class="ul-logo-upload__field">
 					<label for="uniform_logo_notes"><?php esc_html_e( 'Notes', 'uniform-lk' ); ?></label>
@@ -1078,15 +1243,11 @@ function uniform_lk_logo_cart_item_data_from_post(): array {
 		return $cached;
 	}
 
-	$placements = array(
-		'left_chest'  => __( 'Left Chest', 'uniform-lk' ),
-		'right_chest' => __( 'Right Chest', 'uniform-lk' ),
-		'sleeve'      => __( 'Sleeve', 'uniform-lk' ),
-		'back'        => __( 'Back', 'uniform-lk' ),
-	);
+	$placements = uniform_lk_logo_placements_for_product();
+	$default    = uniform_lk_logo_default_placement();
 
-	$placement_key = isset( $_POST['uniform_logo_placement'] ) ? sanitize_key( wp_unslash( $_POST['uniform_logo_placement'] ) ) : 'left_chest'; // phpcs:ignore WordPress.Security.NonceVerification.Missing
-	$placement     = $placements[ $placement_key ] ?? $placements['left_chest'];
+	$placement_key = isset( $_POST['uniform_logo_placement'] ) ? sanitize_key( wp_unslash( $_POST['uniform_logo_placement'] ) ) : $default; // phpcs:ignore WordPress.Security.NonceVerification.Missing
+	$placement     = $placements[ $placement_key ] ?? $placements[ $default ];
 	$notes         = isset( $_POST['uniform_logo_notes'] ) ? sanitize_text_field( wp_unslash( $_POST['uniform_logo_notes'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing
 
 	$upload = uniform_lk_handle_logo_upload( 'uniform_logo_file' );
@@ -1354,6 +1515,7 @@ function uniform_lk_variable_add_to_cart(): void {
 								value="0"
 								min="0"
 								step="1"
+								size="2"
 								inputmode="numeric"
 								aria-label="<?php echo esc_attr( sprintf( __( 'Quantity for size %s', 'uniform-lk' ), $label ) ); ?>"
 							>
