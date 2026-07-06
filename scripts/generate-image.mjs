@@ -1,32 +1,42 @@
 /**
- * Generates an original still image via the OpenRouter image API and saves it
+ * Generates an original still image via Google Gemini or OpenRouter and saves it
  * as .webp with sidecar .json metadata into the theme's generated assets folder.
  *
+ * Prefers GOOGLE_API_KEY (direct Gemini API) when set; falls back to OpenRouter.
+ *
  * Usage:
- *   npm run gen:image -- --name=homepage-hero --ratio=16:9 --resolution=2K --seed=1001 --prompt="..."
+ *   node scripts/generate-image.mjs --name=homepage-hero --ratio=16:9 --resolution=2K --seed=1001 --prompt="..."
  */
 import 'dotenv/config';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import sharp from 'sharp';
-import { parseArgs, requireEnv } from './lib.mjs';
+import { parseArgs } from './lib.mjs';
 
 const OUT_DIR = path.resolve('wp-content/themes/uniform-lk/assets/generated/images');
 
-const { OPENROUTER_API_KEY, IMAGE_MODEL } = requireEnv('OPENROUTER_API_KEY', 'IMAGE_MODEL');
 const args = parseArgs();
 
 if (!args.name || !args.prompt) {
-  console.error('Usage: npm run gen:image -- --name=<slug> --prompt="..." [--ratio=16:9] [--resolution=2K] [--seed=123]');
+  console.error('Usage: node scripts/generate-image.mjs --name=<slug> --prompt="..." [--ratio=16:9] [--resolution=2K] [--seed=123]');
   process.exit(1);
 }
 
+const googleApiKey = process.env.GOOGLE_API_KEY || process.env.GEMINI_API_KEY;
+const openRouterApiKey = process.env.OPENROUTER_API_KEY;
+const imageModel = process.env.IMAGE_MODEL || 'gemini-3.1-flash-image';
+
+if (!googleApiKey && !openRouterApiKey) {
+  console.error('Missing image API credentials. Set GOOGLE_API_KEY or OPENROUTER_API_KEY in .env');
+  process.exit(1);
+}
+
+const provider = googleApiKey ? 'google' : 'openrouter';
 const name = String(args.name).toLowerCase().replace(/[^a-z0-9-]+/g, '-');
 const ratio = args.ratio || '1:1';
 const resolution = args.resolution || '2K';
 const seed = args.seed !== undefined ? Number(args.seed) : undefined;
 
-// Safety: keep every generated asset original.
 const banned = /logo|watermark|trademark|uniformbucket/i;
 if (banned.test(args.prompt) && !/no logos?|no watermark/i.test(args.prompt)) {
   console.error('Prompt appears to request logos/watermarks/brand marks. Refusing to generate.');
@@ -37,9 +47,68 @@ const fullPrompt =
   `${args.prompt.trim()} ` +
   `Aspect ratio ${ratio}, ${resolution} resolution, photorealistic, no logos, no readable text, no watermarks, no brand marks.`;
 
-async function generate() {
+function googleModelId() {
+  return imageModel.replace(/^google\//, '').replace(/-preview$/, '') || 'gemini-3.1-flash-image';
+}
+
+function extractInlineImageBuffer(candidate) {
+  const parts = candidate?.content?.parts || [];
+  for (const part of parts) {
+    const inline = part.inlineData || part.inline_data;
+    if (inline?.data) {
+      return Buffer.from(inline.data, 'base64');
+    }
+  }
+  return null;
+}
+
+async function generateViaGoogle(attempt = 1) {
+  const model = googleModelId();
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
+
   const body = {
-    model: IMAGE_MODEL,
+    contents: [{ role: 'user', parts: [{ text: fullPrompt }] }],
+    generationConfig: {
+      responseModalities: ['IMAGE'],
+    },
+  };
+
+  if (seed !== undefined && !Number.isNaN(seed)) {
+    body.generationConfig.seed = seed;
+  }
+
+  const res = await fetch(url, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'x-goog-api-key': googleApiKey,
+    },
+    body: JSON.stringify(body),
+  });
+
+  const json = await res.json();
+  if (res.status === 429 && attempt < 5) {
+    const waitMs = attempt * 15000;
+    console.warn(`Google rate limit — waiting ${waitMs / 1000}s (attempt ${attempt}/4)...`);
+    await new Promise((resolve) => setTimeout(resolve, waitMs));
+    return generateViaGoogle(attempt + 1);
+  }
+
+  if (!res.ok) {
+    throw new Error(`Google Gemini error (${res.status}): ${json?.error?.message || 'unknown error'}`);
+  }
+
+  for (const candidate of json.candidates || []) {
+    const buffer = extractInlineImageBuffer(candidate);
+    if (buffer) return buffer;
+  }
+
+  throw new Error(`Model returned no image. Text response: ${String(json.candidates?.[0]?.content?.parts?.find((p) => p.text)?.text || '').slice(0, 200)}`);
+}
+
+async function generateViaOpenRouter() {
+  const body = {
+    model: imageModel,
     messages: [{ role: 'user', content: fullPrompt }],
     modalities: ['image', 'text'],
   };
@@ -48,7 +117,7 @@ async function generate() {
   const res = await fetch('https://openrouter.ai/api/v1/chat/completions', {
     method: 'POST',
     headers: {
-      Authorization: `Bearer ${OPENROUTER_API_KEY}`,
+      Authorization: `Bearer ${openRouterApiKey}`,
       'Content-Type': 'application/json',
     },
     body: JSON.stringify(body),
@@ -66,21 +135,34 @@ async function generate() {
 
   const dataUrl = images[0].image_url?.url || images[0].url;
   const match = /^data:image\/(\w+);base64,(.+)$/s.exec(dataUrl);
-  let buffer;
   if (match) {
-    buffer = Buffer.from(match[2], 'base64');
-  } else {
-    // Some providers return a hosted URL instead of a data URL.
-    const imgRes = await fetch(dataUrl);
-    if (!imgRes.ok) throw new Error(`Failed to download generated image (${imgRes.status})`);
-    buffer = Buffer.from(await imgRes.arrayBuffer());
+    return Buffer.from(match[2], 'base64');
   }
-  return buffer;
+
+  const imgRes = await fetch(dataUrl);
+  if (!imgRes.ok) throw new Error(`Failed to download generated image (${imgRes.status})`);
+  return Buffer.from(await imgRes.arrayBuffer());
+}
+
+async function generate() {
+  if (provider === 'google') {
+    try {
+      return await generateViaGoogle();
+    } catch (err) {
+      if (openRouterApiKey && /\(429\)|quota|rate limit/i.test(err.message)) {
+        console.warn(`Google quota/rate limit hit, falling back to OpenRouter...`);
+        return generateViaOpenRouter();
+      }
+      throw err;
+    }
+  }
+  return generateViaOpenRouter();
 }
 
 try {
   await fs.mkdir(OUT_DIR, { recursive: true });
-  console.log(`Generating "${name}" (${ratio}, ${resolution}) with ${IMAGE_MODEL}...`);
+  const modelLabel = provider === 'google' ? googleModelId() : imageModel;
+  console.log(`Generating "${name}" (${ratio}, ${resolution}) via ${provider} / ${modelLabel}...`);
 
   const raw = await generate();
   const webp = await sharp(raw).webp({ quality: 88 }).toBuffer();
@@ -95,7 +177,8 @@ try {
     JSON.stringify(
       {
         filename: `${name}.webp`,
-        model: IMAGE_MODEL,
+        provider,
+        model: modelLabel,
         prompt: args.prompt.trim(),
         ratio,
         resolution,

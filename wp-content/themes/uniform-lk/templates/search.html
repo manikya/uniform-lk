@@ -1,0 +1,45 @@
+<!-- wp:template-part {"slug":"header","tagName":"header"} /-->
+
+<!-- wp:group {"tagName":"main","className":"ul-main ul-search","layout":{"type":"constrained","contentSize":"1200px"}} -->
+<main class="wp-block-group ul-main ul-search">
+	<!-- wp:html -->
+	<div class="ul-search__head reveal">
+		<p class="ul-eyebrow">Search</p>
+		<h1>Find uniforms &amp; products</h1>
+		<p>Search by product name, category or keyword.</p>
+	</div>
+	<!-- /wp:html -->
+
+	<!-- wp:search {"label":"Search","showLabel":false,"placeholder":"Search uniforms, polos, scrubs…","buttonText":"Search","buttonPosition":"button-inside","className":"ul-search__form"} /-->
+
+	<!-- wp:query-title {"type":"search","level":2,"className":"ul-search__results-title"} /-->
+
+	<!-- wp:query {"query":{"inherit":true,"perPage":12},"layout":{"type":"default"}} -->
+	<div class="wp-block-query ul-search__results">
+		<!-- wp:post-template {"layout":{"type":"grid","columnCount":3}} -->
+			<!-- wp:group {"className":"ul-search-card","layout":{"type":"constrained"}} -->
+			<div class="wp-block-group ul-search-card">
+				<!-- wp:post-featured-image {"isLink":true,"aspectRatio":"4/3","className":"ul-search-card__image"} /-->
+				<!-- wp:post-title {"level":3,"isLink":true} /-->
+				<!-- wp:post-excerpt {"moreText":"View","excerptLength":18} /-->
+			</div>
+			<!-- /wp:group -->
+		<!-- /wp:post-template -->
+
+		<!-- wp:query-no-results -->
+			<!-- wp:paragraph -->
+			<p>No results found. Try a different keyword or browse our <a href="/shop/">full catalog</a>.</p>
+			<!-- /wp:paragraph -->
+		<!-- /wp:query-no-results -->
+
+		<!-- wp:query-pagination {"layout":{"type":"flex","justifyContent":"center"}} -->
+			<!-- wp:query-pagination-previous /-->
+			<!-- wp:query-pagination-numbers /-->
+			<!-- wp:query-pagination-next /-->
+		<!-- /wp:query-pagination -->
+	</div>
+	<!-- /wp:query -->
+</main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->

@@ -46,9 +46,7 @@ npm run gen:image -- --name=slug --ratio=4:5 --prompt="..."  # one-off image
 docker compose run --rm wpcli wp <command>                   # WP-CLI
 ```
 
-Image generation uses OpenRouter (`OPENROUTER_API_KEY` + `IMAGE_MODEL` in
-`.env`); every asset gets a `.json` provenance sidecar in
-`wp-content/themes/uniform-lk/assets/generated/images/`.
+Image generation uses **Google Gemini** (`GOOGLE_API_KEY` in `.env`, preferred) or OpenRouter (`OPENROUTER_API_KEY` + `IMAGE_MODEL`). Set `IMAGE_MODEL=gemini-3.1-flash-image` for direct Gemini. Run missing color variants with `npm run gen:color-images`. Every asset gets a `.json` provenance sidecar in `wp-content/themes/uniform-lk/assets/generated/images/`.
 
 ## Store configuration
 

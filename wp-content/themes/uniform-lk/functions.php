@@ -5,7 +5,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'UNIFORM_LK_VERSION', '1.2.9' );
+define( 'UNIFORM_LK_VERSION', '1.3.0' );
 
 /**
  * Theme supports and editor styles.
@@ -94,6 +94,24 @@ add_filter(
 );
 
 add_filter( 'wc_get_price_decimals', fn() => 0 );
+
+/**
+ * Include WooCommerce products in site search results.
+ *
+ * @param WP_Query $query Main query.
+ */
+function uniform_lk_search_include_products( WP_Query $query ): void {
+	if ( is_admin() || ! $query->is_main_query() || ! $query->is_search() ) {
+		return;
+	}
+
+	$query->set(
+		'post_type',
+		array( 'post', 'page', 'product' )
+	);
+}
+
+add_action( 'pre_get_posts', 'uniform_lk_search_include_products' );
 
 /**
  * Product card and single-page add-to-cart button labels.
@@ -1672,6 +1690,53 @@ function uniform_lk_logo_html(): string {
 }
 
 add_shortcode( 'ul_logo', 'uniform_lk_logo_html' );
+
+/**
+ * Client logo grid sourced from uniform.lk notable alliances.
+ */
+function uniform_lk_client_logos_html(): string {
+	$manifest_path = get_theme_file_path( 'assets/images/client-logos/manifest.json' );
+	$entries       = array();
+
+	if ( is_readable( $manifest_path ) ) {
+		$decoded = json_decode( (string) file_get_contents( $manifest_path ), true );
+		if ( is_array( $decoded ) ) {
+			$entries = $decoded;
+		}
+	}
+
+	if ( empty( $entries ) ) {
+		return '';
+	}
+
+	ob_start();
+	?>
+	<div class="ul-container">
+		<div class="ul-client-logos reveal" role="list" aria-label="<?php esc_attr_e( 'Client logos', 'uniform-lk' ); ?>">
+		<?php foreach ( $entries as $entry ) : ?>
+			<?php
+			$file = isset( $entry['file'] ) ? sanitize_file_name( (string) $entry['file'] ) : '';
+			$name = isset( $entry['name'] ) ? sanitize_text_field( (string) $entry['name'] ) : __( 'Client brand', 'uniform-lk' );
+			if ( '' === $file ) {
+				continue;
+			}
+
+			$path = get_theme_file_path( 'assets/images/client-logos/' . $file );
+			if ( ! is_readable( $path ) ) {
+				continue;
+			}
+			?>
+			<div class="ul-client-logos__item" role="listitem">
+				<img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/client-logos/' . $file ) ); ?>" alt="<?php echo esc_attr( $name ); ?>" loading="lazy" width="160" height="80">
+			</div>
+		<?php endforeach; ?>
+		</div>
+	</div>
+	<?php
+	return (string) ob_get_clean();
+}
+
+add_shortcode( 'ul_client_logos', 'uniform_lk_client_logos_html' );
 
 /**
  * Header action buttons: bulk orders, search, cart, mobile menu toggle.

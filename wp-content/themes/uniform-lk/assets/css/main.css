@@ -1167,6 +1167,123 @@ header.wp-block-template-part {
 	font-size: 0.9rem;
 }
 
+.ul-footer__social {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	margin: 18px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.ul-footer__social a {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 40px;
+	height: 40px;
+	border: 1px solid rgba(255, 255, 255, 0.18);
+	border-radius: 999px;
+	color: var(--paper);
+	transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.ul-footer__social a:hover {
+	background: rgba(255, 255, 255, 0.08);
+	border-color: rgba(255, 255, 255, 0.35);
+	color: var(--paper);
+}
+
+.ul-client-logos__head {
+	align-items: end;
+}
+
+.ul-client-logos {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 16px;
+	padding: 0 0 8px;
+}
+
+.ul-client-logos__item {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 96px;
+	padding: 18px 20px;
+	background: var(--paper);
+	border: 1px solid var(--mist);
+	border-radius: var(--radius);
+}
+
+.ul-client-logos__item img {
+	max-width: 140px;
+	max-height: 56px;
+	width: auto;
+	height: auto;
+	object-fit: contain;
+	filter: grayscale(1);
+	opacity: 0.88;
+	transition: filter 0.2s ease, opacity 0.2s ease;
+}
+
+.ul-client-logos__item:hover img {
+	filter: grayscale(0);
+	opacity: 1;
+}
+
+.ul-search {
+	padding: clamp(40px, 6vw, 72px) 0;
+}
+
+.ul-search__head {
+	max-width: 640px;
+	margin: 0 auto 28px;
+	text-align: center;
+}
+
+.ul-search__head h1 {
+	margin-bottom: 10px;
+}
+
+.ul-search__form {
+	max-width: 640px;
+	margin: 0 auto 36px;
+}
+
+.ul-search__results-title {
+	margin: 0 0 20px;
+	font-size: 1.35rem;
+}
+
+.ul-search__results {
+	margin-top: 8px;
+}
+
+.ul-search-card {
+	height: 100%;
+	padding: 16px;
+	border: 1px solid var(--mist);
+	border-radius: var(--radius);
+	background: var(--paper);
+}
+
+.ul-search-card__image img {
+	border-radius: calc(var(--radius) - 2px);
+}
+
+@media (min-width: 640px) {
+	.ul-client-logos {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
+
+@media (min-width: 900px) {
+	.ul-client-logos {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+}
+
 .ul-footer__bottom {
 	border-top: 1px solid rgba(255, 255, 255, 0.12);
 	padding: 18px 0;

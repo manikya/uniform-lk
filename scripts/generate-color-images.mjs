@@ -13,7 +13,8 @@ import { uploadMedia } from './upload-media.mjs';
 
 const exec = promisify(execFile);
 const IMAGES_DIR = path.resolve('wp-content/themes/uniform-lk/assets/generated/images');
-const CONCURRENCY = 2;
+const CONCURRENCY = process.env.GOOGLE_API_KEY || process.env.GEMINI_API_KEY ? 1 : 2;
+const GENERATION_DELAY_MS = process.env.GOOGLE_API_KEY || process.env.GEMINI_API_KEY ? 8000 : 0;
 const MAX_RETRIES = 3;
 const MIN_BYTES = 20 * 1024;
 
@@ -156,6 +157,9 @@ for (const product of products) {
     }
 
     const result = await generateOne(imageName, prompt);
+    if (GENERATION_DELAY_MS > 0) {
+      await new Promise((resolve) => setTimeout(resolve, GENERATION_DELAY_MS));
+    }
     if (!result.ok) {
       console.error(`    ✗ ${result.error}`);
       failed += 1;
