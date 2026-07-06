@@ -1,0 +1,11 @@
+{
+  "filename": "bulk-order-banner.webp",
+  "model": "google/gemini-3.1-flash-image",
+  "prompt": "Wide photo of a modern garment factory in Sri Lanka: rows of industrial sewing machines with skilled South Asian workers producing uniforms, neatly stacked folded shirts in the foreground, bright natural light through large windows, professional manufacturing atmosphere, no logos, no readable text. bright clean commercial photography, soft natural daylight, premium professional atmosphere, Sri Lankan context, photorealistic, no logos, no readable text, no watermarks, no brand marks",
+  "ratio": "16:9",
+  "resolution": "2K",
+  "seed": 1010,
+  "width": 1376,
+  "height": 768,
+  "createdAt": "2026-07-06T17:10:38.235Z"
+}

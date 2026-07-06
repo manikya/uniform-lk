@@ -1,0 +1,2030 @@
+{
+  "categories": [
+    {
+      "name": "Corporate Uniforms",
+      "slug": "corporate-uniforms",
+      "description": "Smart office shirts, blouses and suiting for banks, offices and front-line corporate teams across Sri Lanka."
+    },
+    {
+      "name": "Hotel & Hospitality",
+      "slug": "hotel-hospitality-uniforms",
+      "description": "Chef coats, front-office suiting and F&B aprons tailored for Sri Lanka's hotels, restaurants and resorts."
+    },
+    {
+      "name": "Healthcare Uniforms",
+      "slug": "healthcare-uniforms",
+      "description": "Medical scrubs, lab coats and nursing uniforms built for long shifts in Sri Lankan hospitals and clinics."
+    },
+    {
+      "name": "Spa & Salon",
+      "slug": "spa-salon-uniforms",
+      "description": "Relaxed, elegant tunics and therapist wear for spas, salons and wellness resorts."
+    },
+    {
+      "name": "Industrial & Workwear",
+      "slug": "industrial-workwear",
+      "description": "Tough coveralls, hi-vis vests and factory workwear engineered for Sri Lankan industry."
+    },
+    {
+      "name": "Security Uniforms",
+      "slug": "security-uniforms",
+      "description": "Sharp, durable tactical shirts and guard uniforms that command respect on every post."
+    },
+    {
+      "name": "School Uniforms",
+      "slug": "school-uniforms",
+      "description": "Comfortable, hard-wearing school and institutional uniforms in international sizes."
+    },
+    {
+      "name": "T-Shirts & Polos",
+      "slug": "t-shirts-polos",
+      "description": "Team polos and event t-shirts ready for your logo — embroidery and printing available."
+    },
+    {
+      "name": "New Arrivals",
+      "slug": "new-arrivals",
+      "description": "The latest additions to the Uniform.lk range."
+    },
+    {
+      "name": "Sale",
+      "slug": "sale",
+      "description": "Quality uniforms at reduced prices — ideal for bulk team orders."
+    },
+    {
+      "name": "Corporate Shirts",
+      "slug": "corporate-shirts",
+      "parent": "corporate-uniforms",
+      "description": "Crisp oxford and poplin shirts for banks, offices and corporate teams across Colombo and islandwide."
+    },
+    {
+      "name": "Corporate Blouses & Tops",
+      "slug": "corporate-blouses-tops",
+      "parent": "corporate-uniforms",
+      "description": "Tailored blouses and professional tops for front-line banking and reception teams in Sri Lanka."
+    },
+    {
+      "name": "Corporate Trousers",
+      "slug": "corporate-trousers",
+      "parent": "corporate-uniforms",
+      "description": "Polished stretch trousers that complete any corporate uniform program for Sri Lankan workplaces."
+    },
+    {
+      "name": "Corporate Blazers",
+      "slug": "corporate-blazers",
+      "parent": "corporate-uniforms",
+      "description": "Structured blazers that sharpen your corporate image for boardrooms, lobbies and client-facing roles."
+    },
+    {
+      "name": "Corporate Female Dress",
+      "slug": "corporate-female-dress",
+      "parent": "corporate-uniforms",
+      "description": "Elegant shift dresses for professional women in offices, airlines and front-of-house roles across Sri Lanka."
+    },
+    {
+      "name": "Corporate Female Kurti",
+      "slug": "corporate-female-kurti",
+      "parent": "corporate-uniforms",
+      "description": "Modest office kurtis blending Sri Lankan style with corporate polish for banks and service desks."
+    },
+    {
+      "name": "Corporate Vests",
+      "slug": "corporate-vests",
+      "parent": "corporate-uniforms",
+      "description": "Suit vests and waistcoats for layered corporate and hospitality uniforms in tropical climates."
+    },
+    {
+      "name": "Corporate T-Shirts",
+      "slug": "corporate-t-shirts",
+      "parent": "corporate-uniforms",
+      "description": "Branded corporate tees and polos for casual Fridays, events and team identity programs."
+    },
+    {
+      "name": "Chef Coats",
+      "slug": "chef-coats",
+      "parent": "hotel-hospitality-uniforms",
+      "description": "Double-breasted chef coats built for long service in Sri Lanka's resort and city kitchens."
+    },
+    {
+      "name": "Chef Trousers",
+      "slug": "chef-trousers",
+      "parent": "hotel-hospitality-uniforms",
+      "description": "Durable check and solid chef trousers with comfort waistbands for hot kitchen environments."
+    },
+    {
+      "name": "Chef Aprons",
+      "slug": "chef-aprons",
+      "parent": "hotel-hospitality-uniforms",
+      "description": "Heavyweight bistro and kitchen aprons for chefs, baristas and open-kitchen crews."
+    },
+    {
+      "name": "Chef Caps & Bandanas",
+      "slug": "chef-caps-bandanas",
+      "parent": "hotel-hospitality-uniforms",
+      "description": "Chef caps and bandana sets for hygiene and a professional kitchen brigade look."
+    },
+    {
+      "name": "Waiter & Housekeeping Shirts",
+      "slug": "housekeeping-waiter-shirts",
+      "parent": "hotel-hospitality-uniforms",
+      "description": "Easy-iron service shirts for waiters, housekeeping and restaurant teams in Sri Lankan hotels."
+    },
+    {
+      "name": "Waiter & Housekeeping Trousers",
+      "slug": "housekeeping-waiter-trousers",
+      "parent": "hotel-hospitality-uniforms",
+      "description": "Comfortable service trousers for F&B, housekeeping and front-of-house staff."
+    },
+    {
+      "name": "Waiter & Housekeeping Vests",
+      "slug": "housekeeping-waiter-vests",
+      "parent": "hotel-hospitality-uniforms",
+      "description": "Refined waistcoats and vest sets that elevate hotel reception and concierge uniforms."
+    },
+    {
+      "name": "Hotel Kurtis",
+      "slug": "hotel-kurtis",
+      "parent": "hotel-hospitality-uniforms",
+      "description": "Elegant hospitality kurtis for housekeeping, front office and spa reception teams."
+    },
+    {
+      "name": "Hotel T-Shirts",
+      "slug": "hotel-t-shirts",
+      "parent": "hotel-hospitality-uniforms",
+      "description": "Branded hotel tees for events, back-of-house teams and casual resort wear."
+    },
+    {
+      "name": "Hotel Linen",
+      "slug": "hotel-linen",
+      "parent": "hotel-hospitality-uniforms",
+      "description": "Quality bed sheets and napkin sets for Sri Lankan hotels, guesthouses and resorts."
+    },
+    {
+      "name": "Hotel Accessories",
+      "slug": "hotel-accessories",
+      "parent": "hotel-hospitality-uniforms",
+      "description": "Ties, scarves and finishing accessories for polished hotel front-of-house uniforms."
+    },
+    {
+      "name": "Medical Scrubs",
+      "slug": "medical-scrubs",
+      "parent": "healthcare-uniforms",
+      "description": "Antimicrobial scrub sets for nurses and clinicians in Sri Lankan hospitals and clinics."
+    },
+    {
+      "name": "Lab Coats",
+      "slug": "lab-coats",
+      "parent": "healthcare-uniforms",
+      "description": "Professional lab coats with stain-release finish for doctors and laboratory staff."
+    },
+    {
+      "name": "Nurse Tunics",
+      "slug": "nurse-tunics",
+      "parent": "healthcare-uniforms",
+      "description": "Classic nurse tunics in ward colours for hospitals and care facilities across Sri Lanka."
+    },
+    {
+      "name": "Nurse & Ward Trousers",
+      "slug": "nurse-ward-trousers",
+      "parent": "healthcare-uniforms",
+      "description": "Comfortable ward trousers matched to nurse tunics for long clinical shifts."
+    },
+    {
+      "name": "OT Gowns",
+      "slug": "ot-gowns",
+      "parent": "healthcare-uniforms",
+      "description": "Sterile-look OT gowns for operating theatres and procedure rooms in Sri Lankan hospitals."
+    },
+    {
+      "name": "Patient Gowns",
+      "slug": "patient-gowns",
+      "parent": "healthcare-uniforms",
+      "description": "Soft patient gowns for wards, clinics and home-care settings across the island."
+    },
+    {
+      "name": "Spa Tunics & Tops",
+      "slug": "spa-tunics-tops",
+      "parent": "spa-salon-uniforms",
+      "description": "Calm, elegant tunics for therapists and wellness teams at Sri Lankan spas and resorts."
+    },
+    {
+      "name": "Salon Smocks",
+      "slug": "salon-smocks",
+      "parent": "spa-salon-uniforms",
+      "description": "Chemical-resistant stylist smocks for busy salon floors in Colombo and beyond."
+    },
+    {
+      "name": "Salon Aprons",
+      "slug": "salon-aprons",
+      "parent": "spa-salon-uniforms",
+      "description": "Stylish salon aprons for colorists, stylists and beauty advisors."
+    },
+    {
+      "name": "Spa Shirts",
+      "slug": "spa-shirts",
+      "parent": "spa-salon-uniforms",
+      "description": "Breathable spa shirts for therapists and front-desk wellness teams."
+    },
+    {
+      "name": "Spa Trousers",
+      "slug": "spa-trousers",
+      "parent": "spa-salon-uniforms",
+      "description": "Relaxed spa trousers with stretch comfort for treatment-room professionals."
+    },
+    {
+      "name": "Spa & Client Gowns",
+      "slug": "spa-gowns",
+      "parent": "spa-salon-uniforms",
+      "description": "Luxurious client gowns for spa treatments and salon services."
+    },
+    {
+      "name": "Salon Capes",
+      "slug": "salon-capes",
+      "parent": "spa-salon-uniforms",
+      "description": "Water-resistant cutting capes for stylists and barbers across Sri Lanka."
+    },
+    {
+      "name": "Spa Pajama Sets",
+      "slug": "spa-pajamas",
+      "parent": "spa-salon-uniforms",
+      "description": "Comfortable therapy pajama sets for spa teams and wellness retreats."
+    },
+    {
+      "name": "Spa Towels",
+      "slug": "spa-towels",
+      "parent": "spa-salon-uniforms",
+      "description": "Plush spa towel sets for treatment rooms, steam rooms and resort wellness centres."
+    },
+    {
+      "name": "Coveralls",
+      "slug": "coveralls",
+      "parent": "industrial-workwear",
+      "description": "Heavy-duty coveralls for factories, workshops and industrial sites across Sri Lanka."
+    },
+    {
+      "name": "Hi-Vis Vests",
+      "slug": "hi-vis-vests",
+      "parent": "industrial-workwear",
+      "description": "Fluorescent hi-vis vests with reflective bands for site safety compliance."
+    },
+    {
+      "name": "Hi-Vis T-Shirts",
+      "slug": "hi-vis-t-shirts",
+      "parent": "industrial-workwear",
+      "description": "High-visibility t-shirts for construction, warehouse and factory crews."
+    },
+    {
+      "name": "Work Shirts",
+      "slug": "work-shirts",
+      "parent": "industrial-workwear",
+      "description": "Tough drill work shirts for mechanics, electricians and factory operatives."
+    },
+    {
+      "name": "Work Trousers",
+      "slug": "work-trousers",
+      "parent": "industrial-workwear",
+      "description": "Cargo work trousers with reinforced pockets for demanding Sri Lankan worksites."
+    },
+    {
+      "name": "Industrial Jackets",
+      "slug": "industrial-jackets",
+      "parent": "industrial-workwear",
+      "description": "Weather-resistant site jackets for construction and engineering teams."
+    },
+    {
+      "name": "Security Shirts",
+      "slug": "security-shirts",
+      "parent": "security-uniforms",
+      "description": "Tactical security shirts with epaulettes and badge tabs for guard firms islandwide."
+    },
+    {
+      "name": "Security Trousers",
+      "slug": "security-trousers",
+      "parent": "security-uniforms",
+      "description": "Durable duty trousers matched to security shirt programs."
+    },
+    {
+      "name": "Security Jackets",
+      "slug": "security-jackets",
+      "parent": "security-uniforms",
+      "description": "Patrol jackets for night shifts, outdoor posts and mobile security teams."
+    },
+    {
+      "name": "School Shirts",
+      "slug": "school-shirts",
+      "parent": "school-uniforms",
+      "description": "Hard-wearing school shirts for students and staff at institutions across Sri Lanka."
+    },
+    {
+      "name": "School Trousers & Skirts",
+      "slug": "school-trousers-skirts",
+      "parent": "school-uniforms",
+      "description": "School trousers and skirts in standard colours for bulk institutional orders."
+    },
+    {
+      "name": "Polo T-Shirts",
+      "slug": "polo-t-shirts",
+      "parent": "t-shirts-polos",
+      "description": "Embroidery-ready pique polos for corporate teams, schools and events."
+    },
+    {
+      "name": "Round Neck T-Shirts",
+      "slug": "round-neck-t-shirts",
+      "parent": "t-shirts-polos",
+      "description": "Print-ready round-neck tees for events, promotions and volunteer crews."
+    },
+    {
+      "name": "Reflective T-Shirts",
+      "slug": "reflective-t-shirts",
+      "parent": "t-shirts-polos",
+      "description": "Hi-vis reflective tees for site crews, marshals and safety-conscious teams."
+    },
+    {
+      "name": "Full Sleeve T-Shirts",
+      "slug": "full-sleeve-t-shirts",
+      "parent": "t-shirts-polos",
+      "description": "Long-sleeve team tees for events, offices and cooler hill-country shifts."
+    }
+  ],
+  "products": [
+    {
+      "name": "Colombo Classic Oxford Shirt",
+      "slug": "colombo-classic-oxford-shirt",
+      "sku": "UNLK-CRP-001",
+      "category": "Corporate Uniforms",
+      "subcategory": "corporate-shirts",
+      "extra_categories": [
+        "New Arrivals"
+      ],
+      "regular_price": "4950",
+      "sale_price": null,
+      "stock_quantity": 120,
+      "tags": [
+        "corporate uniform",
+        "office shirt",
+        "oxford shirt",
+        "sri lanka"
+      ],
+      "short_description": "A crisp sky-blue oxford shirt in breathable cotton-rich fabric — the everyday standard for Sri Lankan corporate teams.",
+      "description": "The Colombo Classic Oxford Shirt is the workhorse of the corporate wardrobe: a tailored-fit oxford in a 60/40 cotton-polyester weave that stays crisp through a full day of meetings and Colombo humidity.\n\nWrinkle-resistant finish, reinforced collar and cuffs, and a spare button set on the inner placket. Available in men's and women's cuts, sizes XS–4XL to international standards.\n\nAdd your company logo with custom embroidery on the chest or cuff. Bulk discounts apply for team orders of 20+. Islandwide delivery across Sri Lanka, express delivery in Colombo.",
+      "image": "product-corporate-oxford-shirt",
+      "image_prompt": "Bright ecommerce product photo of a crisp sky-blue oxford dress shirt on an invisible mannequin, tailored fit, buttoned collar, light gray seamless studio background, soft daylight lighting, gentle shadow, centered composition, sharp focus, professional catalog style, no logos, no readable text",
+      "colors": [
+        "Sky Blue",
+        "White",
+        "Navy"
+      ],
+      "professions": [
+        "Front Office",
+        "Office Staff"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL",
+        "4XL"
+      ]
+    },
+    {
+      "name": "Executive Navy Blouse",
+      "slug": "executive-navy-blouse",
+      "sku": "UNLK-CRP-002",
+      "category": "Corporate Uniforms",
+      "subcategory": "corporate-blouses-tops",
+      "extra_categories": [
+        "Sale"
+      ],
+      "regular_price": "5450",
+      "sale_price": "4650",
+      "stock_quantity": 90,
+      "tags": [
+        "corporate uniform",
+        "ladies blouse",
+        "office wear",
+        "sale"
+      ],
+      "short_description": "An elegant navy blouse with a soft drape and concealed placket, designed for front-line banking and reception teams.",
+      "description": "The Executive Navy Blouse pairs a soft-drape poly-viscose fabric with a clean concealed placket and subtle darting for a flattering professional silhouette. It keeps its color and shape wash after wash — essential for daily-wear uniforms.\n\nBreathable tropical-weight fabric suited to air-conditioned offices and Sri Lankan afternoons alike. Sizes XS–4XL, standard international fit.\n\nCustom embroidery available for company branding. Bulk pricing for orders of 20+. Islandwide delivery across Sri Lanka.",
+      "image": "product-corporate-navy-blouse",
+      "image_prompt": "Bright ecommerce product photo of an elegant navy blue women's business blouse on an invisible mannequin, concealed button placket, soft drape fabric, light gray seamless studio background, soft daylight lighting, centered composition, sharp focus, professional catalog style, no logos, no readable text",
+      "colors": [
+        "Navy",
+        "White",
+        "Black"
+      ],
+      "professions": [
+        "Front Office",
+        "Office Staff"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL",
+        "4XL"
+      ]
+    },
+    {
+      "name": "Executive Charcoal Trousers",
+      "slug": "executive-charcoal-trousers",
+      "sku": "UNLK-CRP-003",
+      "category": "Corporate Uniforms",
+      "subcategory": "corporate-trousers",
+      "regular_price": "6450",
+      "sale_price": null,
+      "stock_quantity": 80,
+      "tags": [
+        "corporate uniform",
+        "trousers",
+        "office wear"
+      ],
+      "short_description": "Tailored charcoal trousers with stretch comfort — a polished match for any corporate shirt program.",
+      "description": "Executive Charcoal Trousers complete the corporate uniform program: a flat-front tailored cut in a durable two-way stretch blend that moves with your team from desk to site visit.\n\nDeep pockets, reinforced seams, hidden comfort waistband. Pre-shrunk and colorfast. Men's and women's cuts, sizes 26–46.\n\nBulk discounts for full-team uniform programs. Islandwide delivery across Sri Lanka.",
+      "image": "product-corporate-trousers",
+      "image_prompt": "Bright ecommerce product photo of tailored charcoal gray formal trousers neatly displayed on an invisible mannequin lower half, flat front, sharp crease, light gray seamless studio background, soft daylight lighting, centered composition, professional catalog style, no logos, no readable text",
+      "colors": [
+        "Charcoal",
+        "Navy",
+        "Black"
+      ],
+      "professions": [
+        "Office Staff"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL",
+        "4XL"
+      ]
+    },
+    {
+      "name": "Cinnamon Executive Chef Coat",
+      "slug": "cinnamon-executive-chef-coat",
+      "sku": "UNLK-HTL-001",
+      "category": "Hotel & Hospitality",
+      "subcategory": "chef-coats",
+      "extra_categories": [
+        "New Arrivals"
+      ],
+      "regular_price": "6950",
+      "sale_price": null,
+      "stock_quantity": 60,
+      "tags": [
+        "chef coat",
+        "hotel uniform",
+        "kitchen uniform",
+        "sri lanka"
+      ],
+      "short_description": "A double-breasted white chef coat in heat-managing twill, cut for long service in busy Sri Lankan kitchens.",
+      "description": "The Cinnamon Executive Chef Coat is built for the line: double-breasted front with cloth-covered buttons, underarm ventilation eyelets, and a moisture-wicking twill that copes with tropical kitchen heat.\n\nThermal-resistant double front panel, reversible closure to hide stains mid-service, and a thermometer pocket on the sleeve. Sizes XS–4XL.\n\nEmbroider your restaurant or hotel crest on the chest. Bulk rates for full kitchen brigades. Islandwide delivery across Sri Lanka.",
+      "image": "product-chef-coat",
+      "image_prompt": "Bright ecommerce product photo of a classic white double-breasted chef coat with cloth buttons on an invisible mannequin, long sleeves, clean pressed look, light gray seamless studio background, soft daylight lighting, centered composition, sharp focus, professional catalog style, no logos, no readable text",
+      "colors": [
+        "White",
+        "Black"
+      ],
+      "professions": [
+        "Chef"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL",
+        "4XL"
+      ]
+    },
+    {
+      "name": "Lagoon Front Office Vest Set",
+      "slug": "lagoon-front-office-vest-set",
+      "sku": "UNLK-HTL-002",
+      "category": "Hotel & Hospitality",
+      "subcategory": "housekeeping-waiter-vests",
+      "extra_categories": [
+        "Sale"
+      ],
+      "regular_price": "8950",
+      "sale_price": "7450",
+      "stock_quantity": 45,
+      "tags": [
+        "hotel uniform",
+        "front office",
+        "vest",
+        "sale"
+      ],
+      "short_description": "A refined teal waistcoat and shirt set that gives reception and concierge teams a five-star first impression.",
+      "description": "The Lagoon Front Office Vest Set pairs a structured teal waistcoat with a crisp white shirt — a uniform that carries the calm confidence of Sri Lanka's best lobbies.\n\nThe waistcoat uses a fade-resistant suiting fabric with a satin back and adjustable strap; the shirt is a breathable easy-iron weave. Sizes XS–4XL, men's and women's fits.\n\nCustom embroidery of your property's crest available. Bulk pricing for full front-of-house teams. Islandwide delivery across Sri Lanka.",
+      "image": "product-hotel-vest-set",
+      "image_prompt": "Bright ecommerce product photo of an elegant teal hotel waistcoat over a crisp white dress shirt on an invisible mannequin, front office hospitality uniform, light gray seamless studio background, soft daylight lighting, centered composition, sharp focus, professional catalog style, no logos, no readable text",
+      "colors": [
+        "Teal",
+        "Navy",
+        "Burgundy"
+      ],
+      "professions": [
+        "Front Office"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL",
+        "4XL"
+      ]
+    },
+    {
+      "name": "Cinnamon Bistro Apron",
+      "slug": "cinnamon-bistro-apron",
+      "sku": "UNLK-HTL-003",
+      "category": "Hotel & Hospitality",
+      "subcategory": "chef-aprons",
+      "regular_price": "3450",
+      "sale_price": null,
+      "stock_quantity": 150,
+      "tags": [
+        "apron",
+        "restaurant uniform",
+        "cafe uniform"
+      ],
+      "short_description": "A full-length canvas bistro apron with leather-look straps — sharp on baristas, servers and open-kitchen crews.",
+      "description": "The Cinnamon Bistro Apron is cut from heavyweight stain-resistant canvas with adjustable cross-back straps, a split front pocket and a pen slot. It looks as good at a specialty coffee bar as it does at a resort brunch station.\n\nDouble-stitched stress points, machine washable, colorfast espresso-brown finish.\n\nAdd your cafe or hotel logo with embroidery or screen printing. Bulk discounts for full service teams. Islandwide delivery across Sri Lanka.",
+      "image": "product-bistro-apron",
+      "image_prompt": "Bright ecommerce product photo of a full-length espresso brown canvas bistro apron with cross-back straps and front pocket, displayed flat on invisible mannequin, light gray seamless studio background, soft daylight lighting, centered composition, sharp focus, professional catalog style, no logos, no readable text",
+      "colors": [
+        "Espresso Brown",
+        "Black",
+        "Charcoal"
+      ],
+      "professions": [
+        "Chef"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ]
+    },
+    {
+      "name": "MediCare Classic Scrub Set",
+      "slug": "medicare-classic-scrub-set",
+      "sku": "UNLK-MED-001",
+      "category": "Healthcare Uniforms",
+      "subcategory": "medical-scrubs",
+      "extra_categories": [
+        "New Arrivals"
+      ],
+      "regular_price": "5950",
+      "sale_price": null,
+      "stock_quantity": 140,
+      "tags": [
+        "medical scrubs",
+        "hospital uniform",
+        "nursing uniform",
+        "sri lanka"
+      ],
+      "short_description": "A teal V-neck scrub top and drawstring pants in soft antimicrobial fabric, made for 12-hour shifts.",
+      "description": "The MediCare Classic Scrub Set is designed with Sri Lankan hospitals in mind: a lightweight poly-cotton with an antimicrobial finish, four utility pockets, and side vents for easy movement during long shifts.\n\nFade-resistant through industrial laundering, tagless neckline, unisex fit in sizes XS–4XL. Available in teal, navy, burgundy and ceil blue for ward color-coding.\n\nHospital crest embroidery available. Bulk rates for wards and full hospitals. Islandwide delivery across Sri Lanka.",
+      "image": "product-medical-scrubs",
+      "image_prompt": "Bright ecommerce product photo of a teal medical scrub set, V-neck scrub top and matching drawstring pants on an invisible mannequin, clean modern healthcare uniform, light gray seamless studio background, soft daylight lighting, centered composition, sharp focus, professional catalog style, no logos, no readable text",
+      "colors": [
+        "Teal",
+        "Navy",
+        "Burgundy",
+        "Ceil Blue"
+      ],
+      "professions": [
+        "Nurse"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL",
+        "4XL"
+      ]
+    },
+    {
+      "name": "PureCare Lab Coat",
+      "slug": "purecare-lab-coat",
+      "sku": "UNLK-MED-002",
+      "category": "Healthcare Uniforms",
+      "subcategory": "lab-coats",
+      "extra_categories": [
+        "Sale"
+      ],
+      "regular_price": "6450",
+      "sale_price": "5450",
+      "stock_quantity": 70,
+      "tags": [
+        "lab coat",
+        "doctor coat",
+        "hospital uniform",
+        "sale"
+      ],
+      "short_description": "A knee-length white lab coat with a tailored fit, stain-release finish and three roomy pockets.",
+      "description": "The PureCare Lab Coat is a knee-length professional coat in a crisp stain-release poplin. A tailored back belt keeps the silhouette sharp; three large pockets and an inner phone pocket keep the essentials at hand.\n\nSoil-release finish survives repeated hot washes, buttons are stitched with reinforced thread. Men's and women's cuts, sizes XS–4XL.\n\nName and department embroidery available. Bulk pricing for clinics and hospitals. Islandwide delivery across Sri Lanka.",
+      "image": "product-lab-coat",
+      "image_prompt": "Bright ecommerce product photo of a crisp white knee-length medical lab coat with notched lapels and three pockets on an invisible mannequin, light gray seamless studio background, soft daylight lighting, centered composition, sharp focus, professional catalog style, no logos, no readable text",
+      "colors": [
+        "White"
+      ],
+      "professions": [
+        "Doctor"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL",
+        "4XL"
+      ]
+    },
+    {
+      "name": "Serene Spa Tunic",
+      "slug": "serene-spa-tunic",
+      "sku": "UNLK-SPA-001",
+      "category": "Spa & Salon",
+      "subcategory": "spa-tunics-tops",
+      "extra_categories": [
+        "New Arrivals"
+      ],
+      "regular_price": "5250",
+      "sale_price": null,
+      "stock_quantity": 65,
+      "tags": [
+        "spa uniform",
+        "salon uniform",
+        "therapist tunic"
+      ],
+      "short_description": "A mandarin-collar tunic in soft sage green — calm, elegant workwear for therapists and wellness teams.",
+      "description": "The Serene Spa Tunic brings quiet elegance to treatment rooms: a mandarin collar, asymmetric snap closure and side vents, cut from a soft stretch poly-viscose that breathes through back-to-back appointments.\n\nWrinkle-resistant and quick-drying, with a discreet hip pocket. Women's and men's fits, sizes XS–4XL, in sage, white and stone.\n\nEmbroider your spa's motif on the chest. Bulk rates for resort wellness teams. Islandwide delivery across Sri Lanka.",
+      "image": "product-spa-tunic",
+      "image_prompt": "Bright ecommerce product photo of an elegant sage green spa therapist tunic with mandarin collar and asymmetric closure on an invisible mannequin, wellness uniform, light gray seamless studio background, soft daylight lighting, centered composition, sharp focus, professional catalog style, no logos, no readable text",
+      "colors": [
+        "Sage Green",
+        "White",
+        "Stone"
+      ],
+      "professions": [
+        "Therapist"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL",
+        "4XL"
+      ]
+    },
+    {
+      "name": "Lotus Salon Smock",
+      "slug": "lotus-salon-smock",
+      "sku": "UNLK-SPA-002",
+      "category": "Spa & Salon",
+      "subcategory": "salon-smocks",
+      "regular_price": "4450",
+      "sale_price": null,
+      "stock_quantity": 55,
+      "tags": [
+        "salon uniform",
+        "stylist smock",
+        "beauty uniform"
+      ],
+      "short_description": "A chic black stylist smock with water- and chemical-resistant finish for busy salon floors.",
+      "description": "The Lotus Salon Smock keeps stylists sharp through color, cuts and closing time. The lightweight shell resists water, hair and mild chemicals, while mesh underarm panels keep it cool.\n\nThree-quarter sleeves with snap cuffs, two front pockets, easy machine wash. One-size-fits-most and fitted options, XS–4XL.\n\nSalon logo printing available. Bulk discounts for chains. Islandwide delivery across Sri Lanka.",
+      "image": "product-salon-smock",
+      "image_prompt": "Bright ecommerce product photo of a sleek black salon stylist smock with three-quarter sleeves and front pockets on an invisible mannequin, beauty salon workwear, light gray seamless studio background, soft daylight lighting, centered composition, sharp focus, professional catalog style, no logos, no readable text",
+      "colors": [
+        "Black",
+        "Charcoal"
+      ],
+      "professions": [
+        "Therapist"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL"
+      ]
+    },
+    {
+      "name": "WorkForce Heavy-Duty Coverall",
+      "slug": "workforce-heavy-duty-coverall",
+      "sku": "UNLK-IND-001",
+      "category": "Industrial & Workwear",
+      "subcategory": "coveralls",
+      "extra_categories": [
+        "New Arrivals"
+      ],
+      "regular_price": "8450",
+      "sale_price": null,
+      "stock_quantity": 100,
+      "tags": [
+        "coverall",
+        "boiler suit",
+        "industrial uniform",
+        "workwear sri lanka"
+      ],
+      "short_description": "A royal-blue heavy-duty coverall with triple-stitched seams and seven pockets, built for factory and site work.",
+      "description": "The WorkForce Heavy-Duty Coverall is engineered for Sri Lankan industry: 240gsm poly-cotton drill, triple-stitched stress seams, brass two-way zip with storm flap and seven working pockets including a rule pocket.\n\nElasticated back waist for movement, action-back pleats, and reflective piping options for low-light sites. Sizes S–5XL.\n\nCompany branding via embroidery or heat transfer. Bulk rates for full workforces. Islandwide delivery across Sri Lanka.",
+      "image": "product-industrial-coverall",
+      "image_prompt": "Bright ecommerce product photo of a royal blue heavy-duty industrial coverall boiler suit with chest pockets and front zip on an invisible mannequin, workwear catalog style, light gray seamless studio background, soft daylight lighting, centered composition, sharp focus, no logos, no readable text",
+      "colors": [
+        "Royal Blue",
+        "Navy",
+        "Charcoal"
+      ],
+      "professions": [
+        "Factory Worker"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL",
+        "4XL"
+      ]
+    },
+    {
+      "name": "ToughWear Hi-Vis Safety Vest",
+      "slug": "toughwear-hi-vis-safety-vest",
+      "sku": "UNLK-IND-002",
+      "category": "Industrial & Workwear",
+      "subcategory": "hi-vis-vests",
+      "extra_categories": [
+        "Sale"
+      ],
+      "regular_price": "1950",
+      "sale_price": "1550",
+      "stock_quantity": 300,
+      "tags": [
+        "hi-vis",
+        "safety vest",
+        "site safety",
+        "sale"
+      ],
+      "short_description": "A fluorescent yellow hi-vis vest with 5cm reflective bands — an everyday essential for sites and warehouses.",
+      "description": "The ToughWear Hi-Vis Safety Vest uses a fluorescent yellow knit shell with two 5cm reflective bands for day and night visibility. Lightweight, breathable and cut to layer over any uniform.\n\nHook-and-loop front closure, bound edges that won't fray, and an ID pocket option. Sizes M–4XL.\n\nScreen-print your company name across the back. Deep bulk discounts for site crews. Islandwide delivery across Sri Lanka.",
+      "image": "product-hivis-vest",
+      "image_prompt": "Bright ecommerce product photo of a fluorescent yellow high-visibility safety vest with two horizontal silver reflective bands on an invisible mannequin, light gray seamless studio background, soft daylight lighting, centered composition, sharp focus, workwear catalog style, no logos, no readable text",
+      "colors": [
+        "Fluorescent Yellow"
+      ],
+      "professions": [
+        "Factory Worker"
+      ],
+      "sizes": [
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL",
+        "4XL"
+      ]
+    },
+    {
+      "name": "GuardPro Tactical Shirt",
+      "slug": "guardpro-tactical-shirt",
+      "sku": "UNLK-SEC-001",
+      "category": "Security Uniforms",
+      "subcategory": "security-shirts",
+      "regular_price": "5750",
+      "sale_price": null,
+      "stock_quantity": 85,
+      "tags": [
+        "security uniform",
+        "guard shirt",
+        "tactical shirt"
+      ],
+      "short_description": "A dark navy security shirt with epaulettes, badge tabs and ripstop durability for round-the-clock posts.",
+      "description": "The GuardPro Tactical Shirt gives security teams a sharp, authoritative profile: structured epaulettes, twin bellow chest pockets with pen slots, badge tab and mic loops, in a breathable ripstop weave that holds up to night shifts and monsoon season.\n\nColorfast dark navy, reinforced elbows, easy-iron finish. Sizes S–5XL.\n\nCompany insignia embroidery available on pockets and epaulettes. Bulk rates for security firms. Islandwide delivery across Sri Lanka.",
+      "image": "product-security-shirt",
+      "image_prompt": "Bright ecommerce product photo of a dark navy security guard uniform shirt with epaulettes and twin chest pockets on an invisible mannequin, tactical professional style, light gray seamless studio background, soft daylight lighting, centered composition, sharp focus, catalog style, no logos, no readable text",
+      "colors": [
+        "Navy",
+        "Black"
+      ],
+      "professions": [
+        "Security Guard"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL",
+        "4XL"
+      ]
+    },
+    {
+      "name": "Scholar Classic School Shirt",
+      "slug": "scholar-classic-school-shirt",
+      "sku": "UNLK-SCH-001",
+      "category": "School Uniforms",
+      "subcategory": "school-shirts",
+      "regular_price": "2450",
+      "sale_price": null,
+      "stock_quantity": 200,
+      "tags": [
+        "school uniform",
+        "school shirt",
+        "institutional uniform"
+      ],
+      "short_description": "A hard-wearing white school shirt in easy-care poly-cotton that survives daily wash cycles and playground physics.",
+      "description": "The Scholar Classic School Shirt is made for the everyday: a bright white easy-care poly-cotton with reinforced collar points, durable stitching and buttons that stay on.\n\nPre-shrunk, quick-drying and iron-friendly — practical for parents, comfortable for students in Sri Lanka's climate. Sizes from age 4 to adult XL.\n\nSchool crest embroidery and bulk school orders welcome. Islandwide delivery across Sri Lanka.",
+      "image": "product-school-shirt",
+      "image_prompt": "Bright ecommerce product photo of a crisp white short-sleeve school uniform shirt on an invisible mannequin, neat classic collar, light gray seamless studio background, soft daylight lighting, centered composition, sharp focus, catalog style, no logos, no readable text",
+      "colors": [
+        "White"
+      ],
+      "professions": [
+        "Teacher & Student"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL"
+      ]
+    },
+    {
+      "name": "TeamWear Pique Polo",
+      "slug": "teamwear-pique-polo",
+      "sku": "UNLK-TSH-001",
+      "category": "T-Shirts & Polos",
+      "subcategory": "polo-t-shirts",
+      "extra_subcategories": [
+        "corporate-t-shirts"
+      ],
+      "extra_categories": [
+        "New Arrivals"
+      ],
+      "regular_price": "2950",
+      "sale_price": null,
+      "stock_quantity": 250,
+      "tags": [
+        "polo shirt",
+        "team polo",
+        "corporate polo",
+        "embroidery"
+      ],
+      "short_description": "A 220gsm combed-cotton pique polo in maroon — the go-to canvas for embroidered company branding.",
+      "description": "The TeamWear Pique Polo is the most requested garment in Sri Lankan team wardrobes: 220gsm combed cotton pique, ribbed collar and cuffs, side vents and a three-button placket that keeps its shape.\n\nAvailable in 12 colorfast shades. Sizes XS–5XL, unisex and ladies' fits.\n\nChest and sleeve embroidery from 20 pieces; screen printing for larger runs. Tiered bulk pricing. Islandwide delivery across Sri Lanka.",
+      "image": "product-pique-polo",
+      "image_prompt": "Bright ecommerce product photo of a maroon pique polo shirt with ribbed collar and three-button placket on an invisible mannequin, light gray seamless studio background, soft daylight lighting, centered composition, sharp focus, catalog style, no logos, no readable text",
+      "colors": [
+        "Maroon",
+        "Navy",
+        "White",
+        "Red",
+        "Black"
+      ],
+      "professions": [
+        "Office Staff"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL",
+        "4XL"
+      ]
+    },
+    {
+      "name": "TeamWear Event Crew T-Shirt",
+      "slug": "teamwear-event-crew-tshirt",
+      "sku": "UNLK-TSH-002",
+      "category": "T-Shirts & Polos",
+      "subcategory": "round-neck-t-shirts",
+      "extra_subcategories": [
+        "hotel-t-shirts"
+      ],
+      "extra_categories": [
+        "Sale"
+      ],
+      "regular_price": "1950",
+      "sale_price": "1650",
+      "stock_quantity": 400,
+      "tags": [
+        "t-shirt",
+        "event tshirt",
+        "crew tshirt",
+        "printing",
+        "sale"
+      ],
+      "short_description": "A soft 180gsm round-neck tee in bright red, print-ready for events, promotions and volunteer crews.",
+      "description": "The TeamWear Event Crew T-Shirt is a print-ready staple: 180gsm ring-spun cotton with a smooth face that takes screen printing and DTF beautifully, double-stitched hems and a shoulder-to-shoulder taped neck.\n\n15 stock colors, sizes XS–5XL. Pre-shrunk to keep prints crisp.\n\nFull-color printing and same-week turnaround on bulk event orders. Islandwide delivery across Sri Lanka.",
+      "image": "product-crew-tshirt",
+      "image_prompt": "Bright ecommerce product photo of a plain bright red round-neck cotton t-shirt on an invisible mannequin, smooth fabric, light gray seamless studio background, soft daylight lighting, centered composition, sharp focus, catalog style, no logos, no readable text",
+      "colors": [
+        "Red",
+        "White",
+        "Navy",
+        "Black",
+        "Maroon"
+      ],
+      "professions": [],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL",
+        "4XL"
+      ]
+    },
+    {
+      "name": "Metro Corporate Blazer",
+      "slug": "metro-corporate-blazer",
+      "sku": "UNLK-CRP-004",
+      "category": "Corporate Uniforms",
+      "subcategory": "corporate-blazers",
+      "regular_price": "12950",
+      "sale_price": null,
+      "stock_quantity": 75,
+      "tags": [
+        "corporate blazer",
+        "office blazer",
+        "corporate uniform sri lanka"
+      ],
+      "short_description": "A structured navy corporate blazer in tropical-weight suiting — the finishing layer for banks, offices and client-facing teams.",
+      "description": "The Metro Corporate Blazer sharpens your corporate uniform program with a half-canvas construction, notch lapels and a breathable poly-viscose suiting that holds its shape through Colombo commutes and air-conditioned boardrooms.\n\nFully lined with satin piping, functional sleeve buttons and a spare button set. Men's and women's cuts, sizes XS–4XL in navy, charcoal and black.\n\nEmbroider your company crest on the breast pocket. Bulk rates for full office rollouts. Islandwide delivery across Sri Lanka.",
+      "image": "product-corporate-blazer",
+      "image_prompt": "Bright ecommerce product photo of a tailored navy corporate blazer with notched lapels and two-button front on an invisible mannequin, light gray seamless studio background, soft daylight lighting, gentle shadow, centered composition, sharp focus, professional catalog style, no logos, no readable text",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL",
+        "4XL"
+      ],
+      "colors": [
+        "Navy",
+        "Charcoal",
+        "Black"
+      ],
+      "professions": [
+        "Office Staff",
+        "Front Office",
+        "Receptionist"
+      ]
+    },
+    {
+      "name": "Skyline Shift Dress",
+      "slug": "skyline-shift-dress",
+      "sku": "UNLK-CRP-005",
+      "category": "Corporate Uniforms",
+      "subcategory": "corporate-female-dress",
+      "regular_price": "8450",
+      "sale_price": null,
+      "stock_quantity": 65,
+      "tags": [
+        "corporate dress",
+        "office dress",
+        "ladies uniform"
+      ],
+      "short_description": "A polished navy shift dress with a flattering A-line cut — smart uniform wear for offices, airlines and reception desks.",
+      "description": "The Skyline Shift Dress delivers a single-garment solution for professional women: a tailored A-line in a wrinkle-resistant poly-viscose blend with a modest neckline and side pockets.\n\nBreathable tropical weight, machine washable and colourfast through daily wear. Sizes XS–2XL in navy, black and burgundy.\n\nAdd embroidered name badges or airline wings on the chest. Bulk pricing for corporate and hospitality teams. Islandwide delivery across Sri Lanka.",
+      "image": "product-corporate-shift-dress",
+      "image_prompt": "Bright ecommerce product photo of an elegant navy women's corporate shift dress with short sleeves and clean neckline on an invisible mannequin, light gray seamless studio background, soft daylight lighting, gentle shadow, centered composition, sharp focus, professional catalog style, no logos, no readable text",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL"
+      ],
+      "colors": [
+        "Navy",
+        "Black",
+        "Burgundy"
+      ],
+      "professions": [
+        "Office Staff",
+        "Front Office",
+        "Air Hostess"
+      ]
+    },
+    {
+      "name": "Lotus Office Kurti",
+      "slug": "lotus-office-kurti",
+      "sku": "UNLK-CRP-006",
+      "category": "Corporate Uniforms",
+      "subcategory": "corporate-female-kurti",
+      "regular_price": "5950",
+      "sale_price": "4950",
+      "stock_quantity": 90,
+      "tags": [
+        "office kurti",
+        "corporate kurti",
+        "ladies uniform",
+        "sale"
+      ],
+      "short_description": "A modest sky-blue office kurti in breathable cotton blend — professional Sri Lankan style for banks and service counters.",
+      "description": "The Lotus Office Kurti blends cultural comfort with corporate polish: a straight-cut kurti in a soft cotton-rich weave with three-quarter sleeves, side slits and a mandarin collar option.\n\nEasy-iron finish, fade-resistant dyes, modest length for workplace dress codes. Sizes XS–2XL in sky blue, white and lilac.\n\nEmbroider your institution's logo on the chest. Bulk discounts for banking and telecom teams. Islandwide delivery across Sri Lanka.",
+      "image": "product-corporate-kurti",
+      "image_prompt": "Bright ecommerce product photo of a modest sky blue office kurti with three-quarter sleeves and side slits on an invisible mannequin, light gray seamless studio background, soft daylight lighting, gentle shadow, centered composition, sharp focus, professional catalog style, no logos, no readable text",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL"
+      ],
+      "colors": [
+        "Sky Blue",
+        "White",
+        "Lilac"
+      ],
+      "professions": [
+        "Office Staff",
+        "Front Office"
+      ]
+    },
+    {
+      "name": "Metro Suit Vest",
+      "slug": "metro-suit-vest",
+      "sku": "UNLK-CRP-007",
+      "category": "Corporate Uniforms",
+      "subcategory": "corporate-vests",
+      "regular_price": "7450",
+      "sale_price": null,
+      "stock_quantity": 70,
+      "tags": [
+        "suit vest",
+        "waistcoat",
+        "corporate vest"
+      ],
+      "short_description": "A charcoal suit vest with adjustable back strap — layers neatly over shirts for offices, restaurants and bar teams.",
+      "description": "The Metro Suit Vest adds a tailored layer to any uniform program: a five-button waistcoat in fade-resistant suiting with a satin back and adjustable buckle strap.\n\nFully lined front panels, welt pockets and a spare button set. Men's and women's fits, sizes XS–4XL in charcoal, navy and black.\n\nCustom embroidery on the breast pocket for hotels and corporate brands. Bulk rates for F&B and office teams. Islandwide delivery across Sri Lanka.",
+      "image": "product-corporate-vest",
+      "image_prompt": "Bright ecommerce product photo of a charcoal suit vest waistcoat with five-button front and adjustable back strap on an invisible mannequin, light gray seamless studio background, soft daylight lighting, gentle shadow, centered composition, sharp focus, professional catalog style, no logos, no readable text",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL",
+        "4XL"
+      ],
+      "colors": [
+        "Charcoal",
+        "Navy",
+        "Black"
+      ],
+      "professions": [
+        "Office Staff",
+        "Waiter",
+        "Bartender"
+      ]
+    },
+    {
+      "name": "Brigade Chef Trousers",
+      "slug": "brigade-chef-trousers",
+      "sku": "UNLK-HTL-004",
+      "category": "Hotel & Hospitality",
+      "subcategory": "chef-trousers",
+      "regular_price": "4950",
+      "sale_price": null,
+      "stock_quantity": 110,
+      "tags": [
+        "chef trousers",
+        "kitchen uniform",
+        "hotel uniform"
+      ],
+      "short_description": "Durable black-check chef trousers with comfort waistband — built for long shifts in Sri Lankan resort kitchens.",
+      "description": "Brigade Chef Trousers are cut for the pass: a poly-cotton twill in classic black, black check and charcoal with an elasticated comfort waist and drawstring option.\n\nReinforced knees, deep side pockets and a stain-resistant finish that survives nightly laundering. Sizes XS–4XL.\n\nPair with our chef coats for a complete brigade kit. Bulk rates for hotel kitchens. Islandwide delivery across Sri Lanka.",
+      "image": "product-chef-trousers",
+      "image_prompt": "Bright ecommerce product photo of black check chef trousers with elastic waistband and side stripe detail on an invisible mannequin, light gray seamless studio background, soft daylight lighting, gentle shadow, centered composition, sharp focus, professional catalog style, no logos, no readable text",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL",
+        "4XL"
+      ],
+      "colors": [
+        "Black",
+        "Black Check",
+        "Charcoal"
+      ],
+      "professions": [
+        "Chef"
+      ]
+    },
+    {
+      "name": "Brigade Chef Cap & Bandana Set",
+      "slug": "brigade-chef-cap-bandana",
+      "sku": "UNLK-HTL-005",
+      "category": "Hotel & Hospitality",
+      "subcategory": "chef-caps-bandanas",
+      "regular_price": "1750",
+      "sale_price": null,
+      "stock_quantity": 200,
+      "tags": [
+        "chef cap",
+        "chef hat",
+        "kitchen accessories"
+      ],
+      "short_description": "A white chef cap and bandana set — hygiene essentials for professional kitchen brigades.",
+      "description": "The Brigade Chef Cap & Bandana Set keeps kitchen teams compliant and sharp: a breathable skull cap with elastic fit and a matching neck bandana in moisture-wicking cotton.\n\nMachine washable, colourfast and sized S–L for all head sizes. Available in white, black and red.\n\nOrder alongside chef coats for full brigade outfitting. Bulk packs for hotel and restaurant kitchens. Islandwide delivery across Sri Lanka.",
+      "image": "product-chef-cap-bandana",
+      "image_prompt": "Bright ecommerce product photo of a white chef skull cap and matching bandana set neatly folded on an invisible mannequin, light gray seamless studio background, soft daylight lighting, gentle shadow, centered composition, sharp focus, professional catalog style, no logos, no readable text",
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "colors": [
+        "White",
+        "Black",
+        "Red"
+      ],
+      "professions": [
+        "Chef"
+      ]
+    },
+    {
+      "name": "Lagoon Service Shirt",
+      "slug": "lagoon-service-shirt",
+      "sku": "UNLK-HTL-006",
+      "category": "Hotel & Hospitality",
+      "subcategory": "housekeeping-waiter-shirts",
+      "regular_price": "4450",
+      "sale_price": null,
+      "stock_quantity": 130,
+      "tags": [
+        "waiter shirt",
+        "housekeeping uniform",
+        "hotel shirt"
+      ],
+      "short_description": "A crisp white service shirt in easy-iron poplin — the everyday standard for waiters, housekeeping and cafe teams.",
+      "description": "The Lagoon Service Shirt is tailored for front-of-house and housekeeping: a breathable easy-iron poplin with reinforced collar, concealed placket option and side vents for movement.\n\nFade-resistant white, sky blue and burgundy. Sizes XS–4XL, men's and women's cuts.\n\nEmbroider your hotel or restaurant crest on the chest. Bulk rates for full F&B teams. Islandwide delivery across Sri Lanka.",
+      "image": "product-hotel-service-shirt",
+      "image_prompt": "Bright ecommerce product photo of a crisp white hotel service shirt with short sleeves and mandarin collar option on an invisible mannequin, light gray seamless studio background, soft daylight lighting, gentle shadow, centered composition, sharp focus, professional catalog style, no logos, no readable text",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL",
+        "4XL"
+      ],
+      "colors": [
+        "White",
+        "Sky Blue",
+        "Burgundy"
+      ],
+      "professions": [
+        "Waiter",
+        "Housekeeping",
+        "Restaurant & Cafe"
+      ]
+    },
+    {
+      "name": "Lagoon Service Trousers",
+      "slug": "lagoon-service-trousers",
+      "sku": "UNLK-HTL-007",
+      "category": "Hotel & Hospitality",
+      "subcategory": "housekeeping-waiter-trousers",
+      "regular_price": "5250",
+      "sale_price": null,
+      "stock_quantity": 100,
+      "tags": [
+        "waiter trousers",
+        "housekeeping trousers",
+        "hotel uniform"
+      ],
+      "short_description": "Tailored black service trousers with stretch comfort — matched to our Lagoon service shirt program.",
+      "description": "Lagoon Service Trousers complete the hospitality uniform: a flat-front tailored cut in a two-way stretch blend with deep pockets and a hidden comfort waistband.\n\nColourfast black, charcoal and navy that survives industrial laundering. Sizes XS–4XL.\n\nOutfit full waiter and housekeeping teams with matching shirts. Bulk discounts for hotels and restaurants. Islandwide delivery across Sri Lanka.",
+      "image": "product-hotel-service-trousers",
+      "image_prompt": "Bright ecommerce product photo of tailored black hotel service trousers with flat front and comfort waistband on an invisible mannequin, light gray seamless studio background, soft daylight lighting, gentle shadow, centered composition, sharp focus, professional catalog style, no logos, no readable text",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL",
+        "4XL"
+      ],
+      "colors": [
+        "Black",
+        "Charcoal",
+        "Navy"
+      ],
+      "professions": [
+        "Waiter",
+        "Housekeeping",
+        "Restaurant & Cafe"
+      ]
+    },
+    {
+      "name": "Araliya Hospitality Kurti",
+      "slug": "araliya-hospitality-kurti",
+      "sku": "UNLK-HTL-008",
+      "category": "Hotel & Hospitality",
+      "subcategory": "hotel-kurtis",
+      "regular_price": "5750",
+      "sale_price": null,
+      "stock_quantity": 80,
+      "tags": [
+        "hotel kurti",
+        "hospitality uniform",
+        "housekeeping kurti"
+      ],
+      "short_description": "An elegant teal hospitality kurti — modest, breathable workwear for housekeeping and front-office teams.",
+      "description": "The Araliya Hospitality Kurti brings Sri Lankan grace to hotel uniforms: a straight-cut kurti in a soft poly-viscose with three-quarter sleeves, side slits and a modest neckline.\n\nWrinkle-resistant teal, white and sand finishes. Sizes XS–2XL.\n\nEmbroider your property logo on the chest. Bulk rates for resort housekeeping and reception teams. Islandwide delivery across Sri Lanka.",
+      "image": "product-hotel-kurti",
+      "image_prompt": "Bright ecommerce product photo of an elegant teal hospitality kurti with three-quarter sleeves and modest length on an invisible mannequin, light gray seamless studio background, soft daylight lighting, gentle shadow, centered composition, sharp focus, professional catalog style, no logos, no readable text",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL"
+      ],
+      "colors": [
+        "Teal",
+        "White",
+        "Sand"
+      ],
+      "professions": [
+        "Housekeeping",
+        "Front Office",
+        "Receptionist"
+      ]
+    },
+    {
+      "name": "Resort Bed Sheet & Napkin Set",
+      "slug": "resort-bed-sheet-napkin-set",
+      "sku": "UNLK-HTL-009",
+      "category": "Hotel & Hospitality",
+      "subcategory": "hotel-linen",
+      "regular_price": "9950",
+      "sale_price": null,
+      "stock_quantity": 50,
+      "tags": [
+        "hotel linen",
+        "bed sheets",
+        "housekeeping supplies"
+      ],
+      "short_description": "A premium white bed sheet and napkin set — hotel-grade linen for guestrooms and dining service.",
+      "description": "The Resort Bed Sheet & Napkin Set delivers hotel-grade linen for Sri Lankan properties: a 200-thread-count cotton-rich flat sheet paired with four matching dinner napkins in crisp white.\n\nPre-shrunk, colourfast and designed to withstand commercial laundering cycles. Standard double-bed sheet dimensions with generous napkin size.\n\nEmbroider your hotel monogram on napkins and pillowcases. Bulk packs for housekeeping departments. Islandwide delivery across Sri Lanka.",
+      "image": "product-hotel-linen-set",
+      "image_prompt": "Bright ecommerce product photo of a neatly folded white hotel bed sheet and napkin set stacked on a flat surface on an invisible mannequin, light gray seamless studio background, soft daylight lighting, gentle shadow, centered composition, sharp focus, professional catalog style, no logos, no readable text",
+      "sizes": [],
+      "colors": [],
+      "professions": [
+        "Housekeeping"
+      ]
+    },
+    {
+      "name": "Hospitality Tie & Scarf Set",
+      "slug": "hospitality-tie-scarf-set",
+      "sku": "UNLK-HTL-010",
+      "category": "Hotel & Hospitality",
+      "subcategory": "hotel-accessories",
+      "regular_price": "2950",
+      "sale_price": null,
+      "stock_quantity": 120,
+      "tags": [
+        "hotel tie",
+        "hospitality scarf",
+        "front office accessories"
+      ],
+      "short_description": "A burgundy tie and scarf set — the finishing touch for hotel front-office and waiter uniforms.",
+      "description": "The Hospitality Tie & Scarf Set polishes your front-of-house look: a colourfast burgundy necktie in easy-care microfibre with a matching lightweight scarf for reception and concierge teams.\n\nAlso available in navy for properties with dual colour schemes. Stain-resistant finish survives daily wear.\n\nCoordinate with our service shirts and vest programs. Bulk packs for full front-of-house teams. Islandwide delivery across Sri Lanka.",
+      "image": "product-hotel-tie-scarf",
+      "image_prompt": "Bright ecommerce product photo of a burgundy hospitality necktie and matching scarf set neatly arranged on an invisible mannequin, light gray seamless studio background, soft daylight lighting, gentle shadow, centered composition, sharp focus, professional catalog style, no logos, no readable text",
+      "sizes": [],
+      "colors": [],
+      "professions": [
+        "Front Office",
+        "Waiter",
+        "Receptionist"
+      ]
+    },
+    {
+      "name": "CarePlus Nurse Tunic",
+      "slug": "careplus-nurse-tunic",
+      "sku": "UNLK-MED-003",
+      "category": "Healthcare Uniforms",
+      "subcategory": "nurse-tunics",
+      "regular_price": "4950",
+      "sale_price": null,
+      "stock_quantity": 95,
+      "tags": [
+        "nurse tunic",
+        "nursing uniform",
+        "hospital uniform"
+      ],
+      "short_description": "A classic white nurse tunic with patch pockets — ward-ready workwear for Sri Lankan hospitals.",
+      "description": "The CarePlus Nurse Tunic is cut for clinical shifts: a V-neck tunic in antimicrobial poly-cotton with two patch pockets, side vents and a comfortable action back.\n\nFade-resistant white, ceil blue and teal for ward colour-coding. Sizes XS–4XL.\n\nHospital crest embroidery available. Bulk rates for nursing teams and care homes. Islandwide delivery across Sri Lanka.",
+      "image": "product-nurse-tunic",
+      "image_prompt": "Bright ecommerce product photo of a white nurse tunic with V-neck and patch pockets on an invisible mannequin on an invisible mannequin, light gray seamless studio background, soft daylight lighting, gentle shadow, centered composition, sharp focus, professional catalog style, no logos, no readable text",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL",
+        "4XL"
+      ],
+      "colors": [
+        "White",
+        "Ceil Blue",
+        "Teal"
+      ],
+      "professions": [
+        "Nurse",
+        "Caregiver"
+      ]
+    },
+    {
+      "name": "CarePlus Ward Trousers",
+      "slug": "careplus-ward-trousers",
+      "sku": "UNLK-MED-004",
+      "category": "Healthcare Uniforms",
+      "subcategory": "nurse-ward-trousers",
+      "regular_price": "4450",
+      "sale_price": null,
+      "stock_quantity": 85,
+      "tags": [
+        "nurse trousers",
+        "ward uniform",
+        "healthcare uniform"
+      ],
+      "short_description": "Comfortable ward trousers with elastic waist — matched to our CarePlus nurse tunic program.",
+      "description": "CarePlus Ward Trousers pair with our nurse tunics for a complete clinical uniform: a relaxed straight leg in soft poly-cotton with elastic waist, drawstring and reinforced seams.\n\nIndustrial-launder friendly in white, navy and ceil blue. Sizes XS–4XL.\n\nOutfit full nursing wards with matching tunics. Bulk hospital pricing available. Islandwide delivery across Sri Lanka.",
+      "image": "product-nurse-trousers",
+      "image_prompt": "Bright ecommerce product photo of white nurse ward trousers with elastic waist and drawstring on an invisible mannequin, light gray seamless studio background, soft daylight lighting, gentle shadow, centered composition, sharp focus, professional catalog style, no logos, no readable text",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL",
+        "4XL"
+      ],
+      "colors": [
+        "White",
+        "Navy",
+        "Ceil Blue"
+      ],
+      "professions": [
+        "Nurse",
+        "Caregiver"
+      ]
+    },
+    {
+      "name": "SteriGuard OT Gown",
+      "slug": "steriguard-ot-gown",
+      "sku": "UNLK-MED-005",
+      "category": "Healthcare Uniforms",
+      "subcategory": "ot-gowns",
+      "regular_price": "5450",
+      "sale_price": null,
+      "stock_quantity": 60,
+      "tags": [
+        "OT gown",
+        "surgical gown",
+        "hospital uniform"
+      ],
+      "short_description": "A surgical-green OT gown with wrap closure — theatre-ready protection for Sri Lankan hospitals.",
+      "description": "The SteriGuard OT Gown provides reliable theatre coverage: a wrap-around gown in fluid-resistant poly-cotton with long sleeves, neck ties and waist ties for secure closure.\n\nAvailable in surgical green and ceil blue. Sizes S–4XL, unisex fit.\n\nHospital department embroidery available. Bulk rates for surgical wards and clinics. Islandwide delivery across Sri Lanka.",
+      "image": "product-ot-gown",
+      "image_prompt": "Bright ecommerce product photo of a surgical green OT gown with wrap-around closure and long sleeves on an invisible mannequin, light gray seamless studio background, soft daylight lighting, gentle shadow, centered composition, sharp focus, professional catalog style, no logos, no readable text",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL",
+        "4XL"
+      ],
+      "colors": [
+        "Surgical Green",
+        "Ceil Blue"
+      ],
+      "professions": [
+        "Doctor",
+        "Nurse"
+      ]
+    },
+    {
+      "name": "ComfortCare Patient Gown",
+      "slug": "comfortcare-patient-gown",
+      "sku": "UNLK-MED-006",
+      "category": "Healthcare Uniforms",
+      "subcategory": "patient-gowns",
+      "regular_price": "2950",
+      "sale_price": "2450",
+      "stock_quantity": 150,
+      "tags": [
+        "patient gown",
+        "hospital gown",
+        "care uniform",
+        "sale"
+      ],
+      "short_description": "A soft sky-blue patient gown with tie-back closure — comfortable coverage for wards and clinics.",
+      "description": "The ComfortCare Patient Gown prioritises patient dignity and comfort: a soft poplin gown with tie-back closure, generous overlap and short sleeves for easy clinical access.\n\nGentle on sensitive skin, machine washable and colourfast in sky blue and mint green. Sizes S–4XL.\n\nBulk packs for hospitals, clinics and home-care providers. Islandwide delivery across Sri Lanka.",
+      "image": "product-patient-gown",
+      "image_prompt": "Bright ecommerce product photo of a sky blue hospital patient gown with tie-back closure on an invisible mannequin, light gray seamless studio background, soft daylight lighting, gentle shadow, centered composition, sharp focus, professional catalog style, no logos, no readable text",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL",
+        "4XL"
+      ],
+      "colors": [
+        "Sky Blue",
+        "Mint Green"
+      ],
+      "professions": [
+        "Caregiver"
+      ]
+    },
+    {
+      "name": "Bloom Salon Apron",
+      "slug": "bloom-salon-apron",
+      "sku": "UNLK-SPA-003",
+      "category": "Spa & Salon",
+      "subcategory": "salon-aprons",
+      "regular_price": "2750",
+      "sale_price": null,
+      "stock_quantity": 140,
+      "tags": [
+        "salon apron",
+        "stylist apron",
+        "beauty uniform"
+      ],
+      "short_description": "A sleek black salon apron with cross-back straps — keeps stylists sharp through colour and cuts.",
+      "description": "The Bloom Salon Apron is cut for the salon floor: a water-resistant lightweight shell with cross-back straps, two tool pockets and a pen slot.\n\nAvailable in black, blush pink and charcoal. Sizes S–L.\n\nAdd your salon logo with embroidery or heat transfer. Bulk rates for chains and franchises. Islandwide delivery across Sri Lanka.",
+      "image": "product-salon-apron",
+      "image_prompt": "Bright ecommerce product photo of a black salon stylist apron with cross-back straps and tool pockets on an invisible mannequin, light gray seamless studio background, soft daylight lighting, gentle shadow, centered composition, sharp focus, professional catalog style, no logos, no readable text",
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "colors": [
+        "Black",
+        "Blush Pink",
+        "Charcoal"
+      ],
+      "professions": [
+        "Salon Stylist",
+        "Beauty Advisor"
+      ]
+    },
+    {
+      "name": "Serene Spa Shirt",
+      "slug": "serene-spa-shirt",
+      "sku": "UNLK-SPA-004",
+      "category": "Spa & Salon",
+      "subcategory": "spa-shirts",
+      "regular_price": "4750",
+      "sale_price": null,
+      "stock_quantity": 70,
+      "tags": [
+        "spa shirt",
+        "therapist uniform",
+        "wellness uniform"
+      ],
+      "short_description": "A crisp white spa shirt with mandarin collar — breathable workwear for treatment-room professionals.",
+      "description": "The Serene Spa Shirt complements our tunic range: a mandarin-collar shirt in soft stretch poly-viscose with snap buttons, side vents and a discreet chest pocket.\n\nWrinkle-resistant white, sage green and stone. Sizes XS–4XL.\n\nEmbroider your spa motif on the chest. Bulk rates for resort wellness teams. Islandwide delivery across Sri Lanka.",
+      "image": "product-spa-shirt",
+      "image_prompt": "Bright ecommerce product photo of a white spa therapist shirt with mandarin collar and snap buttons on an invisible mannequin, light gray seamless studio background, soft daylight lighting, gentle shadow, centered composition, sharp focus, professional catalog style, no logos, no readable text",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL",
+        "4XL"
+      ],
+      "colors": [
+        "White",
+        "Sage Green",
+        "Stone"
+      ],
+      "professions": [
+        "Therapist"
+      ]
+    },
+    {
+      "name": "Serene Spa Trousers",
+      "slug": "serene-spa-trousers",
+      "sku": "UNLK-SPA-005",
+      "category": "Spa & Salon",
+      "subcategory": "spa-trousers",
+      "regular_price": "4650",
+      "sale_price": null,
+      "stock_quantity": 65,
+      "tags": [
+        "spa trousers",
+        "therapist pants",
+        "wellness uniform"
+      ],
+      "short_description": "Relaxed white spa trousers with stretch waist — matched to our Serene spa shirt and tunic program.",
+      "description": "Serene Spa Trousers complete the therapist uniform: a relaxed tapered leg in a soft stretch weave with elastic waist and drawstring for all-day comfort.\n\nQuick-drying white, stone and black finishes. Sizes XS–4XL.\n\nOutfit full wellness teams with matching tops. Bulk discounts for spa resorts. Islandwide delivery across Sri Lanka.",
+      "image": "product-spa-trousers",
+      "image_prompt": "Bright ecommerce product photo of relaxed white spa trousers with elastic waist and tapered leg on an invisible mannequin, light gray seamless studio background, soft daylight lighting, gentle shadow, centered composition, sharp focus, professional catalog style, no logos, no readable text",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL",
+        "4XL"
+      ],
+      "colors": [
+        "White",
+        "Stone",
+        "Black"
+      ],
+      "professions": [
+        "Therapist"
+      ]
+    },
+    {
+      "name": "Villa Spa Client Gown",
+      "slug": "villa-spa-client-gown",
+      "sku": "UNLK-SPA-006",
+      "category": "Spa & Salon",
+      "subcategory": "spa-gowns",
+      "regular_price": "5950",
+      "sale_price": null,
+      "stock_quantity": 55,
+      "tags": [
+        "spa gown",
+        "client gown",
+        "wellness robe"
+      ],
+      "short_description": "A luxurious white spa client gown — soft wrap coverage for treatment rooms and wellness suites.",
+      "description": "The Villa Spa Client Gown elevates the guest experience: a wrap-style gown in a plush cotton blend with soft terry trim, adjustable ties and a modest overlap.\n\nMachine washable white and sand finishes. Sizes S–L.\n\nCoordinate with our therapist uniforms for a cohesive spa brand. Bulk packs for resort wellness centres. Islandwide delivery across Sri Lanka.",
+      "image": "product-spa-client-gown",
+      "image_prompt": "Bright ecommerce product photo of a luxurious white spa client gown with wrap closure and soft terry trim on an invisible mannequin, light gray seamless studio background, soft daylight lighting, gentle shadow, centered composition, sharp focus, professional catalog style, no logos, no readable text",
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "colors": [
+        "White",
+        "Sand"
+      ],
+      "professions": [
+        "Therapist"
+      ]
+    },
+    {
+      "name": "Shear Salon Cutting Cape",
+      "slug": "shear-salon-cutting-cape",
+      "sku": "UNLK-SPA-007",
+      "category": "Spa & Salon",
+      "subcategory": "salon-capes",
+      "regular_price": "2250",
+      "sale_price": null,
+      "stock_quantity": 180,
+      "tags": [
+        "salon cape",
+        "cutting cape",
+        "barber cape"
+      ],
+      "short_description": "A water-resistant black cutting cape with snap closure — essential protection for every stylist station.",
+      "description": "The Shear Salon Cutting Cape keeps clients clean and stylists efficient: a lightweight water-resistant shell with snap-neck closure, adjustable length and bound edges that won't fray.\n\nAvailable in black and silver gray. One-size universal fit.\n\nSalon logo printing available. Bulk packs for multi-chair salons and barbershops. Islandwide delivery across Sri Lanka.",
+      "image": "product-salon-cape",
+      "image_prompt": "Bright ecommerce product photo of a black salon cutting cape with snap closure and water-resistant finish on an invisible mannequin, light gray seamless studio background, soft daylight lighting, gentle shadow, centered composition, sharp focus, professional catalog style, no logos, no readable text",
+      "sizes": [],
+      "colors": [],
+      "professions": [
+        "Salon Stylist"
+      ]
+    },
+    {
+      "name": "Villa Therapy Pajama Set",
+      "slug": "villa-therapy-pajama-set",
+      "sku": "UNLK-SPA-008",
+      "category": "Spa & Salon",
+      "subcategory": "spa-pajamas",
+      "regular_price": "6450",
+      "sale_price": null,
+      "stock_quantity": 45,
+      "tags": [
+        "spa pajamas",
+        "therapy uniform",
+        "wellness wear"
+      ],
+      "short_description": "A relaxed white therapy pajama set — comfortable uniform wear for spa teams and wellness retreats.",
+      "description": "The Villa Therapy Pajama Set offers relaxed professionalism: a button-front top and drawstring pants in a soft breathable cotton blend with side pockets.\n\nWrinkle-resistant white, sand and sage green. Sizes XS–2XL.\n\nEmbroider your spa brand on the chest. Bulk rates for resort wellness teams. Islandwide delivery across Sri Lanka.",
+      "image": "product-spa-pajamas",
+      "image_prompt": "Bright ecommerce product photo of a white spa therapy pajama set with relaxed top and drawstring pants on an invisible mannequin, light gray seamless studio background, soft daylight lighting, gentle shadow, centered composition, sharp focus, professional catalog style, no logos, no readable text",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL"
+      ],
+      "colors": [
+        "White",
+        "Sand",
+        "Sage Green"
+      ],
+      "professions": [
+        "Therapist"
+      ]
+    },
+    {
+      "name": "Plush Spa Towel Set",
+      "slug": "plush-spa-towel-set",
+      "sku": "UNLK-SPA-009",
+      "category": "Spa & Salon",
+      "subcategory": "spa-towels",
+      "regular_price": "4950",
+      "sale_price": "3950",
+      "stock_quantity": 80,
+      "tags": [
+        "spa towels",
+        "wellness linen",
+        "treatment towels",
+        "sale"
+      ],
+      "short_description": "A plush white spa towel set — absorbent, soft linens for treatment rooms and steam facilities.",
+      "description": "The Plush Spa Towel Set equips your treatment rooms: two bath towels and two hand towels in a 400gsm cotton blend that stays soft through commercial laundering.\n\nHighly absorbent, quick-drying and colourfast in white and stone.\n\nCoordinate with our therapist uniforms for a cohesive spa brand. Bulk packs for resort wellness centres. Islandwide delivery across Sri Lanka.",
+      "image": "product-spa-towels",
+      "image_prompt": "Bright ecommerce product photo of a neatly stacked set of plush white spa towels folded on a flat surface on an invisible mannequin, light gray seamless studio background, soft daylight lighting, gentle shadow, centered composition, sharp focus, professional catalog style, no logos, no readable text",
+      "sizes": [],
+      "colors": [],
+      "professions": [
+        "Therapist"
+      ]
+    },
+    {
+      "name": "ToughWear Hi-Vis T-Shirt",
+      "slug": "toughwear-hi-vis-tshirt",
+      "sku": "UNLK-IND-003",
+      "category": "Industrial & Workwear",
+      "subcategory": "hi-vis-t-shirts",
+      "regular_price": "2450",
+      "sale_price": null,
+      "stock_quantity": 220,
+      "tags": [
+        "hi-vis t-shirt",
+        "safety shirt",
+        "reflective t-shirt",
+        "workwear"
+      ],
+      "short_description": "A fluorescent yellow hi-vis tee with reflective bands — day-and-night visibility for site and warehouse crews.",
+      "description": "The ToughWear Hi-Vis T-Shirt combines a fluorescent yellow or hi-vis orange knit with 5cm reflective bands across the chest and back for EN-compliant visibility on Sri Lankan worksites.\n\nBreathable moisture-wicking fabric, reinforced neck and double-stitched hems. Sizes M–4XL.\n\nScreen-print your company name on the back. Deep bulk discounts for construction and warehouse crews. Islandwide delivery across Sri Lanka.",
+      "image": "product-hivis-tshirt",
+      "image_prompt": "Bright ecommerce product photo of a fluorescent yellow hi-vis t-shirt with silver reflective bands across chest and back on an invisible mannequin, light gray seamless studio background, soft daylight lighting, gentle shadow, centered composition, sharp focus, professional catalog style, no logos, no readable text",
+      "sizes": [
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL",
+        "4XL"
+      ],
+      "colors": [
+        "Fluorescent Yellow",
+        "Hi-Vis Orange"
+      ],
+      "professions": [
+        "Factory Worker",
+        "Construction Worker",
+        "Warehouse Staff"
+      ],
+      "extra_subcategories": [
+        "reflective-t-shirts"
+      ]
+    },
+    {
+      "name": "WorkForce Drill Work Shirt",
+      "slug": "workforce-drill-work-shirt",
+      "sku": "UNLK-IND-004",
+      "category": "Industrial & Workwear",
+      "subcategory": "work-shirts",
+      "regular_price": "4250",
+      "sale_price": null,
+      "stock_quantity": 115,
+      "tags": [
+        "work shirt",
+        "drill shirt",
+        "industrial uniform"
+      ],
+      "short_description": "A tough khaki drill work shirt with twin chest pockets — built for mechanics, electricians and factory floors.",
+      "description": "The WorkForce Drill Work Shirt is cut from 200gsm poly-cotton drill with twin bellow chest pockets, a pen slot and reinforced elbows for demanding workshop environments.\n\nFade-resistant khaki, royal blue and charcoal. Sizes S–4XL.\n\nCompany branding via embroidery or heat transfer. Bulk rates for industrial workforces. Islandwide delivery across Sri Lanka.",
+      "image": "product-work-shirt",
+      "image_prompt": "Bright ecommerce product photo of a khaki drill work shirt with twin chest pockets and reinforced elbows on an invisible mannequin, light gray seamless studio background, soft daylight lighting, gentle shadow, centered composition, sharp focus, professional catalog style, no logos, no readable text",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL",
+        "4XL"
+      ],
+      "colors": [
+        "Khaki",
+        "Royal Blue",
+        "Charcoal"
+      ],
+      "professions": [
+        "Factory Worker",
+        "Mechanic",
+        "Electrician"
+      ]
+    },
+    {
+      "name": "WorkForce Cargo Work Trousers",
+      "slug": "workforce-cargo-work-trousers",
+      "sku": "UNLK-IND-005",
+      "category": "Industrial & Workwear",
+      "subcategory": "work-trousers",
+      "regular_price": "5950",
+      "sale_price": null,
+      "stock_quantity": 95,
+      "tags": [
+        "work trousers",
+        "cargo pants",
+        "industrial workwear"
+      ],
+      "short_description": "Khaki cargo work trousers with reinforced knees — tough pocketing for construction and factory crews.",
+      "description": "WorkForce Cargo Work Trousers deliver on-site practicality: a relaxed cargo cut in heavy-duty drill with multiple tool pockets, reinforced knees and a comfort waistband.\n\nColourfast khaki, charcoal and navy. Sizes S–4XL.\n\nOutfit full workforces with matching shirts and coveralls. Bulk industrial pricing available. Islandwide delivery across Sri Lanka.",
+      "image": "product-work-trousers",
+      "image_prompt": "Bright ecommerce product photo of khaki cargo work trousers with multiple pockets and reinforced knees on an invisible mannequin, light gray seamless studio background, soft daylight lighting, gentle shadow, centered composition, sharp focus, professional catalog style, no logos, no readable text",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL",
+        "4XL"
+      ],
+      "colors": [
+        "Khaki",
+        "Charcoal",
+        "Navy"
+      ],
+      "professions": [
+        "Factory Worker",
+        "Construction Worker",
+        "Mechanic"
+      ]
+    },
+    {
+      "name": "WorkForce Site Jacket",
+      "slug": "workforce-site-jacket",
+      "sku": "UNLK-IND-006",
+      "category": "Industrial & Workwear",
+      "subcategory": "industrial-jackets",
+      "regular_price": "8950",
+      "sale_price": "7950",
+      "stock_quantity": 60,
+      "tags": [
+        "site jacket",
+        "work jacket",
+        "industrial jacket",
+        "sale"
+      ],
+      "short_description": "A navy site jacket with hi-vis accents — weather-ready layering for construction and engineering teams.",
+      "description": "The WorkForce Site Jacket protects crews through monsoon showers and cool hill-country mornings: a water-resistant shell with fleece lining, hi-vis orange accents and six utility pockets.\n\nBreathable yet wind-resistant in navy, charcoal and hi-vis orange. Sizes S–4XL.\n\nCompany branding via embroidery on the chest and back. Bulk rates for construction firms. Islandwide delivery across Sri Lanka.",
+      "image": "product-industrial-jacket",
+      "image_prompt": "Bright ecommerce product photo of a navy industrial site jacket with hi-vis orange accents and multiple pockets on an invisible mannequin, light gray seamless studio background, soft daylight lighting, gentle shadow, centered composition, sharp focus, professional catalog style, no logos, no readable text",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL",
+        "4XL"
+      ],
+      "colors": [
+        "Navy",
+        "Charcoal",
+        "Hi-Vis Orange"
+      ],
+      "professions": [
+        "Construction Worker",
+        "Engineer & Technician"
+      ]
+    },
+    {
+      "name": "GuardPro Duty Trousers",
+      "slug": "guardpro-duty-trousers",
+      "sku": "UNLK-SEC-002",
+      "category": "Security Uniforms",
+      "subcategory": "security-trousers",
+      "regular_price": "4950",
+      "sale_price": null,
+      "stock_quantity": 90,
+      "tags": [
+        "security trousers",
+        "guard pants",
+        "tactical trousers"
+      ],
+      "short_description": "Dark navy duty trousers with reinforced knees — matched to our GuardPro tactical shirt program.",
+      "description": "GuardPro Duty Trousers complete the security uniform: a straight-leg tactical cut in ripstop weave with reinforced knees, deep cargo pockets and a comfort waistband.\n\nColourfast navy and black. Sizes S–4XL.\n\nOutfit full guard teams with matching shirts and jackets. Bulk rates for security firms. Islandwide delivery across Sri Lanka.",
+      "image": "product-security-trousers",
+      "image_prompt": "Bright ecommerce product photo of dark navy security duty trousers with reinforced knees and multiple pockets on an invisible mannequin, light gray seamless studio background, soft daylight lighting, gentle shadow, centered composition, sharp focus, professional catalog style, no logos, no readable text",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL",
+        "4XL"
+      ],
+      "colors": [
+        "Navy",
+        "Black"
+      ],
+      "professions": [
+        "Security Guard"
+      ]
+    },
+    {
+      "name": "GuardPro Patrol Jacket",
+      "slug": "guardpro-patrol-jacket",
+      "sku": "UNLK-SEC-003",
+      "category": "Security Uniforms",
+      "subcategory": "security-jackets",
+      "regular_price": "8450",
+      "sale_price": null,
+      "stock_quantity": 55,
+      "tags": [
+        "security jacket",
+        "patrol jacket",
+        "guard uniform"
+      ],
+      "short_description": "A dark navy patrol jacket with epaulettes — warm, authoritative outerwear for night shifts and mobile posts.",
+      "description": "The GuardPro Patrol Jacket gives security teams reliable outerwear: a water-resistant shell with fleece lining, structured epaulettes, zip front and multiple utility pockets.\n\nColourfast navy and black that holds up to outdoor posts and monsoon weather. Sizes S–4XL.\n\nCompany insignia embroidery on chest and sleeves. Bulk rates for security and transport firms. Islandwide delivery across Sri Lanka.",
+      "image": "product-security-jacket",
+      "image_prompt": "Bright ecommerce product photo of a dark navy security patrol jacket with epaulettes and zip front on an invisible mannequin, light gray seamless studio background, soft daylight lighting, gentle shadow, centered composition, sharp focus, professional catalog style, no logos, no readable text",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL",
+        "4XL"
+      ],
+      "colors": [
+        "Navy",
+        "Black"
+      ],
+      "professions": [
+        "Security Guard",
+        "Driver"
+      ]
+    },
+    {
+      "name": "Scholar School Trousers & Skirt",
+      "slug": "scholar-school-trousers-skirt",
+      "sku": "UNLK-SCH-002",
+      "category": "School Uniforms",
+      "subcategory": "school-trousers-skirts",
+      "regular_price": "2950",
+      "sale_price": null,
+      "stock_quantity": 175,
+      "tags": [
+        "school trousers",
+        "school skirt",
+        "school uniform"
+      ],
+      "short_description": "Navy school trousers and matching skirt in easy-care fabric — standard options for institutional uniform programs.",
+      "description": "The Scholar School Trousers & Skirt program offers both trouser and skirt options in a durable easy-care poly-cotton with reinforced seams and adjustable waist options for growing students.\n\nColourfast navy, white and black. Sizes XS–2XL.\n\nSchool crest embroidery and bulk institutional orders welcome. Islandwide delivery across Sri Lanka.",
+      "image": "product-school-trousers-skirt",
+      "image_prompt": "Bright ecommerce product photo of navy school trousers neatly displayed alongside a matching navy school skirt on an invisible mannequin, light gray seamless studio background, soft daylight lighting, gentle shadow, centered composition, sharp focus, professional catalog style, no logos, no readable text",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL"
+      ],
+      "colors": [
+        "Navy",
+        "White",
+        "Black"
+      ],
+      "professions": [
+        "Teacher & Student"
+      ]
+    },
+    {
+      "name": "TeamWear Full Sleeve T-Shirt",
+      "slug": "teamwear-full-sleeve-tshirt",
+      "sku": "UNLK-TSH-003",
+      "category": "T-Shirts & Polos",
+      "subcategory": "full-sleeve-t-shirts",
+      "regular_price": "2450",
+      "sale_price": null,
+      "stock_quantity": 280,
+      "tags": [
+        "full sleeve t-shirt",
+        "long sleeve tee",
+        "team uniform"
+      ],
+      "short_description": "A crisp white full-sleeve tee in ring-spun cotton — print-ready for offices, events and cooler shifts.",
+      "description": "The TeamWear Full Sleeve T-Shirt extends our team tee range: 180gsm ring-spun cotton with a smooth print face, ribbed crew neck and double-stitched cuffs and hem.\n\nColourfast white, navy, black and maroon. Sizes XS–4XL.\n\nChest embroidery and full-colour printing from 20 pieces. Bulk event pricing available. Islandwide delivery across Sri Lanka.",
+      "image": "product-full-sleeve-tshirt",
+      "image_prompt": "Bright ecommerce product photo of a white full-sleeve cotton t-shirt with crew neck on an invisible mannequin on an invisible mannequin, light gray seamless studio background, soft daylight lighting, gentle shadow, centered composition, sharp focus, professional catalog style, no logos, no readable text",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL",
+        "4XL"
+      ],
+      "colors": [
+        "White",
+        "Navy",
+        "Black",
+        "Maroon"
+      ],
+      "professions": [
+        "Office Staff",
+        "Event Crew"
+      ]
+    }
+  ]
+}

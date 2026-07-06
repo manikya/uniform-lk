@@ -1,0 +1,11 @@
+{
+  "filename": "product-corporate-trousers-color-charcoal.webp",
+  "model": "google/gemini-3.1-flash-image",
+  "prompt": "Bright ecommerce product photo of tailored charcoal gray formal trousers neatly displayed on an invisible mannequin lower half, flat front, sharp crease, light gray seamless studio background, soft daylight lighting, centered composition, professional catalog style, no logos, no readable text",
+  "ratio": "4:5",
+  "resolution": "2K",
+  "seed": null,
+  "width": 928,
+  "height": 1152,
+  "createdAt": "2026-07-06T19:15:03.863Z"
+}

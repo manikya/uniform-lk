@@ -1,0 +1,11 @@
+{
+  "filename": "product-hotel-kurti-color-white.webp",
+  "model": "google/gemini-3.1-flash-image",
+  "prompt": "Bright ecommerce product photo of an elegant white hospitality kurti with three-quarter sleeves and modest length on an invisible mannequin, light gray seamless studio background, soft daylight lighting, gentle shadow, centered composition, sharp focus, professional catalog style, no logos, no readable text",
+  "ratio": "4:5",
+  "resolution": "2K",
+  "seed": null,
+  "width": 928,
+  "height": 1152,
+  "createdAt": "2026-07-06T19:27:31.381Z"
+}

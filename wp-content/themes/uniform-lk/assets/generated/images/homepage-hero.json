@@ -1,0 +1,11 @@
+{
+  "filename": "homepage-hero.webp",
+  "model": "google/gemini-3.1-flash-image",
+  "prompt": "Wide cinematic hero image for a professional uniform company website: a diverse team of confident South Asian professionals standing together in a bright modern lobby — a hotel manager in a teal waistcoat, a doctor in a white lab coat, a chef in whites, a corporate executive in a sky blue shirt, an engineer in a royal blue coverall — warm natural daylight streaming in, clean architectural background with copy space on the left side, premium commercial photography, no logos, no readable text. bright clean commercial photography, soft natural daylight, premium professional atmosphere, Sri Lankan context, photorealistic, no logos, no readable text, no watermarks, no brand marks",
+  "ratio": "16:9",
+  "resolution": "2K",
+  "seed": 1001,
+  "width": 1376,
+  "height": 768,
+  "createdAt": "2026-07-06T17:08:56.870Z"
+}

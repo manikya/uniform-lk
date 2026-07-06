@@ -1,0 +1,11 @@
+{
+  "filename": "about-team.webp",
+  "model": "google/gemini-3.1-flash-image",
+  "prompt": "Bright photo of a South Asian tailor carefully measuring premium fabric with a measuring tape on a cutting table, rolls of navy and white fabric nearby, warm workshop daylight, craftsmanship focus, shallow depth of field, no logos, no readable text. bright clean commercial photography, soft natural daylight, premium professional atmosphere, Sri Lankan context, photorealistic, no logos, no readable text, no watermarks, no brand marks",
+  "ratio": "4:3",
+  "resolution": "2K",
+  "seed": 1011,
+  "width": 1200,
+  "height": 896,
+  "createdAt": "2026-07-06T17:10:49.191Z"
+}

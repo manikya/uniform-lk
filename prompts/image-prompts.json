@@ -1,0 +1,82 @@
+{
+  "style_suffix": "bright clean commercial photography, soft natural daylight, premium professional atmosphere, Sri Lankan context, photorealistic, no logos, no readable text, no watermarks, no brand marks",
+  "images": [
+    {
+      "name": "homepage-hero",
+      "ratio": "16:9",
+      "resolution": "2K",
+      "seed": 1001,
+      "prompt": "Wide cinematic hero image for a professional uniform company website: a diverse team of confident South Asian professionals standing together in a bright modern lobby — a hotel manager in a teal waistcoat, a doctor in a white lab coat, a chef in whites, a corporate executive in a sky blue shirt, an engineer in a royal blue coverall — warm natural daylight streaming in, clean architectural background with copy space on the left side, premium commercial photography, no logos, no readable text"
+    },
+    {
+      "name": "category-corporate",
+      "ratio": "1:1",
+      "resolution": "2K",
+      "seed": 1002,
+      "prompt": "Bright commercial photo of a confident South Asian businesswoman in a crisp navy blouse and a colleague in a sky blue oxford shirt reviewing documents in a modern Colombo office, warm daylight, shallow depth of field, professional uniform catalog style, no logos, no readable text"
+    },
+    {
+      "name": "category-hotel",
+      "ratio": "1:1",
+      "resolution": "2K",
+      "seed": 1003,
+      "prompt": "Bright commercial photo of a smiling South Asian hotel front desk staff member in an elegant teal waistcoat uniform welcoming guests in a luxury tropical resort lobby, warm natural light, shallow depth of field, hospitality uniform catalog style, no logos, no readable text"
+    },
+    {
+      "name": "category-healthcare",
+      "ratio": "1:1",
+      "resolution": "2K",
+      "seed": 1004,
+      "prompt": "Bright commercial photo of a friendly South Asian nurse in teal medical scrubs standing in a clean modern hospital corridor, stethoscope around neck, soft daylight, shallow depth of field, healthcare uniform catalog style, no logos, no readable text"
+    },
+    {
+      "name": "category-spa",
+      "ratio": "1:1",
+      "resolution": "2K",
+      "seed": 1005,
+      "prompt": "Bright serene photo of a South Asian spa therapist in an elegant sage green mandarin-collar tunic arranging white towels and frangipani flowers in a tranquil tropical spa room, soft warm light, shallow depth of field, wellness uniform catalog style, no logos, no readable text"
+    },
+    {
+      "name": "category-industrial",
+      "ratio": "1:1",
+      "resolution": "2K",
+      "seed": 1006,
+      "prompt": "Bright commercial photo of a South Asian factory engineer in a royal blue coverall and yellow hi-vis vest holding a clipboard on a clean modern factory floor, natural daylight from tall windows, shallow depth of field, industrial workwear catalog style, no logos, no readable text"
+    },
+    {
+      "name": "category-security",
+      "ratio": "1:1",
+      "resolution": "2K",
+      "seed": 1007,
+      "prompt": "Bright commercial photo of a professional South Asian security officer in a sharp dark navy uniform shirt with epaulettes standing at a modern building entrance, confident posture, daylight, shallow depth of field, security uniform catalog style, no logos, no readable text"
+    },
+    {
+      "name": "category-school",
+      "ratio": "1:1",
+      "resolution": "2K",
+      "seed": 1008,
+      "prompt": "Bright cheerful photo of neatly folded white school uniform shirts and navy shorts stacked on a wooden table in soft daylight, clean classroom background softly blurred, school uniform catalog style, no logos, no readable text, no faces"
+    },
+    {
+      "name": "category-tshirts",
+      "ratio": "1:1",
+      "resolution": "2K",
+      "seed": 1009,
+      "prompt": "Bright commercial photo of a neat stack of colorful pique polo shirts in maroon, navy, red and white on a light wooden surface, soft daylight studio, shallow depth of field, apparel catalog style, no logos, no readable text"
+    },
+    {
+      "name": "bulk-order-banner",
+      "ratio": "16:9",
+      "resolution": "2K",
+      "seed": 1010,
+      "prompt": "Wide photo of a modern garment factory in Sri Lanka: rows of industrial sewing machines with skilled South Asian workers producing uniforms, neatly stacked folded shirts in the foreground, bright natural light through large windows, professional manufacturing atmosphere, no logos, no readable text"
+    },
+    {
+      "name": "about-team",
+      "ratio": "4:3",
+      "resolution": "2K",
+      "seed": 1011,
+      "prompt": "Bright photo of a South Asian tailor carefully measuring premium fabric with a measuring tape on a cutting table, rolls of navy and white fabric nearby, warm workshop daylight, craftsmanship focus, shallow depth of field, no logos, no readable text"
+    }
+  ]
+}

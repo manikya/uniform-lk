@@ -1,0 +1,11 @@
+{
+  "filename": "category-healthcare.webp",
+  "model": "google/gemini-3.1-flash-image",
+  "prompt": "Bright commercial photo of a friendly South Asian nurse in teal medical scrubs standing in a clean modern hospital corridor, stethoscope around neck, soft daylight, shallow depth of field, healthcare uniform catalog style, no logos, no readable text. bright clean commercial photography, soft natural daylight, premium professional atmosphere, Sri Lankan context, photorealistic, no logos, no readable text, no watermarks, no brand marks",
+  "ratio": "1:1",
+  "resolution": "2K",
+  "seed": 1004,
+  "width": 1024,
+  "height": 1024,
+  "createdAt": "2026-07-06T17:09:34.069Z"
+}

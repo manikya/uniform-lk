@@ -1,0 +1,96 @@
+# Uniform.lk — local WordPress stack
+#
+# PERSISTENCE (survives `docker compose restart` and `docker compose down`):
+#   • Database (products, orders, settings) → volume lanka_uniform_db_data
+#   • WordPress core + wp-config + .htaccess  → volume lanka_uniform_wp_core
+#   • Themes, plugins, media uploads           → ./wp-content on your machine
+#
+# Safe restart:  docker compose restart
+# Safe stop/start: docker compose down && docker compose up -d
+#
+# ⚠ Do NOT run: docker compose down -v   (the -v flag deletes DB + core volumes)
+#
+# Ports (chosen to not clash with ravestore.lk which uses 8090/8081):
+#   WordPress  → http://localhost:8091
+#   phpMyAdmin → http://localhost:8082
+
+name: lanka-uniform
+
+services:
+  db:
+    image: mariadb:11.4
+    container_name: lanka_uniform_db
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: wordpress
+      MYSQL_USER: wordpress
+      MYSQL_PASSWORD: wordpress
+      MYSQL_ROOT_PASSWORD: root
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  wordpress:
+    image: wordpress:php8.3-apache
+    container_name: lanka_uniform_wp
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8091:80"
+    environment:
+      WORDPRESS_DB_HOST: db:3306
+      WORDPRESS_DB_NAME: wordpress
+      WORDPRESS_DB_USER: wordpress
+      WORDPRESS_DB_PASSWORD: wordpress
+      WORDPRESS_DEBUG: "1"
+    volumes:
+      - wp_core:/var/www/html
+      # Local folder: themes, plugins, uploads survive container rebuilds
+      - ./wp-content:/var/www/html/wp-content
+
+  wpcli:
+    image: wordpress:cli-php8.3
+    container_name: lanka_uniform_wpcli
+    profiles:
+      - tools
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      WORDPRESS_DB_HOST: db:3306
+      WORDPRESS_DB_NAME: wordpress
+      WORDPRESS_DB_USER: wordpress
+      WORDPRESS_DB_PASSWORD: wordpress
+    volumes:
+      - wp_core:/var/www/html
+      - ./wp-content:/var/www/html/wp-content
+    user: "33:33"
+
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: lanka_uniform_phpmyadmin
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8082:80"
+    environment:
+      PMA_HOST: db
+      PMA_USER: root
+      PMA_PASSWORD: root
+
+volumes:
+  db_data:
+    name: lanka_uniform_db_data
+    external: true
+  wp_core:
+    name: lanka_uniform_wp_core
+    external: true

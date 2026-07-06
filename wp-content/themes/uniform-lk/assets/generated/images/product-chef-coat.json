@@ -1,0 +1,11 @@
+{
+  "filename": "product-chef-coat.webp",
+  "model": "google/gemini-3.1-flash-image",
+  "prompt": "Bright ecommerce product photo of a classic white double-breasted chef coat with cloth buttons on an invisible mannequin, long sleeves, clean pressed look, light gray seamless studio background, soft daylight lighting, centered composition, sharp focus, professional catalog style, no logos, no readable text",
+  "ratio": "4:5",
+  "resolution": "2K",
+  "seed": null,
+  "width": 928,
+  "height": 1152,
+  "createdAt": "2026-07-06T17:11:33.951Z"
+}

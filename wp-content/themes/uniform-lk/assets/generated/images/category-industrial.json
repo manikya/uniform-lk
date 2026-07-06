@@ -1,0 +1,11 @@
+{
+  "filename": "category-industrial.webp",
+  "model": "google/gemini-3.1-flash-image",
+  "prompt": "Bright commercial photo of a South Asian factory engineer in a royal blue coverall and yellow hi-vis vest holding a clipboard on a clean modern factory floor, natural daylight from tall windows, shallow depth of field, industrial workwear catalog style, no logos, no readable text. bright clean commercial photography, soft natural daylight, premium professional atmosphere, Sri Lankan context, photorealistic, no logos, no readable text, no watermarks, no brand marks",
+  "ratio": "1:1",
+  "resolution": "2K",
+  "seed": 1006,
+  "width": 1024,
+  "height": 1024,
+  "createdAt": "2026-07-06T17:09:57.290Z"
+}

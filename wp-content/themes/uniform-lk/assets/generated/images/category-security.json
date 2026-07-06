@@ -1,0 +1,11 @@
+{
+  "filename": "category-security.webp",
+  "model": "google/gemini-3.1-flash-image",
+  "prompt": "Bright commercial photo of a professional South Asian security officer in a sharp dark navy uniform shirt with epaulettes standing at a modern building entrance, confident posture, daylight, shallow depth of field, security uniform catalog style, no logos, no readable text. bright clean commercial photography, soft natural daylight, premium professional atmosphere, Sri Lankan context, photorealistic, no logos, no readable text, no watermarks, no brand marks",
+  "ratio": "1:1",
+  "resolution": "2K",
+  "seed": 1007,
+  "width": 1024,
+  "height": 1024,
+  "createdAt": "2026-07-06T17:10:08.700Z"
+}

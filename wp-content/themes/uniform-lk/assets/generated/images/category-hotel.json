@@ -1,0 +1,11 @@
+{
+  "filename": "category-hotel.webp",
+  "model": "google/gemini-3.1-flash-image",
+  "prompt": "Bright commercial photo of a smiling South Asian hotel front desk staff member in an elegant teal waistcoat uniform welcoming guests in a luxury tropical resort lobby, warm natural light, shallow depth of field, hospitality uniform catalog style, no logos, no readable text. bright clean commercial photography, soft natural daylight, premium professional atmosphere, Sri Lankan context, photorealistic, no logos, no readable text, no watermarks, no brand marks",
+  "ratio": "1:1",
+  "resolution": "2K",
+  "seed": 1003,
+  "width": 1024,
+  "height": 1024,
+  "createdAt": "2026-07-06T17:09:19.756Z"
+}

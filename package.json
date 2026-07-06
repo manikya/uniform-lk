@@ -1,0 +1,24 @@
+{
+  "name": "uniform-lk",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Uniform.lk - Sri Lanka's professional uniform WooCommerce store tooling",
+  "type": "module",
+  "scripts": {
+    "gen:color-images": "node scripts/generate-color-images.mjs",
+    "test:wp": "node scripts/test-wp-auth.mjs",
+    "test:wc": "node scripts/test-woocommerce.mjs",
+    "upload:media": "node scripts/upload-media.mjs",
+    "seed:products": "node scripts/create-products.mjs",
+    "seed:categories": "node scripts/create-categories.mjs",
+    "docker:up": "docker compose up -d",
+    "docker:down": "docker compose down",
+    "docker:restart": "docker compose restart",
+    "docker:logs": "docker compose logs -f wordpress"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "sharp": "^0.33.5",
+    "slugify": "^1.6.6"
+  }
+}

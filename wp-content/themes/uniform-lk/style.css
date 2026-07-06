@@ -1,0 +1,16 @@
+/*
+Theme Name: Uniform LK
+Theme URI: https://uniform.lk
+Author: Uniform.lk
+Description: Bright, professional WooCommerce block theme for Uniform.lk — Sri Lanka's uniform manufacturer. Corporate, hospitality, healthcare and industrial workwear.
+Version: 1.0.0
+Requires at least: 6.4
+Tested up to: 6.8
+Requires PHP: 8.0
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: uniform-lk
+Tags: e-commerce, block-theme, woocommerce, custom-colors, full-site-editing
+*/
+
+/* Styles are enqueued from assets/css/main.css — see functions.php */

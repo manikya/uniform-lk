@@ -1,0 +1,11 @@
+{
+  "filename": "product-lab-coat.webp",
+  "model": "google/gemini-3.1-flash-image",
+  "prompt": "Bright ecommerce product photo of a crisp white knee-length medical lab coat with notched lapels and three pockets on an invisible mannequin, light gray seamless studio background, soft daylight lighting, centered composition, sharp focus, professional catalog style, no logos, no readable text",
+  "ratio": "4:5",
+  "resolution": "2K",
+  "seed": null,
+  "width": 928,
+  "height": 1152,
+  "createdAt": "2026-07-06T17:12:15.488Z"
+}
