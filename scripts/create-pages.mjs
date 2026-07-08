@@ -582,7 +582,8 @@ async function upsertPage({ slug, title, content }) {
   const body = { title, slug, content, status: 'publish' };
   if (existing) {
     const updated = await wpFetch(`/wp/v2/pages/${existing.id}`, { method: 'POST', body });
-    console.log(`  = Updated page "${title}" (id ${updated.id}, slug ${slug})`);
+    const pageTitle = updated.title?.rendered || updated.title || title;
+    console.log(`  = Updated page "${pageTitle}" (id ${updated.id}, slug ${slug})`);
     return updated;
   }
   const created = await wpFetch('/wp/v2/pages', { method: 'POST', body });
@@ -612,7 +613,8 @@ async function main() {
 
   console.log('\n=== Pages created ===');
   for (const [slug, page] of Object.entries(pages)) {
-    console.log(`  ${page.id}\t${page.title.rendered || page.title}\t${slug}`);
+    const pageTitle = page.title?.rendered || page.title || slug;
+    console.log(`  ${page.id}\t${pageTitle}\t${slug}`);
   }
 }
 

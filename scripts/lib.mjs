@@ -4,6 +4,7 @@
  */
 import 'dotenv/config';
 import crypto from 'node:crypto';
+import { execFileSync } from 'node:child_process';
 
 export function requireEnv(...names) {
   const values = {};
@@ -43,6 +44,62 @@ function baseUrl() {
   return WP_URL.replace(/\/+$/, '');
 }
 
+function hostingerApiOverride() {
+  const host = process.env.WP_API_HOST;
+  const header = process.env.WP_HOST_HEADER;
+  if (!host || !header) {
+    return null;
+  }
+
+  return { host, header };
+}
+
+function wpFetchViaCurl(path, { method = 'GET', body, headers = {}, raw = false } = {}) {
+  const override = hostingerApiOverride();
+  if (!override) {
+    throw new Error('WP_API_HOST and WP_HOST_HEADER are required for curl transport');
+  }
+
+  const url = `http://${override.host}/wp-json${path}`;
+  const args = [
+    '-sS',
+    '-X',
+    method,
+    '-H',
+    `Host: ${override.header}`,
+    '-H',
+    `Authorization: ${wpAuthHeader()}`,
+  ];
+
+  for (const [key, value] of Object.entries(headers)) {
+    args.push('-H', `${key}: ${value}`);
+  }
+
+  if (body !== undefined) {
+    args.push('-H', 'Content-Type: application/json', '--data-binary', JSON.stringify(body));
+  }
+
+  args.push(url);
+
+  const text = execFileSync('curl', args, { encoding: 'utf8' });
+  if (raw) {
+    return text;
+  }
+
+  let json;
+  try {
+    json = JSON.parse(text);
+  } catch {
+    json = text;
+  }
+
+  if (typeof json === 'object' && json !== null && json.code && json.message) {
+    throw new Error(`WP ${method} ${path} failed: ${json.message}`);
+  }
+
+  return json;
+}
+
 export function wpAuthHeader() {
   const { WP_USERNAME, WP_APP_PASSWORD } = requireEnv('WP_USERNAME', 'WP_APP_PASSWORD');
   const token = Buffer.from(`${WP_USERNAME}:${WP_APP_PASSWORD}`).toString('base64');
@@ -51,6 +108,10 @@ export function wpAuthHeader() {
 
 /** WordPress REST request with Application Password auth. */
 export async function wpFetch(path, { method = 'GET', body, headers = {}, raw = false } = {}) {
+  if (hostingerApiOverride()) {
+    return wpFetchViaCurl(path, { method, body, headers, raw });
+  }
+
   const url = `${baseUrl()}/wp-json${path}`;
   const init = {
     method,

@@ -544,6 +544,101 @@ function uniform_lk_social_profiles(): array {
 }
 
 /**
+ * Fixed company description for Organization schema (not page-specific).
+ */
+function uniform_lk_organization_description(): string {
+	return __( 'Uniform.lk manufactures and supplies professional uniforms for corporate, hospitality, healthcare, industrial and school teams across Sri Lanka.', 'uniform-lk' );
+}
+
+/**
+ * Trim meta descriptions to SERP-friendly length.
+ */
+function uniform_lk_trim_meta_description( string $description, int $max = 155 ): string {
+	$description = wp_strip_all_tags( $description );
+	if ( mb_strlen( $description ) <= $max ) {
+		return $description;
+	}
+
+	return rtrim( mb_substr( $description, 0, $max - 1 ) ) . '…';
+}
+
+/**
+ * Whether the current request should be noindexed.
+ */
+function uniform_lk_should_noindex(): bool {
+	if ( is_author() || is_search() || is_404() ) {
+		return true;
+	}
+
+	if ( is_tax( array( 'pa_color', 'pa_size', 'product_tag' ) ) ) {
+		return true;
+	}
+
+	if ( function_exists( 'is_cart' ) && is_cart() ) {
+		return true;
+	}
+
+	if ( function_exists( 'is_checkout' ) && is_checkout() ) {
+		return true;
+	}
+
+	if ( function_exists( 'is_account_page' ) && is_account_page() ) {
+		return true;
+	}
+
+	return false;
+}
+
+/**
+ * Resolve canonical URL for indexable views.
+ */
+function uniform_lk_canonical_url(): string {
+	if ( is_singular() ) {
+		$permalink = get_permalink();
+		return $permalink ? $permalink : home_url( '/' );
+	}
+
+	if ( function_exists( 'is_shop' ) && is_shop() ) {
+		return wc_get_page_permalink( 'shop' );
+	}
+
+	if ( is_product_category() || is_product_tag() ) {
+		$term = get_queried_object();
+		if ( $term instanceof WP_Term ) {
+			$link = get_term_link( $term );
+			if ( ! is_wp_error( $link ) ) {
+				return $link;
+			}
+		}
+	}
+
+	if ( is_home() ) {
+		$posts_page = (int) get_option( 'page_for_posts' );
+		if ( $posts_page ) {
+			$permalink = get_permalink( $posts_page );
+			if ( $permalink ) {
+				return $permalink;
+			}
+		}
+	}
+
+	$request = $GLOBALS['wp']->request ?? '';
+	return home_url( $request ? '/' . ltrim( $request, '/' ) : '/' );
+}
+
+/**
+ * Blog author display name for schema (avoid raw email addresses).
+ */
+function uniform_lk_blog_author_name( int $user_id ): string {
+	$name = get_the_author_meta( 'display_name', $user_id );
+	if ( '' === $name || str_contains( $name, '@' ) ) {
+		return 'Uniform.lk Team';
+	}
+
+	return $name;
+}
+
+/**
  * Shorter document titles for SERP display.
  *
  * @param array<string, string> $parts Title parts.
@@ -551,9 +646,14 @@ function uniform_lk_social_profiles(): array {
  */
 function uniform_lk_document_title_parts( array $parts ): array {
 	$parts['site'] = 'Uniform.lk';
+	unset( $parts['tagline'] );
 
 	if ( is_front_page() ) {
 		$parts['title'] = __( 'Professional Uniforms Manufacturer Sri Lanka', 'uniform-lk' );
+	} elseif ( function_exists( 'is_shop' ) && is_shop() ) {
+		$parts['title'] = __( 'Buy Uniforms Online Sri Lanka', 'uniform-lk' );
+	} elseif ( is_home() && ! is_front_page() ) {
+		$parts['title'] = __( 'Uniform Guides & Industry Insights', 'uniform-lk' );
 	}
 
 	return $parts;
@@ -561,6 +661,37 @@ function uniform_lk_document_title_parts( array $parts ): array {
 
 add_filter( 'document_title_parts', 'uniform_lk_document_title_parts' );
 add_filter( 'document_title_separator', static fn() => '|' );
+
+/**
+ * Shop archive H1 — more descriptive than default "Shop".
+ *
+ * @param string $title Page title.
+ */
+function uniform_lk_woocommerce_page_title( string $title ): string {
+	if ( function_exists( 'is_shop' ) && is_shop() && ! is_search() ) {
+		return __( 'Professional Uniforms', 'uniform-lk' );
+	}
+
+	return $title;
+}
+
+add_filter( 'woocommerce_page_title', 'uniform_lk_woocommerce_page_title' );
+
+/**
+ * Canonical link for WooCommerce archives and blog home (core omits these).
+ */
+remove_action( 'wp_head', 'rel_canonical' );
+add_action(
+	'wp_head',
+	function () {
+		if ( uniform_lk_should_noindex() || is_search() || is_404() ) {
+			return;
+		}
+
+		printf( '<link rel="canonical" href="%s">' . "\n", esc_url( uniform_lk_canonical_url() ) );
+	},
+	1
+);
 
 /**
  * Disable WooCommerce structured data (theme outputs its own JSON-LD).
@@ -583,7 +714,7 @@ add_action(
  * @return array<string, WP_Taxonomy>
  */
 function uniform_lk_filter_sitemap_taxonomies( array $taxonomies ): array {
-	unset( $taxonomies['pa_color'], $taxonomies['pa_size'] );
+	unset( $taxonomies['pa_color'], $taxonomies['pa_size'], $taxonomies['product_tag'] );
 
 	return $taxonomies;
 }
@@ -614,7 +745,7 @@ add_filter( 'wp_sitemaps_add_provider', 'uniform_lk_filter_sitemap_users', 10, 2
  * @return array<string, bool|string>
  */
 function uniform_lk_noindex_thin_archives( array $robots ): array {
-	if ( is_author() || is_tax( array( 'pa_color', 'pa_size' ) ) ) {
+	if ( uniform_lk_should_noindex() ) {
 		$robots['noindex'] = true;
 		$robots['follow']  = true;
 	}
@@ -672,7 +803,14 @@ function uniform_lk_meta_description(): string {
 	} elseif ( is_singular() ) {
 		$post = get_queried_object();
 		if ( $post instanceof WP_Post ) {
-			if ( has_excerpt( $post ) ) {
+			$page_descriptions = array(
+				'about'      => __( 'Uniform.lk is a Sri Lankan uniform manufacturer for corporate, hotel, healthcare, industrial and school teams. Bulk orders, custom embroidery and islandwide delivery.', 'uniform-lk' ),
+				'size-guide' => __( 'Official Uniform.lk size chart for shirts, polos, trousers and coveralls. Download the measurement PDF or view sizing online before your bulk order.', 'uniform-lk' ),
+			);
+
+			if ( is_page() && isset( $page_descriptions[ $post->post_name ] ) ) {
+				$description = $page_descriptions[ $post->post_name ];
+			} elseif ( has_excerpt( $post ) ) {
 				$description = get_the_excerpt( $post );
 			} elseif ( ! empty( $post->post_content ) ) {
 				$description = wp_trim_words( wp_strip_all_tags( $post->post_content ), 35, '…' );
@@ -698,7 +836,7 @@ function uniform_lk_meta_description(): string {
 		$description = __( 'Uniform.lk — Uniforms Designed for Excellence. Professional uniforms manufactured in Sri Lanka with islandwide delivery.', 'uniform-lk' );
 	}
 
-	return wp_strip_all_tags( $description );
+	return uniform_lk_trim_meta_description( $description );
 }
 
 /**
@@ -723,7 +861,7 @@ add_action(
 	function () {
 		$title       = wp_get_document_title();
 		$description = uniform_lk_meta_description();
-		$url         = is_singular() ? get_permalink() : home_url( add_query_arg( array(), $GLOBALS['wp']->request ?? '' ) );
+		$url         = uniform_lk_canonical_url();
 		$image       = uniform_lk_social_image_url();
 		$site_name   = get_bloginfo( 'name', 'display' );
 
@@ -734,9 +872,11 @@ add_action(
 		printf( '<meta property="og:description" content="%s">' . "\n", esc_attr( $description ) );
 		printf( '<meta property="og:url" content="%s">' . "\n", esc_url( $url ) );
 		printf( '<meta property="og:site_name" content="%s">' . "\n", esc_attr( $site_name ) );
+		printf( '<meta property="og:locale" content="%s">' . "\n", esc_attr( 'en_LK' ) );
 		printf( '<meta property="og:image" content="%s">' . "\n", esc_url( $image ) );
 
 		echo '<meta name="twitter:card" content="summary_large_image">' . "\n";
+		echo '<meta name="twitter:site" content="@uniform.lk">' . "\n";
 		printf( '<meta name="twitter:title" content="%s">' . "\n", esc_attr( $title ) );
 		printf( '<meta name="twitter:description" content="%s">' . "\n", esc_attr( $description ) );
 		printf( '<meta name="twitter:image" content="%s">' . "\n", esc_url( $image ) );
@@ -771,13 +911,15 @@ add_action(
 						'name'             => 'Uniform.lk',
 						'url'              => home_url( '/' ),
 						'logo'             => $logo,
-						'description'      => uniform_lk_meta_description(),
+						'description'      => uniform_lk_organization_description(),
 						'telephone'        => '+94777713314',
 						'email'            => 'info@uniform.lk',
 						'address'          => array(
 							'@type'           => 'PostalAddress',
+							'streetAddress'   => 'Templers Road',
+							'addressLocality' => 'Dehiwala-Mount Lavinia',
+							'postalCode'      => '10350',
 							'addressCountry'  => 'LK',
-							'addressLocality' => 'Colombo',
 						),
 						'areaServed'       => 'Sri Lanka',
 						'priceRange'       => '$$',
@@ -964,8 +1106,8 @@ add_action(
 				'datePublished'    => get_the_date( DATE_W3C, $post_id ),
 				'dateModified'     => get_the_modified_date( DATE_W3C, $post_id ),
 				'author'           => array(
-					'@type' => 'Person',
-					'name'  => get_the_author_meta( 'display_name', (int) get_post_field( 'post_author', $post_id ) ),
+					'@type' => 'Organization',
+					'name'  => uniform_lk_blog_author_name( (int) get_post_field( 'post_author', $post_id ) ),
 				),
 				'publisher'        => array(
 					'@type' => 'Organization',

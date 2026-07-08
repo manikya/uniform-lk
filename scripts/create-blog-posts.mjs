@@ -354,6 +354,300 @@ const POSTS = [
 <p>Ready to strengthen your brand? Browse our range or contact us on <a href="tel:+94777713314">+94 77 771 3314</a> for a bulk quote.</p>
 <!-- /wp:paragraph -->`,
   },
+  {
+    slug: 'hotel-hospitality-uniform-guide-sri-lanka',
+    title: 'Hotel & Hospitality Uniforms: A Practical Guide for Sri Lankan Properties',
+    excerpt: 'Front office, kitchen, housekeeping and F&B — how to choose hospitality uniforms that match your brand, climate and guest expectations in Sri Lanka.',
+    image: 'category-hotel',
+    imageAlt: 'Hotel and hospitality staff in professional uniforms, Sri Lanka',
+    content: `<!-- wp:paragraph -->
+<p>A guest's first impression of a Sri Lankan hotel often starts with the person at the front desk. Crisp uniforms signal professionalism, consistency and attention to detail — qualities guests associate with the stay itself. But hospitality uniform programmes are more complex than ordering matching shirts: different departments need different fabrics, fits and durability levels, often across multiple shifts and locations.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Uniforms by department</h2>
+<!-- /wp:heading -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Front office and concierge</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Reception teams need structured, breathable fabrics that hold a collar through a full shift in air-conditioned lobbies. Blazers, vests and tailored shirts in navy or charcoal project authority without feeling heavy. Embroidered logos on the chest or sleeve reinforce brand identity at the first point of contact.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Kitchen and culinary</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Chef coats, aprons and trousers must withstand heat, spills and daily commercial laundering. Double-breasted chef jackets in white or black, paired with check or solid chef trousers, are standard. Aprons should be easy to change between services — many properties keep a spare set per shift.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Housekeeping and back of house</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Housekeeping uniforms prioritise mobility and stain resistance. Polo shirts or practical tunics in brand colours, with comfortable trousers and non-slip footwear policies, keep teams efficient on long floor-walking shifts. Hi-visibility accents help in service corridors and plant rooms.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Fabric choices for tropical hospitality</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Sri Lanka's humidity means fabric selection matters. Cotton-rich blends for front-of-house, poly-cotton for easy-care housekeeping, and heavier drill for kitchen roles. Linen blends work well for resort properties where outdoor guest interaction is common — they breathe better than pure polyester in open-air settings.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Browse our <a href="/product-category/hotel-hospitality-uniforms/">hotel and hospitality range</a> for chef coats, service shirts, vests, aprons and accessories manufactured for Sri Lankan properties.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Branding and consistency across properties</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Hotel groups with properties in Colombo, the southern coast and hill country need visual consistency without ignoring role-specific needs. A unified colour palette and logo placement standard — chest embroidery for guest-facing roles, smaller logos for back-of-house — keeps the brand coherent while allowing practical variation by department.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Planning a hospitality uniform rollout</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><li>Audit headcount by department and shift pattern</li><li>Measure staff or run a size survey before ordering</li><li>Order samples for chef coats and front-desk blazers first</li><li>Build 10% spare stock in your most common sizes</li><li>Schedule embroidery artwork approval before production</li></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>Need a quote for a hotel or resort? Call <a href="tel:+94777713314">+94 77 771 3314</a> or visit our <a href="/bulk-orders/">bulk orders page</a> to request corporate pricing.</p>
+<!-- /wp:paragraph -->`,
+  },
+  {
+    slug: 'healthcare-uniform-hygiene-guide-sri-lanka',
+    title: 'Healthcare Uniforms in Sri Lanka: Hygiene, Comfort and Compliance',
+    excerpt: 'Scrubs, lab coats and patient gowns — what hospitals and clinics should look for in uniform fabrics, laundering and supplier consistency.',
+    image: 'category-healthcare',
+    imageAlt: 'Healthcare professionals in medical uniforms, Sri Lanka',
+    content: `<!-- wp:paragraph -->
+<p>Healthcare uniforms do more than identify staff — they support infection control, patient confidence and long-shift comfort. In Sri Lankan hospitals, private clinics and nursing homes, procurement teams balance cost, durability and the practical demands of tropical wards where air conditioning and outdoor transit both feature in a typical day.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Scrubs: the workhorse of clinical teams</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Medical scrubs need to survive frequent hot washes without shrinking or fading. Poly-cotton blends at 150–180 GSM offer a good balance: they dry quickly, resist creasing and hold colour through institutional laundering. V-neck or round-neck tops with matching trousers in navy, ceil blue or teal are the most common choices for nursing and ward teams.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Lab coats and clinical outerwear</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Lab coats for doctors, pharmacists and laboratory staff should be mid-weight cotton or poly-cotton — heavy enough to look professional, light enough for Colombo's climate. Length matters: knee-length for clinical rounds, shorter for pharmacy counters. Embroidered name and department badges help patients identify specialists quickly.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">OT gowns and patient wear</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Operating theatre gowns and patient gowns have different requirements from everyday scrubs. OT gowns need barrier properties and secure closures; patient gowns must allow access for examination while preserving dignity. Specify fabric weight and closure type with your supplier before bulk orders.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Laundering and replacement cycles</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Healthcare uniforms are washed more aggressively than corporate wear. Plan for replacement every 12–18 months for high-rotation scrubs, depending on your laundry process. Buying slightly heavier fabric upfront often costs less over the cycle than replacing thin garments every six months.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><li>Specify colourfast dyes for institutional washing temperatures</li><li>Keep a central size stock for agency and locum staff</li><li>Match embroidery thread to fabric for longevity</li><li>Document supplier batch codes for reorder consistency</li></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>Explore our <a href="/product-category/healthcare-uniforms/">healthcare uniform range</a> including scrubs, lab coats, tunics and patient gowns. For hospital-wide supply contracts, <a href="/contact/">contact our team</a> for volume pricing.</p>
+<!-- /wp:paragraph -->`,
+  },
+  {
+    slug: 'custom-embroidery-logo-placement-guide',
+    title: 'Custom Embroidery & Logo Placement: What Works Best on Uniforms',
+    excerpt: 'Chest, sleeve, back or cap — a practical guide to embroidery sizes, file formats and placement rules for corporate and team uniforms in Sri Lanka.',
+    image: 'category-corporate',
+    imageAlt: 'Corporate shirt with embroidered company logo placement',
+    content: `<!-- wp:paragraph -->
+<p>Your logo on a uniform is permanent marketing — visible to customers, colleagues and anyone your team meets on the commute. Getting embroidery right means choosing the right placement, size and file format before production starts. Poor artwork preparation is the most common cause of delays in bulk uniform orders.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Standard placement zones</h2>
+<!-- /wp:heading -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Left chest (most common)</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The left chest is the default for corporate shirts, polos and blouses. Typical embroidery size is 80–100 mm wide. Works well for logos with text and simple icons. Keeps the design visible when staff wear blazers or aprons over the shirt.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Sleeve and back</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Sleeve embroidery suits security, industrial and event teams where a chest logo may be covered by equipment. Back logos — between the shoulder blades — work for jackets, hi-vis vests and chef whites where front space is limited or already used for name badges.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Caps, ties and accessories</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Chef caps, security caps and hospitality ties need smaller, simplified logo versions. Complex logos with fine text do not embroider well below 50 mm — ask your supplier for a simplified mark for small placements.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Artwork file requirements</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><li>Vector files (AI, EPS, SVG or high-res PDF) give the cleanest result</li><li>PNG or JPG at 300 DPI minimum if vector is unavailable</li><li>Specify thread colours using Pantone or a physical swatch</li><li>Approve a digital mock-up before bulk embroidery begins</li></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Uploading your logo when ordering online</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>On Uniform.lk product pages, you can upload your company logo and select placement zones directly when adding to cart. One file per order is usually enough — we apply it to each garment in your size run. For complex multi-placement orders (chest plus sleeve plus back), contact us for a custom quote.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Ordering for a team of 20 or more? Request free sampling on our <a href="/bulk-orders/">bulk orders page</a> and we will embroider your logo on a test garment before full production.</p>
+<!-- /wp:paragraph -->`,
+  },
+  {
+    slug: 'planning-bulk-uniform-order-timeline',
+    title: 'How to Plan a Bulk Uniform Order: Timeline, Sampling and Delivery',
+    excerpt: 'From size survey to islandwide delivery — a step-by-step timeline for HR and procurement teams ordering uniforms in Sri Lanka.',
+    image: 'bulk-order-banner',
+    imageAlt: 'Bulk uniform order planning for corporate teams in Sri Lanka',
+    content: `<!-- wp:paragraph -->
+<p>Ordering uniforms for 30, 100 or 500 staff is a procurement project, not a single purchase. The teams that get it right build in time for measurement, sampling, artwork approval and production — and avoid the scramble of issuing ill-fitting garments on a new hire's first day.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Typical timeline for a bulk order</h2>
+<!-- /wp:heading -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Week 1–2: Scoping and sizing</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Confirm headcount by role and gender-specific garment types. Run a measurement survey — chest and waist as minimum — and map each person to a size using the <a href="/size-guide/">Uniform.lk size chart</a>. Identify your size run: how many XS, S, M, L and so on.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Week 2–3: Sampling</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Order samples in your three most common sizes plus one size up and down. Have staff wear them through a normal shift. Check shoulder mobility, collar comfort and fabric feel after two hours. Adjust the size mix based on feedback before confirming the bulk order.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Week 3–4: Artwork and approval</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Submit logo files and confirm embroidery placement. Approve a digital mock-up or physical sample with branding applied. Production should not start until artwork is signed off — changes after cutting are expensive.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Week 4–8: Production and delivery</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Standard lead time for bulk orders is 3–5 weeks after approval, depending on quantity and customization. Uniform.lk offers <strong>free islandwide delivery</strong> across Sri Lanka. Plan to receive, check and distribute by department before your target launch date.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Bulk pricing tiers</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Volume discounts apply at 10, 20, 50 and 100+ pieces per style. Orders below 10 units per style carry a small-order surcharge — the cart will show this before checkout. For predictable annual budgets, ask about scheduled reorders with held size runs and spare stock.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Checklist before you confirm</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><li>Size run matches measurement data, not guesses</li><li>10% spare stock in top three sizes for new hires</li><li>Logo artwork approved in writing</li><li>Delivery address can receive cartons during business hours</li><li>HR has a distribution plan by department and size</li></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>Ready to start? <a href="/bulk-orders/">Request a bulk quote</a>, call <a href="tel:+94777713314">+94 77 771 3314</a> or browse the <a href="/shop/">full uniform catalogue</a>.</p>
+<!-- /wp:paragraph -->`,
+  },
+  {
+    slug: 'industrial-workwear-safety-guide-sri-lanka',
+    title: 'Industrial Workwear & Hi-Vis Safety: What Sri Lankan Sites Need',
+    excerpt: 'Coveralls, hi-vis vests and site jackets — choosing workwear that meets safety visibility requirements and survives daily use in Sri Lankan conditions.',
+    image: 'category-industrial',
+    imageAlt: 'Industrial workers in hi-vis safety vests and workwear, Sri Lanka',
+    content: `<!-- wp:paragraph -->
+<p>Construction sites, warehouses, logistics yards and factory floors in Sri Lanka have specific uniform requirements: visibility for safety, durability for daily wear, and fabrics that cope with heat without falling apart after twenty wash cycles. Procurement teams often discover too late that cheap workwear costs more when replacements are needed every few months.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Hi-visibility garments</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Hi-vis vests and shirts use fluorescent fabric with reflective tape to keep workers visible to vehicles and machinery. For outdoor sites — road work, port operations, building construction — Class 2 or Class 3 hi-vis (under EN ISO 20471) is commonly specified. In Sri Lanka's bright sunlight, fluorescent orange and yellow both perform well; the choice often comes down to company colour standards and what contrasts with the site environment.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Coveralls and work suits</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Full coveralls protect against dust, grease and minor splashes. Look for reinforced knees, sturdy zips and breathable panels if staff work in non-air-conditioned spaces. Cotton drill at 240 GSM and above lasts longer than thin poly-cotton on active sites.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Work shirts and cargo trousers</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>For supervisors and technicians who do not need full coveralls, heavy-duty work shirts and cargo trousers with multiple pockets are standard. Dark colours hide stains; reinforced stitching at stress points extends garment life. Embroidered company logos on hi-vis garments should not cover reflective tape.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Sizing and replacement planning</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Industrial teams often need a wider size range than office staff. Include 3XL and 4XL in your size run survey. Plan for higher replacement rates on active sites — 20–30% annual turnover on coveralls is normal for heavy-use roles.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><li>Specify reflective tape placement for your safety officer's approval</li><li>Order spare vests — they are lost and damaged more often than shirts</li><li>Match boot and PPE policies to uniform trouser leg length</li><li>Keep a site stock cupboard for new contractor inductions</li></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>Browse <a href="/product-category/industrial-workwear/">industrial and workwear</a> including coveralls, hi-vis vests, work shirts and site jackets. For site-wide contracts, <a href="/contact/">contact us</a> for a tailored quote.</p>
+<!-- /wp:paragraph -->`,
+  },
 ];
 
 async function ensureCategory(name) {
