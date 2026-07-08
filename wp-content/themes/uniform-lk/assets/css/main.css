@@ -1075,13 +1075,25 @@ header.wp-block-template-part {
 	}
 }
 
-.ul-blog-grid .wp-block-post-template {
+.ul-blog-grid .wp-block-post-template,
+.ul-blog-archive .wp-block-post-template {
 	display: grid;
 	grid-template-columns: 1fr;
 	gap: 24px;
+	align-items: stretch;
+}
+
+.ul-blog-grid .wp-block-post-template > li,
+.ul-blog-archive .wp-block-post-template > li {
+	display: flex;
+	min-height: 100%;
 }
 
 .ul-blog-card {
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+	min-height: 420px;
 	background: var(--paper);
 	border: 1px solid var(--mist);
 	border-radius: var(--radius);
@@ -1095,29 +1107,66 @@ header.wp-block-template-part {
 	box-shadow: var(--shadow-hover);
 }
 
+.ul-blog-card .wp-block-post-featured-image {
+	flex-shrink: 0;
+	margin: 0;
+}
+
 .ul-blog-card .wp-block-post-featured-image img {
 	aspect-ratio: 16 / 9;
 	object-fit: cover;
 	width: 100%;
+	height: auto;
+	display: block;
 }
 
-.ul-blog-card .wp-block-post-title,
-.ul-blog-card .wp-block-post-excerpt {
+.ul-blog-card .wp-block-post-title {
+	margin: 16px 0 8px;
 	padding-inline: 20px;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	min-height: calc(2 * 1.35 * 1.125rem);
+}
+
+.ul-blog-card .wp-block-post-date {
+	flex-shrink: 0;
+	margin: 0 0 12px;
+	padding-inline: 20px;
+	font-size: 0.85rem;
+	color: var(--slate);
 }
 
 .ul-blog-card .wp-block-post-excerpt {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+	margin-top: auto;
+	padding-inline: 20px;
 	padding-bottom: 20px;
 }
 
+.ul-blog-card .wp-block-post-excerpt p {
+	margin: 0;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 3;
+	overflow: hidden;
+	min-height: calc(3 * 1.6 * 1rem);
+}
+
 @media (min-width: 768px) {
-	.ul-blog-grid .wp-block-post-template {
+	.ul-blog-grid .wp-block-post-template,
+	.ul-blog-archive .wp-block-post-template {
 		grid-template-columns: repeat(2, 1fr);
 	}
 }
 
 @media (min-width: 1024px) {
-	.ul-blog-grid .wp-block-post-template {
+	.ul-blog-grid .wp-block-post-template,
+	.ul-blog-archive .wp-block-post-template {
 		grid-template-columns: repeat(3, 1fr);
 	}
 }

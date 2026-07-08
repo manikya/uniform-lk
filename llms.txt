@@ -1,0 +1,60 @@
+# Uniform.lk
+
+> Sri Lanka's professional uniform manufacturer and supplier. B2B and team orders for corporate, hospitality, healthcare, industrial, security, school, spa/salon, and event wear. Made in Sri Lanka. Islandwide delivery. Custom embroidery and logo printing. Currency: LKR (Rs).
+
+Uniform.lk is operated by S.U.G. INTERNATIONAL (PVT) LTD. Tagline: "Uniforms Designed for Excellence".
+
+## Primary pages
+
+- [Shop](https://uniform.lk/shop/): Browse all uniforms — variable products with size and color options
+- [Bulk orders](https://uniform.lk/bulk-orders/): Volume pricing, quotes, and team outfitting (10+ pieces unlocks best rates)
+- [Size guide](https://uniform.lk/size-guide/): Measurement chart and sizing help
+- [About](https://uniform.lk/about/): Company background and quality standards
+- [Contact](https://uniform.lk/contact/): Phone, email, WhatsApp
+- [Blog](https://uniform.lk/blog/): Uniform guides and industry insights for Sri Lankan businesses
+
+## Shop by industry
+
+- [Corporate uniforms](https://uniform.lk/product-category/corporate-uniforms/): Office shirts, blouses, blazers, trousers, kurtis
+- [Hotel & hospitality](https://uniform.lk/product-category/hotel-hospitality-uniforms/): Chef coats, front-office wear, service shirts, aprons
+- [Healthcare uniforms](https://uniform.lk/product-category/healthcare-uniforms/): Scrubs, lab coats, nurse tunics, patient gowns
+- [Spa & salon](https://uniform.lk/product-category/spa-salon-uniforms/): Therapist tunics, salon smocks, spa wear
+- [Industrial & workwear](https://uniform.lk/product-category/industrial-workwear/): Coveralls, hi-vis vests, work shirts, cargo trousers
+- [Security uniforms](https://uniform.lk/product-category/security-uniforms/): Tactical shirts, duty trousers, patrol jackets
+- [School uniforms](https://uniform.lk/product-category/school-uniforms/): School shirts and trousers
+- [T-shirts & polos](https://uniform.lk/product-category/t-shirts-polos/): Team polos and event crew tees
+
+## Ordering
+
+- **Ship to:** Sri Lanka only
+- **Shipping:** Free islandwide delivery
+- **Payment:** Direct bank transfer (BACS) at checkout — no card payments online
+- **Guest checkout:** Available; email and phone required
+- **Small orders:** Orders below 10 pieces per style may include a small-order adjustment at checkout
+- **Bulk pricing:** Best per-piece rates from 10+ pieces; volume discounts for larger teams
+
+## Policies
+
+- [Shipping & delivery](https://uniform.lk/shipping-delivery/)
+- [Returns & exchanges](https://uniform.lk/returns-exchanges/)
+- [Privacy policy](https://uniform.lk/privacy-policy/)
+- [Terms & conditions](https://uniform.lk/terms/)
+
+## Contact
+
+- Phone: +94 77 771 3314
+- Email: info@uniform.lk
+- WhatsApp: https://wa.me/94777713314
+- Address: Templers Road, Dehiwala-Mount Lavinia, Sri Lanka
+
+## Machine-readable
+
+- [Sitemap](https://uniform.lk/wp-sitemap.xml): All products, categories, pages, and blog posts
+- [WooCommerce REST API](https://uniform.lk/wp-json/wc/v3/): Product catalog (authenticated; for integrations only)
+- [Store API](https://uniform.lk/wp-json/wc/store/v1/): Cart and checkout session API (browser session required)
+
+## Optional
+
+- Product pages list available sizes (XS–4XL depending on style) and colors as selectable variations
+- Logo upload is supported on product pages for embroidery/printing placement
+- For quotes above standard checkout, use the bulk orders page or contact the team directly

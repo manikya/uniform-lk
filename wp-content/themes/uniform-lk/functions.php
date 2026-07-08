@@ -5,7 +5,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'UNIFORM_LK_VERSION', '1.5.6' );
+define( 'UNIFORM_LK_VERSION', '1.6.1' );
 define( 'UNIFORM_LK_BULK_MIN_QTY', 10 );
 define( 'UNIFORM_LK_SMALL_ORDER_MARKUP', 0.4 );
 
@@ -76,24 +76,149 @@ add_action(
 			)
 		);
 
-		$cart_qty = 0;
-		if ( function_exists( 'WC' ) && WC()->cart ) {
-			$cart_qty = (int) WC()->cart->get_cart_contents_count();
-		}
-
 		wp_localize_script(
 			'uniform-lk-main',
 			'uniformLkPricing',
 			array(
 				'bulkMinQty'       => UNIFORM_LK_BULK_MIN_QTY,
 				'smallOrderMarkup' => UNIFORM_LK_SMALL_ORDER_MARKUP,
-				'cartQty'          => $cart_qty,
+				'cartQty'          => uniform_lk_cart_contents_count(),
 				'modalMessage'     => uniform_lk_bulk_pricing_policy_html(),
 				'okLabel'          => __( 'OK, continue', 'uniform-lk' ),
 				'adjustLabel'      => __( 'Adjust quantity', 'uniform-lk' ),
 			)
 		);
 	}
+);
+
+/**
+ * Cart item count from the classic WooCommerce session cart.
+ */
+function uniform_lk_cart_contents_count(): int {
+	if ( ! function_exists( 'WC' ) ) {
+		return 0;
+	}
+
+	if ( null === WC()->cart ) {
+		wc_load_cart();
+	}
+
+	return WC()->cart ? (int) WC()->cart->get_cart_contents_count() : 0;
+}
+
+/**
+ * Cart badge markup for the header and AJAX fragment refresh.
+ */
+function uniform_lk_cart_count_badge_html(): string {
+	$cart_qty   = uniform_lk_cart_contents_count();
+	$cart_label = $cart_qty > 99 ? '99+' : (string) $cart_qty;
+
+	return sprintf(
+		'<span class="ul-cart-count" id="ul-cart-count"%s>%s</span>',
+		$cart_qty < 1 ? ' hidden' : '',
+		esc_html( $cart_label )
+	);
+}
+
+/**
+ * REST endpoint for live cart count (reads classic WC cart, not Store API).
+ */
+add_action(
+	'rest_api_init',
+	function () {
+		register_rest_route(
+			'uniform-lk/v1',
+			'/cart-count',
+			array(
+				'methods'             => 'GET',
+				'permission_callback' => '__return_true',
+				'callback'            => function () {
+					$response = new WP_REST_Response(
+						array(
+							'count' => uniform_lk_cart_contents_count(),
+						)
+					);
+					$response->header( 'Cache-Control', 'no-store, no-cache, must-revalidate' );
+
+					return $response;
+				},
+			)
+		);
+	}
+);
+
+/**
+ * Keep the header cart badge in sync after AJAX add-to-cart.
+ */
+add_filter(
+	'woocommerce_add_to_cart_fragments',
+	function ( array $fragments ): array {
+		$fragments['#ul-cart-count'] = uniform_lk_cart_count_badge_html();
+		return $fragments;
+	}
+);
+
+/**
+ * Front-end performance: drop unused scripts/styles on most pages.
+ */
+add_action(
+	'wp_enqueue_scripts',
+	function () {
+		wp_dequeue_style( 'hostinger-reach-subscription-block-css' );
+		wp_dequeue_script( 'hostinger-reach-subscription-block-view-js' );
+		wp_dequeue_style( 'wc-blocks-style' );
+		wp_dequeue_style( 'wc-blocks-style-coming-soon' );
+
+		$is_store_context = ( function_exists( 'is_woocommerce' ) && is_woocommerce() )
+			|| is_front_page()
+			|| is_cart()
+			|| is_checkout()
+			|| ( function_exists( 'is_account_page' ) && is_account_page() );
+
+		if ( ! $is_store_context ) {
+			wp_dequeue_style( 'woocommerce-general' );
+			wp_dequeue_style( 'woocommerce-layout' );
+			wp_dequeue_style( 'woocommerce-smallscreen' );
+			wp_dequeue_style( 'woocommerce-blocktheme' );
+		}
+
+		$needs_cart_fragments = is_cart()
+			|| is_checkout()
+			|| ( function_exists( 'is_account_page' ) && is_account_page() )
+			|| ( function_exists( 'is_woocommerce' ) && is_woocommerce() )
+			|| is_front_page();
+
+		if ( ! $needs_cart_fragments ) {
+			wp_dequeue_script( 'wc-cart-fragments' );
+		}
+
+		if ( ! is_product() ) {
+			wp_dequeue_script( 'wc-add-to-cart' );
+		}
+	},
+	100
+);
+
+/**
+ * Trim WordPress front-end overhead for anonymous visitors.
+ */
+add_action(
+	'init',
+	function () {
+		if ( is_admin() ) {
+			return;
+		}
+
+		remove_action( 'wp_head', 'print_emoji_detection_script', 7 );
+		remove_action( 'wp_print_styles', 'print_emoji_styles' );
+		remove_action( 'wp_print_scripts', 'print_emoji_detection_script' );
+		wp_deregister_script( 'wp-embed' );
+
+		if ( ! is_user_logged_in() ) {
+			wp_deregister_script( 'heartbeat' );
+		}
+	},
+	20
 );
 
 /**
@@ -333,6 +458,125 @@ add_filter(
 		return $rates;
 	},
 	20,
+	2
+);
+
+/**
+ * Sri Lanka–only checkout: free shipping, required phone/email, optional postcode.
+ */
+function uniform_lk_configure_store_countries(): void {
+	if ( ! function_exists( 'WC' ) ) {
+		return;
+	}
+
+	update_option( 'woocommerce_default_country', 'LK' );
+	update_option( 'woocommerce_allowed_countries', 'specific' );
+	update_option( 'woocommerce_specific_allowed_countries', array( 'LK' ) );
+	update_option( 'woocommerce_ship_to_countries', 'specific' );
+	update_option( 'woocommerce_specific_ship_to_countries', array( 'LK' ) );
+	update_option( 'woocommerce_checkout_phone_field', 'required' );
+	update_option( 'woocommerce_checkout_company_field', 'hidden' );
+}
+
+add_action( 'after_switch_theme', 'uniform_lk_configure_store_countries' );
+
+add_filter(
+	'woocommerce_countries_allowed_countries',
+	function ( array $countries ): array {
+		if ( isset( $countries['LK'] ) ) {
+			return array( 'LK' => $countries['LK'] );
+		}
+
+		return array( 'LK' => __( 'Sri Lanka', 'woocommerce' ) );
+	}
+);
+
+add_filter(
+	'woocommerce_countries_shipping_countries',
+	function ( array $countries ): array {
+		if ( isset( $countries['LK'] ) ) {
+			return array( 'LK' => $countries['LK'] );
+		}
+
+		return array( 'LK' => __( 'Sri Lanka', 'woocommerce' ) );
+	}
+);
+
+add_filter(
+	'woocommerce_get_country_locale',
+	function ( array $locale ): array {
+		$locale['LK']['postcode'] = array(
+			'required' => false,
+			'hidden'   => false,
+			'label'    => __( 'Postal code', 'uniform-lk' ),
+		);
+
+		return $locale;
+	}
+);
+
+add_filter(
+	'woocommerce_default_address_fields',
+	function ( array $fields ): array {
+		if ( isset( $fields['postcode'] ) ) {
+			$fields['postcode']['required'] = false;
+			$fields['postcode']['label']    = __( 'Postal code', 'uniform-lk' );
+		}
+
+		return $fields;
+	}
+);
+
+add_filter(
+	'woocommerce_billing_fields',
+	function ( array $fields ): array {
+		if ( isset( $fields['billing_email'] ) ) {
+			$fields['billing_email']['required'] = true;
+		}
+
+		if ( isset( $fields['billing_phone'] ) ) {
+			$fields['billing_phone']['required'] = true;
+			$fields['billing_phone']['label']    = __( 'Phone', 'uniform-lk' );
+		}
+
+		if ( isset( $fields['billing_postcode'] ) ) {
+			$fields['billing_postcode']['required'] = false;
+			$fields['billing_postcode']['label']    = __( 'Postal code', 'uniform-lk' );
+		}
+
+		return $fields;
+	}
+);
+
+add_filter(
+	'woocommerce_shipping_fields',
+	function ( array $fields ): array {
+		if ( isset( $fields['shipping_postcode'] ) ) {
+			$fields['shipping_postcode']['required'] = false;
+			$fields['shipping_postcode']['label']    = __( 'Postal code', 'uniform-lk' );
+		}
+
+		return $fields;
+	}
+);
+
+add_action(
+	'woocommerce_after_checkout_validation',
+	function ( $data, $errors ): void {
+		unset( $data );
+
+		$phone = isset( $_POST['billing_phone'] ) ? sanitize_text_field( wp_unslash( $_POST['billing_phone'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing
+		$email = isset( $_POST['billing_email'] ) ? sanitize_email( wp_unslash( $_POST['billing_email'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing
+
+		if ( '' === trim( $phone ) ) {
+			$errors->add( 'billing_phone', __( 'Please enter your phone number.', 'uniform-lk' ) );
+		}
+
+		if ( '' === trim( $email ) || ! is_email( $email ) ) {
+			$errors->add( 'billing_email', __( 'Please enter a valid email address.', 'uniform-lk' ) );
+		}
+	},
+	10,
 	2
 );
 
@@ -737,6 +981,41 @@ function uniform_lk_filter_sitemap_users( $provider, string $name ) {
 }
 
 add_filter( 'wp_sitemaps_add_provider', 'uniform_lk_filter_sitemap_users', 10, 2 );
+
+/**
+ * Exclude WooCommerce utility pages from the pages sitemap (they are noindexed).
+ *
+ * @param array<string, mixed> $args      Query arguments.
+ * @param string               $post_type Post type name.
+ * @return array<string, mixed>
+ */
+function uniform_lk_filter_sitemap_posts_query_args( array $args, string $post_type ): array {
+	if ( 'page' !== $post_type || ! function_exists( 'wc_get_page_id' ) ) {
+		return $args;
+	}
+
+	$exclude = array_filter(
+		array(
+			wc_get_page_id( 'cart' ),
+			wc_get_page_id( 'checkout' ),
+			wc_get_page_id( 'myaccount' ),
+		)
+	);
+
+	if ( empty( $exclude ) ) {
+		return $args;
+	}
+
+	$args['post__not_in'] = array_values(
+		array_unique(
+			array_merge( $args['post__not_in'] ?? array(), $exclude )
+		)
+	);
+
+	return $args;
+}
+
+add_filter( 'wp_sitemaps_posts_query_args', 'uniform_lk_filter_sitemap_posts_query_args', 10, 2 );
 
 /**
  * Noindex thin author and attribute archive pages.
@@ -2479,6 +2758,58 @@ function uniform_lk_menu_term_url( WP_Term $term ): string {
 }
 
 /**
+ * Profession nav items — keep in sync with scripts/profession-tags.mjs.
+ *
+ * @return array<int, array{slug: string, label: string}>
+ */
+function uniform_lk_profession_nav_items(): array {
+	return array(
+		array( 'slug' => 'chef', 'label' => 'Chef' ),
+		array( 'slug' => 'doctor', 'label' => 'Doctor' ),
+		array( 'slug' => 'nurse', 'label' => 'Nurse' ),
+		array( 'slug' => 'front-office', 'label' => 'Front office' ),
+		array( 'slug' => 'security-guard', 'label' => 'Security Guard' ),
+		array( 'slug' => 'therapist', 'label' => 'Therapist' ),
+		array( 'slug' => 'factory-worker', 'label' => 'Factory Worker' ),
+		array( 'slug' => 'teacher-student', 'label' => 'Teacher & Student' ),
+		array( 'slug' => 'office-staff', 'label' => 'Office Staff' ),
+		array( 'slug' => 'waiter', 'label' => 'Waiter' ),
+		array( 'slug' => 'housekeeping', 'label' => 'Housekeeping' ),
+		array( 'slug' => 'restaurant-cafe', 'label' => 'Restaurant & Cafe' ),
+		array( 'slug' => 'bartender', 'label' => 'Bartender' ),
+		array( 'slug' => 'receptionist', 'label' => 'Receptionist' ),
+		array( 'slug' => 'caregiver', 'label' => 'Caregiver' ),
+		array( 'slug' => 'salon-stylist', 'label' => 'Salon Stylist' ),
+		array( 'slug' => 'beauty-advisor', 'label' => 'Beauty Advisor' ),
+		array( 'slug' => 'construction-worker', 'label' => 'Construction Worker' ),
+		array( 'slug' => 'warehouse-staff', 'label' => 'Warehouse Staff' ),
+		array( 'slug' => 'mechanic', 'label' => 'Mechanic' ),
+		array( 'slug' => 'electrician', 'label' => 'Electrician' ),
+		array( 'slug' => 'engineer-technician', 'label' => 'Engineer & Technician' ),
+		array( 'slug' => 'driver', 'label' => 'Driver' ),
+		array( 'slug' => 'air-hostess', 'label' => 'Air Hostess' ),
+		array( 'slug' => 'event-crew', 'label' => 'Event Crew' ),
+	);
+}
+
+/**
+ * Resolve a profession tag archive URL.
+ *
+ * @param string $slug Profession tag slug.
+ */
+function uniform_lk_profession_tag_url( string $slug ): string {
+	$tag = get_term_by( 'slug', $slug, 'product_tag' );
+	if ( $tag instanceof WP_Term ) {
+		$link = get_term_link( $tag );
+		if ( ! is_wp_error( $link ) ) {
+			return $link;
+		}
+	}
+
+	return home_url( '/product-tag/' . $slug . '/' );
+}
+
+/**
  * Mega-menu navigation shortcode for header.
  *
  * @return string
@@ -2517,34 +2848,6 @@ function uniform_lk_mega_nav_html(): string {
 			'label' => __( 'T-Shirts', 'uniform-lk' ),
 			'slug'  => 't-shirts-polos',
 		),
-	);
-
-	$profession_slugs = array(
-		'chef',
-		'doctor',
-		'nurse',
-		'front-office',
-		'security-guard',
-		'therapist',
-		'factory-worker',
-		'teacher-student',
-		'office-staff',
-		'waiter',
-		'housekeeping',
-		'restaurant-cafe',
-		'bartender',
-		'receptionist',
-		'caregiver',
-		'salon-stylist',
-		'beauty-advisor',
-		'construction-worker',
-		'warehouse-staff',
-		'mechanic',
-		'electrician',
-		'engineer-technician',
-		'driver',
-		'air-hostess',
-		'event-crew',
 	);
 
 	ob_start();
@@ -2597,18 +2900,10 @@ function uniform_lk_mega_nav_html(): string {
 	}
 
 	$profession_links = array();
-	foreach ( $profession_slugs as $slug ) {
-		$tag = get_term_by( 'slug', $slug, 'product_tag' );
-		if ( ! $tag instanceof WP_Term ) {
-			continue;
-		}
-		$tag_link = get_term_link( $tag );
-		if ( is_wp_error( $tag_link ) ) {
-			continue;
-		}
+	foreach ( uniform_lk_profession_nav_items() as $item ) {
 		$profession_links[] = array(
-			'name' => $tag->name,
-			'url'  => $tag_link,
+			'name' => $item['label'],
+			'url'  => uniform_lk_profession_tag_url( $item['slug'] ),
 		);
 	}
 
@@ -2748,7 +3043,7 @@ function uniform_lk_header_actions_html(): string {
 		</a>
 		<a class="ul-cart-link" href="<?php echo esc_url( home_url( '/cart/' ) ); ?>" aria-label="<?php esc_attr_e( 'View cart', 'uniform-lk' ); ?>">
 			<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
-			<span class="ul-cart-count" id="ul-cart-count" hidden>0</span>
+			<?php echo uniform_lk_cart_count_badge_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 		</a>
 		<button class="ul-menu-toggle" id="ul-menu-toggle" type="button" aria-expanded="false" aria-controls="ul-nav" aria-label="<?php esc_attr_e( 'Toggle menu', 'uniform-lk' ); ?>">
 			<svg class="ul-menu-toggle__icon ul-menu-toggle__icon--menu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>

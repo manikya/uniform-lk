@@ -184,19 +184,26 @@
 	var cartCount = document.getElementById('ul-cart-count');
 
 	if (cartCount) {
+		var pricingConfig = window.uniformLkPricing || {};
+		var initialQty = parseInt(pricingConfig.cartQty, 10) || 0;
+
 		var renderCount = function (count) {
 			cartCount.textContent = count > 99 ? '99+' : String(count);
 			cartCount.hidden = count < 1;
 		};
 
 		var refreshCount = function () {
-			fetch('/wp-json/wc/store/v1/cart', { credentials: 'same-origin' })
+			fetch('/wp-json/uniform-lk/v1/cart-count', {
+				credentials: 'same-origin',
+				cache: 'no-store',
+				headers: { Accept: 'application/json' },
+			})
 				.then(function (res) {
 					return res.ok ? res.json() : null;
 				})
-				.then(function (cart) {
-					if (cart && typeof cart.items_count === 'number') {
-						renderCount(cart.items_count);
+				.then(function (data) {
+					if (data && typeof data.count === 'number') {
+						renderCount(data.count);
 					}
 				})
 				.catch(function () {
@@ -204,12 +211,40 @@
 				});
 		};
 
-		refreshCount();
+		renderCount(initialQty);
+
+		var scheduleRefresh = function () {
+			refreshCount();
+		};
+
+		if ('requestIdleCallback' in window) {
+			window.requestIdleCallback(scheduleRefresh, { timeout: 1500 });
+		} else {
+			window.setTimeout(scheduleRefresh, 400);
+		}
+
+		window.addEventListener('pageshow', function (event) {
+			if (event.persisted) {
+				refreshCount();
+			}
+		});
 
 		if (window.jQuery) {
 			window.jQuery(document.body).on(
 				'added_to_cart removed_from_cart updated_cart_totals updated_wc_div wc_fragments_refreshed',
-				refreshCount
+				function (_event, _fragments) {
+					if (_fragments && _fragments['#ul-cart-count']) {
+						var temp = document.createElement('div');
+						temp.innerHTML = _fragments['#ul-cart-count'];
+						var next = temp.querySelector('.ul-cart-count');
+						if (next) {
+							cartCount.textContent = next.textContent;
+							cartCount.hidden = next.hidden;
+							return;
+						}
+					}
+					refreshCount();
+				}
 			);
 		}
 

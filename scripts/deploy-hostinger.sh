@@ -23,6 +23,14 @@ WP="wp --path=${REMOTE_WP}"
 
 echo "==> Hostinger deploy: ${REMOTE_USER}@${REMOTE_HOST}:${REMOTE_WP}"
 
+if [[ -f "${ROOT}/llms.txt" ]]; then
+  echo "==> Syncing llms.txt"
+  rsync -az \
+    -e "${RSYNC_SSH}" \
+    "${ROOT}/llms.txt" \
+    "${REMOTE_USER}@${REMOTE_HOST}:${REMOTE_WP}/llms.txt"
+fi
+
 echo "==> Syncing theme (uniform-lk)"
 rsync -az --delete \
   -e "${RSYNC_SSH}" \
@@ -52,12 +60,44 @@ WP="${WP}"
 DOMAIN="${DOMAIN}"
 
 \${WP} plugin activate woocommerce --quiet 2>/dev/null || true
+\${WP} plugin is-active wp-mail-smtp >/dev/null 2>&1 || \${WP} plugin install wp-mail-smtp --activate --quiet 2>/dev/null || true
 \${WP} theme activate uniform-lk --quiet
 \${WP} option update timezone_string 'Asia/Colombo' --quiet
 \${WP} option update blogdescription "Sri Lanka's Professional Uniform Manufacturer & Supplier" --quiet
 \${WP} option update woocommerce_coming_soon no --quiet
 \${WP} option update woocommerce_store_pages_only no --quiet
+\${WP} option update woocommerce_default_country LK --quiet
+\${WP} option update woocommerce_allowed_countries specific --quiet
+\${WP} option update woocommerce_specific_allowed_countries '["LK"]' --format=json --quiet
+\${WP} option update woocommerce_ship_to_countries specific --quiet
+\${WP} option update woocommerce_specific_ship_to_countries '["LK"]' --format=json --quiet
+\${WP} option update woocommerce_checkout_phone_field required --quiet
+\${WP} option update woocommerce_checkout_company_field hidden --quiet
+\${WP} eval '
+\$checkout_id = (int) wc_get_page_id( "checkout" );
+if ( \$checkout_id > 0 ) {
+	\$content = (string) get_post_field( "post_content", \$checkout_id );
+	\$pattern = "/<!-- wp:woocommerce\\/checkout-shipping-methods-block -->.*?<!-- \\/wp:woocommerce\\/checkout-shipping-methods-block -->\\s*/s";
+	\$fixed   = preg_replace( \$pattern, "", \$content, 1, \$count );
+	if ( \$count > 0 && \$fixed !== \$content ) {
+		wp_update_post(
+			array(
+				"ID"           => \$checkout_id,
+				"post_content" => \$fixed,
+			)
+		);
+		echo "Removed duplicate checkout shipping-methods block\n";
+	}
+}
+' --quiet 2>/dev/null || true
 \${WP} user update 1 --display_name='Uniform.lk Team' --quiet 2>/dev/null || true
+\${WP} litespeed-option set optm-css_comb 1 --quiet 2>/dev/null || true
+\${WP} litespeed-option set optm-css_min 1 --quiet 2>/dev/null || true
+\${WP} litespeed-option set optm-js_comb 1 --quiet 2>/dev/null || true
+\${WP} litespeed-option set optm-js_min 1 --quiet 2>/dev/null || true
+\${WP} litespeed-option set optm-js_defer 1 --quiet 2>/dev/null || true
+\${WP} litespeed-option set media-lazy 1 --quiet 2>/dev/null || true
+\${WP} litespeed-option set cache-browser 1 --quiet 2>/dev/null || true
 \${WP} rewrite flush --hard --quiet
 \${WP} cache flush --quiet
 \${WP} litespeed-purge all 2>/dev/null || true
@@ -82,27 +122,29 @@ if [[ "${RUN_SEED}" == "1" ]]; then
   WP_APP_PASSWORD="${APP_PASS}" \
     node "${ROOT}/scripts/create-blog-posts.mjs" || echo "  ! create-blog-posts failed"
 
-  if [[ -n "${WC_CONSUMER_KEY:-}" && -n "${WC_CONSUMER_SECRET:-}" ]]; then
-    echo "==> Setting category images"
+  run_wc_script() {
+    local label="$1"
+    local script="$2"
+    echo "==> ${label}"
     WP_URL="${DOMAIN}" \
     WP_USERNAME="${WP_USER}" \
     WP_APP_PASSWORD="${APP_PASS}" \
     WC_CONSUMER_KEY="${WC_CONSUMER_KEY}" \
     WC_CONSUMER_SECRET="${WC_CONSUMER_SECRET}" \
-      node "${ROOT}/scripts/set-category-images.mjs" || echo "  ! set-category-images failed"
+      node "${ROOT}/scripts/${script}" || echo "  ! ${script} failed"
+  }
+
+  if [[ -n "${WC_CONSUMER_KEY:-}" && -n "${WC_CONSUMER_SECRET:-}" ]]; then
+    run_wc_script "Upgrading products to variable (sizes/colors)" "upgrade-to-variable.mjs"
+    run_wc_script "Setting category images" "set-category-images.mjs"
   elif [[ -f "${ROOT}/.env" ]] && grep -q '^WC_CONSUMER_KEY=' "${ROOT}/.env"; then
     set -a
     # shellcheck disable=SC1091
     source "${ROOT}/.env"
     set +a
     if [[ -n "${WC_CONSUMER_KEY:-}" && -n "${WC_CONSUMER_SECRET:-}" ]]; then
-      echo "==> Setting category images (from .env)"
-      WP_URL="${DOMAIN}" \
-      WP_USERNAME="${WP_USER}" \
-      WP_APP_PASSWORD="${APP_PASS}" \
-      WC_CONSUMER_KEY="${WC_CONSUMER_KEY}" \
-      WC_CONSUMER_SECRET="${WC_CONSUMER_SECRET}" \
-        node "${ROOT}/scripts/set-category-images.mjs" || echo "  ! set-category-images failed"
+      run_wc_script "Upgrading products to variable (sizes/colors, from .env)" "upgrade-to-variable.mjs"
+      run_wc_script "Setting category images (from .env)" "set-category-images.mjs"
     fi
   fi
 

@@ -113,12 +113,40 @@ async function ensurePaymentGateways() {
   }
 }
 
+async function ensureCheckoutSettings() {
+  console.log('\nSetting checkout country and field rules...');
+  await wcFetch('/settings/general/woocommerce_default_country', {
+    method: 'PUT',
+    body: { value: 'LK' },
+  });
+  await wcFetch('/settings/general/woocommerce_allowed_countries', {
+    method: 'PUT',
+    body: { value: 'specific' },
+  });
+  await wcFetch('/settings/general/woocommerce_specific_allowed_countries', {
+    method: 'PUT',
+    body: { value: ['LK'] },
+  });
+  await wcFetch('/settings/general/woocommerce_ship_to_countries', {
+    method: 'PUT',
+    body: { value: 'specific' },
+  });
+  await wcFetch('/settings/general/woocommerce_specific_ship_to_countries', {
+    method: 'PUT',
+    body: { value: ['LK'] },
+  });
+  console.log('  = Selling and shipping: Sri Lanka only');
+  console.log('  = Default country: LK');
+}
+
 async function main() {
   console.log('Setting up shipping zone...');
   const zoneId = await ensureSriLankaZone();
 
   console.log('\nSetting up payment gateways...');
   await ensurePaymentGateways();
+
+  await ensureCheckoutSettings();
 
   console.log('\n=== WooCommerce setup complete ===');
   console.log(`  Shipping zone: Sri Lanka (id ${zoneId})`);
