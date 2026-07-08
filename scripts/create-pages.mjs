@@ -141,31 +141,12 @@ const PAGES = [
     slug: 'size-guide',
     title: 'Size Guide',
     content: `<!-- wp:paragraph -->
-<p>Uniform.lk uses international sizing standards (XS through 5XL). Use the charts below for shirts and polos. For trousers and coveralls, waist measurements apply. When in doubt, order a sample before a bulk purchase — we offer free sampling for corporate accounts.</p>
+<p>Use our official Uniform.lk measurement chart for shirts, polos, trousers, coveralls and team orders. Download a copy for your staff or view the chart below. When in doubt, order a sample before a bulk purchase — we offer free sampling for corporate accounts.</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:heading -->
-<h2 class="wp-block-heading">Shirts and polos</h2>
-<!-- /wp:heading -->
-
-<!-- wp:html -->
-<table>
-<thead>
-<tr><th>Size</th><th>Chest (inches)</th><th>Waist (inches)</th></tr>
-</thead>
-<tbody>
-<tr><td>XS</td><td>34–36</td><td>28–30</td></tr>
-<tr><td>S</td><td>36–38</td><td>30–32</td></tr>
-<tr><td>M</td><td>38–40</td><td>32–34</td></tr>
-<tr><td>L</td><td>40–42</td><td>34–36</td></tr>
-<tr><td>XL</td><td>42–44</td><td>36–38</td></tr>
-<tr><td>2XL</td><td>44–46</td><td>38–40</td></tr>
-<tr><td>3XL</td><td>46–48</td><td>40–42</td></tr>
-<tr><td>4XL</td><td>48–50</td><td>42–44</td></tr>
-<tr><td>5XL</td><td>50–52</td><td>44–46</td></tr>
-</tbody>
-</table>
-<!-- /wp:html -->
+<!-- wp:shortcode -->
+[ul_size_chart]
+<!-- /wp:shortcode -->
 
 <!-- wp:heading -->
 <h2 class="wp-block-heading">How to measure</h2>
@@ -215,12 +196,8 @@ const PAGES = [
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>Shipping charges are calculated at checkout based on the total quantity in your order:</p>
+<p>Islandwide delivery is <strong>free</strong> on all orders across Sri Lanka. No minimum order value applies.</p>
 <!-- /wp:paragraph -->
-
-<!-- wp:list -->
-<ul class="wp-block-list"><li><strong>1–10 items:</strong> Rs 2,350</li><li><strong>11–30 items:</strong> Rs 5,450</li><li><strong>31+ items:</strong> Rs 5,450 plus Rs 200 for each additional 10 items</li></ul>
-<!-- /wp:list -->
 
 <!-- wp:heading -->
 <h2 class="wp-block-heading">Delivery time</h2>
@@ -500,7 +477,7 @@ const PAGES = [
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>The prices listed on Uniform.lk at the time of your order apply. These prices exclude taxes, and the final price (including taxes) will be displayed at checkout. For returns and exchanges, please contact Uniform.lk customer support at <a href="mailto:support@uniform.lk">support@uniform.lk</a>. See our <a href="/shipping-delivery/">Shipping &amp; Delivery</a> page for current delivery rates.</p>
+<p>The prices listed on Uniform.lk at the time of your order apply. These prices exclude taxes, and the final price (including taxes) will be displayed at checkout. For returns and exchanges, please contact Uniform.lk customer support at <a href="mailto:support@uniform.lk">support@uniform.lk</a>. See our <a href="/shipping-delivery/">Shipping &amp; Delivery</a> page for delivery details.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading -->

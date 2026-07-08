@@ -5,7 +5,30 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'UNIFORM_LK_VERSION', '1.3.6' );
+define( 'UNIFORM_LK_VERSION', '1.5.6' );
+define( 'UNIFORM_LK_BULK_MIN_QTY', 10 );
+define( 'UNIFORM_LK_SMALL_ORDER_MARKUP', 0.4 );
+
+/**
+ * Theme logo asset URL.
+ */
+function uniform_lk_logo_uri(): string {
+	return get_theme_file_uri( 'assets/images/logo.webp' );
+}
+
+/**
+ * Official measurement chart PDF URL.
+ */
+function uniform_lk_size_chart_uri(): string {
+	return get_theme_file_uri( 'assets/documents/uniformlk-measurement-chart.pdf' );
+}
+
+/**
+ * Size guide page URL.
+ */
+function uniform_lk_size_guide_url(): string {
+	return home_url( '/size-guide/' );
+}
 
 /**
  * Theme supports and editor styles.
@@ -52,6 +75,24 @@ add_action(
 				'in_footer' => true,
 			)
 		);
+
+		$cart_qty = 0;
+		if ( function_exists( 'WC' ) && WC()->cart ) {
+			$cart_qty = (int) WC()->cart->get_cart_contents_count();
+		}
+
+		wp_localize_script(
+			'uniform-lk-main',
+			'uniformLkPricing',
+			array(
+				'bulkMinQty'       => UNIFORM_LK_BULK_MIN_QTY,
+				'smallOrderMarkup' => UNIFORM_LK_SMALL_ORDER_MARKUP,
+				'cartQty'          => $cart_qty,
+				'modalMessage'     => uniform_lk_bulk_pricing_policy_html(),
+				'okLabel'          => __( 'OK, continue', 'uniform-lk' ),
+				'adjustLabel'      => __( 'Adjust quantity', 'uniform-lk' ),
+			)
+		);
 	}
 );
 
@@ -75,16 +116,18 @@ add_action(
 );
 
 /**
- * Theme favicon (red U logo on navy).
+ * Theme favicon pack (favicon.io).
  */
 add_action(
 	'wp_head',
 	function () {
 		$base = get_theme_file_uri( 'assets/images/favicon' );
 		$tags = array(
+			array( 'rel' => 'icon', 'href' => $base . '/favicon.ico', 'sizes' => 'any' ),
 			array( 'rel' => 'icon', 'type' => 'image/png', 'sizes' => '32x32', 'href' => $base . '/favicon-32x32.png' ),
 			array( 'rel' => 'icon', 'type' => 'image/png', 'sizes' => '16x16', 'href' => $base . '/favicon-16x16.png' ),
 			array( 'rel' => 'apple-touch-icon', 'sizes' => '180x180', 'href' => $base . '/apple-touch-icon.png' ),
+			array( 'rel' => 'manifest', 'href' => $base . '/site.webmanifest' ),
 		);
 
 		foreach ( $tags as $tag ) {
@@ -99,6 +142,8 @@ add_action(
 			}
 			printf( '<link%s href="%s">' . "\n", $attrs, esc_url( $href ) );
 		}
+
+		printf( '<meta name="theme-color" content="%s">' . "\n", esc_attr( '#ffffff' ) );
 	},
 	2
 );
@@ -108,6 +153,31 @@ add_action(
  */
 add_filter( 'loop_shop_columns', fn() => 4 );
 add_filter( 'loop_shop_per_page', fn() => 12 );
+
+/**
+ * Uniform.lk does not track stock — all purchasable products are always available.
+ */
+add_filter( 'woocommerce_product_manage_stock', '__return_false', 99 );
+add_filter( 'woocommerce_product_variation_manage_stock', '__return_false', 99 );
+add_filter( 'woocommerce_product_is_in_stock', '__return_true', 99 );
+add_filter( 'woocommerce_variation_is_active', '__return_true', 99 );
+add_filter( 'woocommerce_product_backorders_allowed', '__return_true', 99 );
+
+add_filter(
+	'woocommerce_get_availability',
+	function ( $availability, $product ) {
+		unset( $product );
+
+		return array(
+			'availability' => '',
+			'class'        => 'in-stock',
+		);
+	},
+	99,
+	2
+);
+
+remove_action( 'woocommerce_single_product_summary', 'woocommerce_template_single_availability', 10 );
 
 /**
  * Hide product reviews on single product pages.
@@ -165,12 +235,8 @@ function uniform_lk_add_to_cart_text( string $text, $product ): string {
 		return $text;
 	}
 
-	if ( $product->is_type( 'variable' ) ) {
+	if ( $product->is_type( array( 'simple', 'variable' ) ) ) {
 		return __( 'Order Now', 'uniform-lk' );
-	}
-
-	if ( $product->is_type( 'simple' ) ) {
-		return __( 'Add to Cart', 'uniform-lk' );
 	}
 
 	return $text;
@@ -178,6 +244,27 @@ function uniform_lk_add_to_cart_text( string $text, $product ): string {
 
 add_filter( 'woocommerce_product_add_to_cart_text', 'uniform_lk_add_to_cart_text', 10, 2 );
 add_filter( 'woocommerce_product_single_add_to_cart_text', 'uniform_lk_add_to_cart_text', 10, 2 );
+
+/**
+ * Simple products on shop grids link to the product page (not AJAX add-to-cart).
+ *
+ * @param string     $html    Add to cart link HTML.
+ * @param WC_Product $product Product.
+ * @return string
+ */
+function uniform_lk_loop_add_to_cart_link( string $html, WC_Product $product ): string {
+	if ( ! $product->is_type( 'simple' ) ) {
+		return $html;
+	}
+
+	return sprintf(
+		'<a href="%s" class="button product_type_simple">%s</a>',
+		esc_url( $product->get_permalink() ),
+		esc_html( uniform_lk_add_to_cart_text( '', $product ) )
+	);
+}
+
+add_filter( 'woocommerce_loop_add_to_cart_link', 'uniform_lk_loop_add_to_cart_link', 10, 2 );
 
 /**
  * Bulk pricing info card on single product pages (after related products).
@@ -214,33 +301,15 @@ add_action(
 );
 
 /**
- * Quantity-based islandwide delivery fee (flat_rate only).
+ * Islandwide delivery fee (flat_rate only). Currently free for all orders.
  *
  * @param array<string, mixed> $package WooCommerce shipping package.
  * @return int
  */
 function uniform_lk_delivery_fee_for_package( array $package ): int {
-	$qty = 0;
+	unset( $package );
 
-	foreach ( $package['contents'] as $item ) {
-		$qty += (int) ( $item['quantity'] ?? 0 );
-	}
-
-	if ( $qty <= 0 ) {
-		return 0;
-	}
-
-	if ( $qty <= 10 ) {
-		return 2350;
-	}
-
-	if ( $qty <= 30 ) {
-		return 5450;
-	}
-
-	$extra_blocks = (int) ceil( ( $qty - 30 ) / 10 );
-
-	return 5450 + ( $extra_blocks * 200 );
+	return 0;
 }
 
 add_filter(
@@ -258,11 +327,7 @@ add_filter(
 			}
 
 			$rates[ $rate_id ]->cost  = $fee;
-			$rates[ $rate_id ]->label = sprintf(
-				/* translators: %s: formatted delivery fee in LKR */
-				__( 'Islandwide Delivery (Rs %s)', 'uniform-lk' ),
-				number_format_i18n( $fee )
-			);
+			$rates[ $rate_id ]->label = __( 'Free Islandwide Delivery', 'uniform-lk' );
 		}
 
 		return $rates;
@@ -272,12 +337,339 @@ add_filter(
 );
 
 /**
+ * Total item quantity in the cart.
+ *
+ * @param WC_Cart|null $cart Cart instance.
+ * @return int
+ */
+function uniform_lk_cart_total_quantity( ?WC_Cart $cart = null ): int {
+	$cart = $cart ?? ( function_exists( 'WC' ) ? WC()->cart : null );
+
+	if ( ! $cart instanceof WC_Cart ) {
+		return 0;
+	}
+
+	$qty = 0;
+
+	foreach ( $cart->get_cart() as $item ) {
+		$qty += (int) ( $item['quantity'] ?? 0 );
+	}
+
+	return $qty;
+}
+
+/**
+ * Whether the small-order markup applies for a given quantity.
+ *
+ * @param int $quantity Total order quantity.
+ * @return bool
+ */
+function uniform_lk_small_order_markup_applies( int $quantity ): bool {
+	return $quantity > 0 && $quantity < UNIFORM_LK_BULK_MIN_QTY;
+}
+
+/**
+ * Adjust a catalog unit price for the order quantity.
+ *
+ * @param float $base_price      Catalog unit price (10+ piece rate).
+ * @param int   $order_quantity  Total order quantity.
+ * @return float
+ */
+function uniform_lk_adjusted_unit_price( float $base_price, int $order_quantity ): float {
+	if ( uniform_lk_small_order_markup_applies( $order_quantity ) ) {
+		return round( $base_price * ( 1 + UNIFORM_LK_SMALL_ORDER_MARKUP ) );
+	}
+
+	return $base_price;
+}
+
+/**
+ * Small-order markup as a whole-number percentage.
+ */
+function uniform_lk_small_order_markup_percent(): int {
+	return (int) ( UNIFORM_LK_SMALL_ORDER_MARKUP * 100 );
+}
+
+/**
+ * Sales copy: bulk pricing policy (product page, cart, checkout).
+ */
+function uniform_lk_bulk_pricing_policy_html(): string {
+	return sprintf(
+		/* translators: 1: minimum quantity, 2: surcharge percentage */
+		__( '<strong>Team-rate pricing from %1$d pieces.</strong> The price shown is our best per-piece rate for orders of %1$d or more. Need fewer? We can still fulfil your order — a %2$d%% small-order adjustment applies at checkout. Add more pieces to unlock the lowest rate.', 'uniform-lk' ),
+		UNIFORM_LK_BULK_MIN_QTY,
+		uniform_lk_small_order_markup_percent()
+	);
+}
+
+/**
+ * Sales copy when the small-order surcharge is active.
+ *
+ * @param int $quantity Current cart quantity.
+ */
+function uniform_lk_bulk_pricing_surcharge_html( int $quantity ): string {
+	$needed = max( 0, UNIFORM_LK_BULK_MIN_QTY - $quantity );
+
+	return sprintf(
+		/* translators: 1: current quantity, 2: pieces still needed, 3: minimum quantity, 4: surcharge percentage */
+		__( '<strong>Small-order adjustment applied.</strong> You have %1$d piece(s) in your cart — add %2$d more to reach %3$d and unlock team-rate pricing. A %4$d%% adjustment is included in your unit prices today.', 'uniform-lk' ),
+		$quantity,
+		$needed,
+		UNIFORM_LK_BULK_MIN_QTY,
+		uniform_lk_small_order_markup_percent()
+	);
+}
+
+/**
+ * Sales copy when team-rate pricing is unlocked.
+ */
+function uniform_lk_bulk_pricing_unlocked_html(): string {
+	return sprintf(
+		/* translators: %d: minimum quantity */
+		__( '<strong>You\'re getting team-rate pricing.</strong> Your order meets our %d-piece minimum — enjoy our best per-piece rate on every item.', 'uniform-lk' ),
+		UNIFORM_LK_BULK_MIN_QTY
+	);
+}
+
+/**
+ * Render bulk-pricing callout for checkout when surcharge applies.
+ */
+function uniform_lk_render_bulk_pricing_callout(): void {
+	if ( ! function_exists( 'WC' ) || ! WC()->cart || WC()->cart->is_empty() ) {
+		return;
+	}
+
+	$quantity = uniform_lk_cart_total_quantity();
+
+	if ( ! uniform_lk_small_order_markup_applies( $quantity ) ) {
+		return;
+	}
+	?>
+	<div class="ul-bulk-pricing-callout ul-bulk-pricing-callout--surcharge" role="status">
+		<p class="ul-bulk-pricing-callout__lead"><?php echo wp_kses_post( uniform_lk_bulk_pricing_surcharge_html( $quantity ) ); ?></p>
+		<p class="ul-bulk-pricing-callout__policy"><?php echo wp_kses_post( uniform_lk_bulk_pricing_policy_html() ); ?></p>
+	</div>
+	<?php
+}
+
+/**
+ * Small-order pricing modal shell (product + cart).
+ */
+function uniform_lk_render_bulk_pricing_modal(): void {
+	if ( ! is_product() && ! is_cart() ) {
+		return;
+	}
+	?>
+	<div class="ul-bulk-pricing-modal" id="ul-bulk-pricing-modal" hidden>
+		<div class="ul-bulk-pricing-modal__backdrop" data-ul-bulk-dismiss></div>
+		<div class="ul-bulk-pricing-modal__panel" role="dialog" aria-modal="true" aria-labelledby="ul-bulk-pricing-modal-title">
+			<h2 class="ul-bulk-pricing-modal__title" id="ul-bulk-pricing-modal-title"><?php esc_html_e( 'Small-order pricing', 'uniform-lk' ); ?></h2>
+			<div class="ul-bulk-pricing-modal__body"></div>
+			<div class="ul-bulk-pricing-modal__actions">
+				<button type="button" class="ul-btn ul-btn--ghost ul-bulk-pricing-modal__adjust"><?php esc_html_e( 'Adjust quantity', 'uniform-lk' ); ?></button>
+				<button type="button" class="ul-btn ul-btn--primary ul-bulk-pricing-modal__ok"><?php esc_html_e( 'OK, continue', 'uniform-lk' ); ?></button>
+			</div>
+		</div>
+	</div>
+	<?php
+}
+
+/**
+ * Read the current catalog unit price for a cart line product.
+ *
+ * @param WC_Product $product Product in cart.
+ * @return float
+ */
+function uniform_lk_get_catalog_unit_price( WC_Product $product ): float {
+	$fresh = wc_get_product( $product->get_id() );
+
+	if ( $fresh instanceof WC_Product ) {
+		return (float) $fresh->get_price();
+	}
+
+	return (float) $product->get_price( 'edit' );
+}
+
+add_action(
+	'woocommerce_before_calculate_totals',
+	function ( $cart ): void {
+		if ( is_admin() && ! defined( 'DOING_AJAX' ) ) {
+			return;
+		}
+
+		if ( ! $cart instanceof WC_Cart ) {
+			return;
+		}
+
+		if ( did_action( 'woocommerce_before_calculate_totals' ) >= 2 ) {
+			return;
+		}
+
+		$order_quantity = uniform_lk_cart_total_quantity( $cart );
+
+		foreach ( $cart->get_cart() as $cart_item ) {
+			$product = $cart_item['data'] ?? null;
+
+			if ( ! $product instanceof WC_Product ) {
+				continue;
+			}
+
+			$base_price = uniform_lk_get_catalog_unit_price( $product );
+			$product->set_price( uniform_lk_adjusted_unit_price( $base_price, $order_quantity ) );
+		}
+	},
+	20,
+	1
+);
+
+/**
+ * Bulk pricing messaging on checkout only (cart uses modal on update).
+ */
+add_action( 'woocommerce_before_checkout_form', 'uniform_lk_render_bulk_pricing_callout', 5 );
+add_action( 'wp_footer', 'uniform_lk_render_bulk_pricing_modal', 20 );
+
+/**
+ * Social profile URLs for schema sameAs.
+ *
+ * @return string[]
+ */
+function uniform_lk_social_profiles(): array {
+	return array(
+		'https://wa.me/94777713314',
+		'https://www.facebook.com/uniform.lk',
+		'https://www.instagram.com/uniform.lk',
+		'https://www.tiktok.com/@uniform.lk',
+		'https://twitter.com/uniform.lk',
+	);
+}
+
+/**
+ * Shorter document titles for SERP display.
+ *
+ * @param array<string, string> $parts Title parts.
+ * @return array<string, string>
+ */
+function uniform_lk_document_title_parts( array $parts ): array {
+	$parts['site'] = 'Uniform.lk';
+
+	if ( is_front_page() ) {
+		$parts['title'] = __( 'Professional Uniforms Manufacturer Sri Lanka', 'uniform-lk' );
+	}
+
+	return $parts;
+}
+
+add_filter( 'document_title_parts', 'uniform_lk_document_title_parts' );
+add_filter( 'document_title_separator', static fn() => '|' );
+
+/**
+ * Disable WooCommerce structured data (theme outputs its own JSON-LD).
+ */
+add_action(
+	'woocommerce_init',
+	function () {
+		if ( ! isset( WC()->structured_data ) ) {
+			return;
+		}
+
+		remove_action( 'wp_footer', array( WC()->structured_data, 'output_structured_data' ), 10 );
+	}
+);
+
+/**
+ * Exclude low-value archives from XML sitemaps.
+ *
+ * @param array<string, WP_Taxonomy> $taxonomies Registered taxonomies.
+ * @return array<string, WP_Taxonomy>
+ */
+function uniform_lk_filter_sitemap_taxonomies( array $taxonomies ): array {
+	unset( $taxonomies['pa_color'], $taxonomies['pa_size'] );
+
+	return $taxonomies;
+}
+
+add_filter( 'wp_sitemaps_taxonomies', 'uniform_lk_filter_sitemap_taxonomies' );
+
+/**
+ * Exclude author archives from XML sitemaps.
+ *
+ * @param WP_Sitemaps_Provider|false $provider Sitemap provider.
+ * @param string                     $name     Provider name.
+ * @return WP_Sitemaps_Provider|false
+ */
+function uniform_lk_filter_sitemap_users( $provider, string $name ) {
+	if ( 'users' === $name ) {
+		return false;
+	}
+
+	return $provider;
+}
+
+add_filter( 'wp_sitemaps_add_provider', 'uniform_lk_filter_sitemap_users', 10, 2 );
+
+/**
+ * Noindex thin author and attribute archive pages.
+ *
+ * @param array<string, bool|string> $robots Robots directives.
+ * @return array<string, bool|string>
+ */
+function uniform_lk_noindex_thin_archives( array $robots ): array {
+	if ( is_author() || is_tax( array( 'pa_color', 'pa_size' ) ) ) {
+		$robots['noindex'] = true;
+		$robots['follow']  = true;
+	}
+
+	return $robots;
+}
+
+add_filter( 'wp_robots', 'uniform_lk_noindex_thin_archives' );
+
+/**
+ * Build Product/Offer schema for JSON-LD.
+ *
+ * @param WC_Product $product Product object.
+ * @return array<string, mixed>
+ */
+function uniform_lk_product_offer_schema( WC_Product $product ): array {
+	$availability = $product->is_in_stock() ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock';
+	$url          = get_permalink( $product->get_id() );
+
+	if ( $product->is_type( 'variable' ) ) {
+		return array(
+			'@type'         => 'AggregateOffer',
+			'url'           => $url,
+			'priceCurrency' => 'LKR',
+			'lowPrice'      => wc_format_decimal( $product->get_variation_price( 'min', false ), 0 ),
+			'highPrice'     => wc_format_decimal( $product->get_variation_price( 'max', false ), 0 ),
+			'offerCount'    => count( $product->get_children() ),
+			'availability'  => $availability,
+		);
+	}
+
+	return array(
+		'@type'         => 'Offer',
+		'url'           => $url,
+		'priceCurrency' => 'LKR',
+		'price'         => wc_format_decimal( $product->get_price(), 0 ),
+		'availability'  => $availability,
+		'seller'        => array(
+			'@type' => 'Organization',
+			'name'  => 'Uniform.lk',
+		),
+	);
+}
+
+/**
  * Build meta description for current request.
  */
 function uniform_lk_meta_description(): string {
 	$description = '';
 
-	if ( is_singular() ) {
+	if ( is_front_page() ) {
+		$description = __( 'Shop corporate, hotel, healthcare and industrial uniforms made in Sri Lanka. Bulk pricing, custom embroidery, free islandwide delivery. Request a quote today.', 'uniform-lk' );
+	} elseif ( is_home() && ! is_front_page() ) {
+		$description = __( 'Uniform industry guides, sizing tips, fabric advice and bulk ordering insights for Sri Lankan businesses from Uniform.lk.', 'uniform-lk' );
+	} elseif ( is_singular() ) {
 		$post = get_queried_object();
 		if ( $post instanceof WP_Post ) {
 			if ( has_excerpt( $post ) ) {
@@ -367,14 +759,14 @@ function uniform_lk_print_json_ld( array $data ): void {
 add_action(
 	'wp_head',
 	function () {
-		$logo = get_theme_file_uri( 'assets/images/logo.webp' );
+		$logo = uniform_lk_logo_uri();
 
 		uniform_lk_print_json_ld(
 			array(
 				'@context' => 'https://schema.org',
 				'@graph'   => array(
 					array(
-						'@type'            => 'Organization',
+						'@type'            => array( 'Organization', 'LocalBusiness' ),
 						'@id'              => home_url( '/#organization' ),
 						'name'             => 'Uniform.lk',
 						'url'              => home_url( '/' ),
@@ -388,9 +780,8 @@ add_action(
 							'addressLocality' => 'Colombo',
 						),
 						'areaServed'       => 'Sri Lanka',
-						'sameAs'           => array(
-							'https://wa.me/94777713314',
-						),
+						'priceRange'       => '$$',
+						'sameAs'           => uniform_lk_social_profiles(),
 					),
 					array(
 						'@type'           => 'WebSite',
@@ -400,7 +791,7 @@ add_action(
 						'publisher'       => array( '@id' => home_url( '/#organization' ) ),
 						'potentialAction' => array(
 							'@type'       => 'SearchAction',
-							'target'      => home_url( '/?s={search_term_string}' ),
+							'target'      => home_url( '/shop/?s={search_term_string}' ),
 							'query-input' => 'required name=search_term_string',
 						),
 					),
@@ -426,8 +817,7 @@ add_action(
 			return;
 		}
 
-		$availability = $product->is_in_stock() ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock';
-		$image        = wp_get_attachment_image_url( $product->get_image_id(), 'large' );
+		$image = wp_get_attachment_image_url( $product->get_image_id(), 'large' );
 		if ( ! $image ) {
 			$image = get_theme_file_uri( 'assets/generated/images/site/homepage-hero.webp' );
 		}
@@ -444,17 +834,7 @@ add_action(
 				'@type' => 'Brand',
 				'name'  => 'Uniform.lk',
 			),
-			'offers'      => array(
-				'@type'         => 'Offer',
-				'url'           => get_permalink( $product->get_id() ),
-				'priceCurrency' => 'LKR',
-				'price'         => wc_format_decimal( $product->get_price(), 0 ),
-				'availability'  => $availability,
-				'seller'        => array(
-					'@type' => 'Organization',
-					'name'  => 'Uniform.lk',
-				),
-			),
+			'offers'      => uniform_lk_product_offer_schema( $product ),
 		);
 
 		uniform_lk_print_json_ld( $schema );
@@ -592,7 +972,7 @@ add_action(
 					'name'  => 'Uniform.lk',
 					'logo'  => array(
 						'@type' => 'ImageObject',
-						'url'   => get_theme_file_uri( 'assets/images/logo.webp' ),
+						'url'   => uniform_lk_logo_uri(),
 					),
 				),
 				'mainEntityOfPage' => get_permalink( $post_id ),
@@ -646,15 +1026,32 @@ function uniform_lk_logo_max_bytes(): int {
 /**
  * Handle a logo file upload; returns attachment data or WP_Error.
  *
- * @param string $file_key $_FILES key.
+ * @param string      $file_key $_FILES key.
+ * @param string|null $sub_key  Optional nested key for multi-file inputs.
  * @return array<string, string>|WP_Error
  */
-function uniform_lk_handle_logo_upload( string $file_key ) {
+function uniform_lk_handle_logo_upload( string $file_key, ?string $sub_key = null ) {
 	if ( empty( $_FILES[ $file_key ] ) || ! is_array( $_FILES[ $file_key ] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing
 		return new WP_Error( 'no_file', __( 'No file uploaded.', 'uniform-lk' ) );
 	}
 
-	$file = $_FILES[ $file_key ]; // phpcs:ignore WordPress.Security.NonceVerification.Missing
+	$files = $_FILES[ $file_key ]; // phpcs:ignore WordPress.Security.NonceVerification.Missing
+
+	if ( null !== $sub_key ) {
+		if ( empty( $files['name'][ $sub_key ] ) ) {
+			return new WP_Error( 'no_file', __( 'No file uploaded.', 'uniform-lk' ) );
+		}
+
+		$file = array(
+			'name'     => $files['name'][ $sub_key ],
+			'type'     => $files['type'][ $sub_key ],
+			'tmp_name' => $files['tmp_name'][ $sub_key ],
+			'error'    => $files['error'][ $sub_key ],
+			'size'     => $files['size'][ $sub_key ],
+		);
+	} else {
+		$file = $files;
+	}
 
 	if ( UPLOAD_ERR_NO_FILE === (int) $file['error'] ) {
 		return new WP_Error( 'no_file', __( 'No file uploaded.', 'uniform-lk' ) );
@@ -701,6 +1098,113 @@ function uniform_lk_handle_logo_upload( string $file_key ) {
 }
 
 /**
+ * Fixed logo slots for apparel (shirts, tunics, etc.).
+ *
+ * @return array<string, string>
+ */
+function uniform_lk_apparel_logo_slots(): array {
+	return array(
+		'left_chest'   => __( 'Left chest', 'uniform-lk' ),
+		'back'         => __( 'Back', 'uniform-lk' ),
+		'left_sleeve'  => __( 'Left sleeve', 'uniform-lk' ),
+		'right_sleeve' => __( 'Right sleeve', 'uniform-lk' ),
+	);
+}
+
+/**
+ * Whether the product supports multiple logo placements.
+ *
+ * @param WC_Product|null $product Product.
+ */
+function uniform_lk_supports_multiple_logos( ?WC_Product $product = null ): bool {
+	return 'apparel' === uniform_lk_logo_product_type( $product );
+}
+
+/**
+ * Normalize logo entries stored on a cart line.
+ *
+ * @param array<string, mixed> $cart_item Cart line.
+ * @return array<int, array<string, string>>
+ */
+function uniform_lk_cart_item_logos( array $cart_item ): array {
+	if ( ! empty( $cart_item['uniform_logos'] ) && is_array( $cart_item['uniform_logos'] ) ) {
+		return $cart_item['uniform_logos'];
+	}
+
+	if ( ! empty( $cart_item['uniform_logo'] ) && is_array( $cart_item['uniform_logo'] ) ) {
+		return array( $cart_item['uniform_logo'] );
+	}
+
+	return array();
+}
+
+/**
+ * Build compact cart rows for uploaded designs.
+ *
+ * @param array<int, array<string, string>> $logos Logo entries.
+ * @return array<int, array<string, string>>
+ */
+function uniform_lk_design_cart_rows( array $logos ): array {
+	if ( empty( $logos ) ) {
+		return array();
+	}
+
+	$rows          = array();
+	$notes         = '';
+	$placements    = array();
+	$filename      = $logos[0]['filename'] ?? '';
+	$single_design = true;
+
+	foreach ( $logos as $logo ) {
+		if ( ! empty( $logo['placement'] ) ) {
+			$placements[] = $logo['placement'];
+		}
+
+		if ( '' === $notes && ! empty( $logo['notes'] ) ) {
+			$notes = $logo['notes'];
+		}
+
+		if ( ( $logo['filename'] ?? '' ) !== $filename ) {
+			$single_design = false;
+		}
+	}
+
+	if ( $single_design && count( $logos ) > 1 ) {
+		$rows[] = array(
+			'key'   => __( 'Design', 'uniform-lk' ),
+			'value' => esc_html( $filename ),
+		);
+		$rows[] = array(
+			'key'   => __( 'Placements', 'uniform-lk' ),
+			'value' => esc_html( implode( ', ', $placements ) ),
+		);
+	} else {
+		foreach ( $logos as $logo ) {
+			$rows[] = array(
+				'key'   => $logo['placement'] ?? __( 'Design', 'uniform-lk' ),
+				'value' => esc_html(
+					sprintf(
+						/* translators: 1: filename, 2: placement */
+						__( '%1$s · %2$s', 'uniform-lk' ),
+						$logo['filename'] ?? '',
+						$logo['placement'] ?? ''
+					)
+				),
+			);
+		}
+	}
+
+	if ( '' !== $notes ) {
+		$rows[] = array(
+			'key'   => __( 'Design notes', 'uniform-lk' ),
+			'value' => esc_html( $notes ),
+		);
+	}
+
+	return $rows;
+}
+
+/**
  * Logo placement options for apparel (shirts, tunics, etc.).
  *
  * @return array<string, string>
@@ -715,7 +1219,7 @@ function uniform_lk_apparel_logo_placements(): array {
 }
 
 /**
- * Logo placement options for towels and linens.
+ * Logo placement options for towels, caps, ties, scarves and similar accessories.
  *
  * @return array<string, string>
  */
@@ -729,7 +1233,20 @@ function uniform_lk_towel_logo_placements(): array {
 }
 
 /**
- * Whether the product belongs to the spa-towels category.
+ * Product categories that use towel-style logo placements (single-select).
+ *
+ * @return string[]
+ */
+function uniform_lk_towel_like_category_slugs(): array {
+	return array(
+		'spa-towels',
+		'chef-caps-bandanas',
+		'hotel-accessories',
+	);
+}
+
+/**
+ * Whether the product uses towel-style logo placements (towels, caps, ties, scarves).
  *
  * @param WC_Product|null $product Product.
  */
@@ -739,7 +1256,7 @@ function uniform_lk_is_towel_product( ?WC_Product $product = null ): bool {
 		return false;
 	}
 
-	return has_term( 'spa-towels', 'product_cat', $product->get_id() );
+	return has_term( uniform_lk_towel_like_category_slugs(), 'product_cat', $product->get_id() );
 }
 
 /**
@@ -831,12 +1348,119 @@ function uniform_lk_logo_default_placement( ?WC_Product $product = null ): strin
 function uniform_lk_logo_placement_hint( ?WC_Product $product = null ): string {
 	switch ( uniform_lk_logo_product_type( $product ) ) {
 		case 'towel':
-			return __( 'Typical for towels: corner embroidery or a woven border band.', 'uniform-lk' );
+			return __( 'Upload your artwork and choose where the branding should be applied.', 'uniform-lk' );
 		case 'trouser':
-			return __( 'Typical for trousers: hip pocket, back pocket, or a side stripe.', 'uniform-lk' );
+			return __( 'Upload your artwork and choose where the branding should go.', 'uniform-lk' );
 		default:
-			return __( 'Typical for shirts and tunics: left chest or sleeve.', 'uniform-lk' );
+			return __( 'Upload your artwork and choose where it should be applied.', 'uniform-lk' );
 	}
+}
+
+/**
+ * Render placement pills for the design upload form.
+ *
+ * @param WC_Product|null $product Product.
+ * @param bool            $multi   Whether multiple placements are allowed.
+ */
+function uniform_lk_render_design_placement_pills( ?WC_Product $product = null, bool $multi = false ): void {
+	$product = $product ?? wc_get_product();
+
+	if ( $multi ) {
+		foreach ( uniform_lk_apparel_logo_slots() as $slot_key => $slot_label ) {
+			?>
+			<label class="ul-logo-placement-card">
+				<input type="checkbox" class="ul-logo-placement-card__input" name="uniform_logo_slot[<?php echo esc_attr( $slot_key ); ?>]" value="1">
+				<span class="ul-logo-placement-card__inner">
+					<span class="ul-logo-placement-card__check" aria-hidden="true"></span>
+					<span class="ul-logo-placement-card__title"><?php echo esc_html( $slot_label ); ?></span>
+				</span>
+			</label>
+			<?php
+		}
+
+		return;
+	}
+
+	$placements = uniform_lk_logo_placements_for_product( $product );
+	$default    = uniform_lk_logo_default_placement( $product );
+
+	foreach ( $placements as $value => $label ) {
+		?>
+		<label class="ul-logo-placement-card">
+			<input
+				type="radio"
+				class="ul-logo-placement-card__input"
+				name="uniform_logo_placement"
+				value="<?php echo esc_attr( $value ); ?>"
+				<?php checked( $value, $default ); ?>
+			>
+			<span class="ul-logo-placement-card__inner">
+				<span class="ul-logo-placement-card__check" aria-hidden="true"></span>
+				<span class="ul-logo-placement-card__title"><?php echo esc_html( $label ); ?></span>
+			</span>
+		</label>
+		<?php
+	}
+}
+
+/**
+ * Render compact design upload fields for the add-to-cart form.
+ *
+ * @param WC_Product|null $product Product.
+ */
+function uniform_lk_render_logo_upload_fields( ?WC_Product $product = null ): void {
+	$product = $product ?? wc_get_product();
+	$type    = uniform_lk_logo_product_type( $product );
+	$multi   = uniform_lk_supports_multiple_logos( $product );
+	?>
+	<div class="ul-logo-upload" id="ul-logo-upload" data-product-type="<?php echo esc_attr( $type ); ?>" data-multi-logo="<?php echo $multi ? '1' : '0'; ?>">
+		<div class="ul-logo-upload__header">
+			<div class="ul-logo-upload__heading">
+				<span class="ul-logo-upload__title"><?php esc_html_e( 'Add custom design / Company Logo', 'uniform-lk' ); ?></span>
+				<span class="ul-logo-upload__summary"><?php echo esc_html( uniform_lk_logo_placement_hint( $product ) ); ?></span>
+			</div>
+			<span class="ul-logo-upload__tag"><?php esc_html_e( 'Optional', 'uniform-lk' ); ?></span>
+		</div>
+
+		<div class="ul-logo-upload__panel" id="ul-logo-fields">
+			<div class="ul-logo-upload__field">
+				<div class="ul-variation-label">
+					<span class="ul-variation-label__name"><?php esc_html_e( 'Design file', 'uniform-lk' ); ?></span>
+				</div>
+				<div class="ul-logo-upload__file-row">
+					<input type="file" name="uniform_design_file" id="uniform_design_file" class="ul-logo-upload__file-input" accept=".png,.jpg,.jpeg,.pdf" hidden>
+					<button type="button" class="ul-btn ul-btn--secondary ul-logo-upload__browse" id="uniform_design_browse">
+						<?php esc_html_e( 'Upload design', 'uniform-lk' ); ?>
+					</button>
+					<span class="ul-logo-upload__filename" id="uniform_design_filename"><?php esc_html_e( 'No file chosen', 'uniform-lk' ); ?></span>
+				</div>
+				<p class="ul-logo-upload__file-hint"><?php esc_html_e( 'PNG, JPG or PDF · max 5 MB', 'uniform-lk' ); ?></p>
+			</div>
+
+			<div class="ul-logo-upload__field">
+				<div class="ul-variation-label">
+					<span class="ul-variation-label__name" id="uniform_logo_placement_label"><?php esc_html_e( 'Placement', 'uniform-lk' ); ?></span>
+				</div>
+				<div class="ul-logo-placement-grid" role="<?php echo $multi ? 'group' : 'radiogroup'; ?>" aria-labelledby="uniform_logo_placement_label">
+					<?php uniform_lk_render_design_placement_pills( $product, $multi ); ?>
+				</div>
+			</div>
+
+			<div class="ul-logo-upload__field">
+				<div class="ul-variation-label">
+					<label class="ul-variation-label__name" for="uniform_logo_notes"><?php esc_html_e( 'Notes', 'uniform-lk' ); ?></label>
+				</div>
+				<input
+					type="text"
+					name="uniform_logo_notes"
+					id="uniform_logo_notes"
+					class="ul-logo-upload__notes"
+					placeholder="<?php esc_attr_e( 'Thread colour, size, special instructions…', 'uniform-lk' ); ?>"
+				>
+			</div>
+		</div>
+	</div>
+	<?php
 }
 
 /**
@@ -863,40 +1487,7 @@ function uniform_lk_logo_placements_for_product( ?WC_Product $product = null ): 
 add_action(
 	'woocommerce_before_add_to_cart_button',
 	function () {
-		$placements = uniform_lk_logo_placements_for_product();
-		$type       = uniform_lk_logo_product_type();
-		?>
-		<div class="ul-logo-upload" id="ul-logo-upload" data-product-type="<?php echo esc_attr( $type ); ?>">
-			<div class="ul-logo-upload__head">
-				<h3><?php esc_html_e( 'Add your company logo', 'uniform-lk' ); ?></h3>
-				<span class="ul-logo-upload__tag"><?php esc_html_e( 'Optional', 'uniform-lk' ); ?></span>
-			</div>
-			<label class="ul-logo-upload__check">
-				<input type="checkbox" name="uniform_logo_enabled" value="1" id="uniform_logo_enabled">
-				<span><?php esc_html_e( 'I want to add my company logo to this order', 'uniform-lk' ); ?></span>
-			</label>
-			<div class="ul-logo-upload__fields" id="ul-logo-fields" hidden>
-				<p class="ul-logo-upload__field">
-					<label for="uniform_logo_file"><?php esc_html_e( 'Logo file', 'uniform-lk' ); ?></label>
-					<input type="file" name="uniform_logo_file" id="uniform_logo_file" accept=".png,.jpg,.jpeg,.pdf">
-					<span class="ul-logo-upload__hint"><?php esc_html_e( 'PNG, JPG or PDF — max 5 MB', 'uniform-lk' ); ?></span>
-				</p>
-				<p class="ul-logo-upload__field">
-					<label for="uniform_logo_placement"><?php esc_html_e( 'Placement', 'uniform-lk' ); ?></label>
-					<select name="uniform_logo_placement" id="uniform_logo_placement">
-						<?php foreach ( $placements as $value => $label ) : ?>
-							<option value="<?php echo esc_attr( $value ); ?>"><?php echo esc_html( $label ); ?></option>
-						<?php endforeach; ?>
-					</select>
-					<span class="ul-logo-upload__hint"><?php echo esc_html( uniform_lk_logo_placement_hint() ); ?></span>
-				</p>
-				<p class="ul-logo-upload__field">
-					<label for="uniform_logo_notes"><?php esc_html_e( 'Notes', 'uniform-lk' ); ?></label>
-					<input type="text" name="uniform_logo_notes" id="uniform_logo_notes" placeholder="<?php esc_attr_e( 'Thread colour, size preference, etc.', 'uniform-lk' ); ?>">
-				</p>
-			</div>
-		</div>
-		<?php
+		uniform_lk_render_logo_upload_fields();
 	},
 	10
 );
@@ -911,31 +1502,13 @@ add_action(
 add_filter(
 	'woocommerce_get_item_data',
 	function ( $item_data, $cart_item ) {
-		if ( empty( $cart_item['uniform_logo'] ) ) {
+		$logos = uniform_lk_cart_item_logos( $cart_item );
+
+		if ( empty( $logos ) ) {
 			return $item_data;
 		}
 
-		$logo = $cart_item['uniform_logo'];
-		$text = sprintf(
-			/* translators: 1: filename, 2: placement */
-			__( 'Logo: %1$s · Placement: %2$s', 'uniform-lk' ),
-			$logo['filename'],
-			$logo['placement']
-		);
-
-		$item_data[] = array(
-			'key'   => __( 'Customization', 'uniform-lk' ),
-			'value' => esc_html( $text ),
-		);
-
-		if ( ! empty( $logo['notes'] ) ) {
-			$item_data[] = array(
-				'key'   => __( 'Logo notes', 'uniform-lk' ),
-				'value' => esc_html( $logo['notes'] ),
-			);
-		}
-
-		return $item_data;
+		return array_merge( $item_data, uniform_lk_design_cart_rows( $logos ) );
 	},
 	10,
 	2
@@ -954,26 +1527,49 @@ add_action(
 	function ( $item, $cart_item_key, $values, $order ) {
 		unset( $cart_item_key, $order );
 
-		if ( empty( $values['uniform_logo'] ) ) {
+		$logos = uniform_lk_cart_item_logos( $values );
+
+		if ( empty( $logos ) ) {
 			return;
 		}
 
-		$logo = $values['uniform_logo'];
-		$item->add_meta_data( '_uniform_logo_url', esc_url_raw( $logo['url'] ), true );
-		$item->add_meta_data( '_uniform_logo_file', sanitize_text_field( $logo['file'] ), true );
-		$item->add_meta_data( '_uniform_logo_filename', sanitize_text_field( $logo['filename'] ), true );
-		$item->add_meta_data( '_uniform_logo_placement', sanitize_text_field( $logo['placement'] ), true );
-		if ( ! empty( $logo['notes'] ) ) {
-			$item->add_meta_data( '_uniform_logo_notes', sanitize_text_field( $logo['notes'] ), true );
+		$item->add_meta_data( '_uniform_logos', wp_json_encode( $logos ), true );
+
+		$display_parts = array();
+
+		foreach ( $logos as $index => $logo ) {
+			$position = $index + 1;
+			$item->add_meta_data( '_uniform_logo_' . $position . '_url', esc_url_raw( $logo['url'] ?? '' ), true );
+			$item->add_meta_data( '_uniform_logo_' . $position . '_file', sanitize_text_field( $logo['file'] ?? '' ), true );
+			$item->add_meta_data( '_uniform_logo_' . $position . '_filename', sanitize_text_field( $logo['filename'] ?? '' ), true );
+			$item->add_meta_data( '_uniform_logo_' . $position . '_placement', sanitize_text_field( $logo['placement'] ?? '' ), true );
+
+			if ( ! empty( $logo['notes'] ) ) {
+				$item->add_meta_data( '_uniform_logo_' . $position . '_notes', sanitize_text_field( $logo['notes'] ), true );
+			}
+
+			$display_parts[] = sprintf(
+				/* translators: 1: filename, 2: placement */
+				__( 'Design: %1$s · %2$s', 'uniform-lk' ),
+				$logo['filename'] ?? '',
+				$logo['placement'] ?? ''
+			);
 		}
 
-		$display = sprintf(
-			/* translators: 1: filename, 2: placement */
-			__( 'Logo: %1$s · Placement: %2$s', 'uniform-lk' ),
-			$logo['filename'],
-			$logo['placement']
-		);
-		$item->add_meta_data( __( 'Customization', 'uniform-lk' ), $display, true );
+		// Backward compatibility for single-logo orders.
+		if ( 1 === count( $logos ) ) {
+			$logo = $logos[0];
+			$item->add_meta_data( '_uniform_logo_url', esc_url_raw( $logo['url'] ?? '' ), true );
+			$item->add_meta_data( '_uniform_logo_file', sanitize_text_field( $logo['file'] ?? '' ), true );
+			$item->add_meta_data( '_uniform_logo_filename', sanitize_text_field( $logo['filename'] ?? '' ), true );
+			$item->add_meta_data( '_uniform_logo_placement', sanitize_text_field( $logo['placement'] ?? '' ), true );
+
+			if ( ! empty( $logo['notes'] ) ) {
+				$item->add_meta_data( '_uniform_logo_notes', sanitize_text_field( $logo['notes'] ), true );
+			}
+		}
+
+		$item->add_meta_data( __( 'Customization', 'uniform-lk' ), implode( ' | ', $display_parts ), true );
 	},
 	10,
 	4
@@ -1224,6 +1820,25 @@ add_action( 'admin_post_nopriv_uniform_bulk_quote', 'uniform_lk_process_bulk_quo
 add_action( 'admin_post_uniform_bulk_quote', 'uniform_lk_process_bulk_quote' );
 
 /**
+ * Resolve uploaded design file from POST.
+ *
+ * @return array<string, string>|WP_Error
+ */
+function uniform_lk_design_upload_from_post() {
+	$upload = uniform_lk_handle_logo_upload( 'uniform_design_file' );
+
+	if ( ! is_wp_error( $upload ) ) {
+		return $upload;
+	}
+
+	if ( 'no_file' !== $upload->get_error_code() ) {
+		return $upload;
+	}
+
+	return uniform_lk_handle_logo_upload( 'uniform_logo_file' );
+}
+
+/**
  * Build logo cart item payload from POST (upload once per request).
  *
  * @return array<string, mixed>
@@ -1239,30 +1854,68 @@ function uniform_lk_logo_cart_item_data_from_post(): array {
 	$loaded = true;
 	$cached = array();
 
-	if ( empty( $_POST['uniform_logo_enabled'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing
-		return $cached;
-	}
+	$product_id = absint( $_POST['product_id'] ?? $_POST['add-to-cart'] ?? 0 ); // phpcs:ignore WordPress.Security.NonceVerification.Missing
+	$product    = $product_id ? wc_get_product( $product_id ) : wc_get_product();
+	$notes      = isset( $_POST['uniform_logo_notes'] ) ? sanitize_text_field( wp_unslash( $_POST['uniform_logo_notes'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing
 
-	$placements = uniform_lk_logo_placements_for_product();
-	$default    = uniform_lk_logo_default_placement();
-
-	$placement_key = isset( $_POST['uniform_logo_placement'] ) ? sanitize_key( wp_unslash( $_POST['uniform_logo_placement'] ) ) : $default; // phpcs:ignore WordPress.Security.NonceVerification.Missing
-	$placement     = $placements[ $placement_key ] ?? $placements[ $default ];
-	$notes         = isset( $_POST['uniform_logo_notes'] ) ? sanitize_text_field( wp_unslash( $_POST['uniform_logo_notes'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing
-
-	$upload = uniform_lk_handle_logo_upload( 'uniform_logo_file' );
+	$upload = uniform_lk_design_upload_from_post();
 	if ( is_wp_error( $upload ) ) {
+		if ( 'no_file' === $upload->get_error_code() ) {
+			return $cached;
+		}
+
 		wc_add_notice( $upload->get_error_message(), 'error' );
 		return $cached;
 	}
 
+	if ( uniform_lk_supports_multiple_logos( $product ) ) {
+		$slots_enabled = isset( $_POST['uniform_logo_slot'] ) && is_array( $_POST['uniform_logo_slot'] ) // phpcs:ignore WordPress.Security.NonceVerification.Missing
+			? wp_unslash( $_POST['uniform_logo_slot'] ) // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+			: array();
+		$logos         = array();
+
+		foreach ( uniform_lk_apparel_logo_slots() as $slot_key => $slot_label ) {
+			if ( empty( $slots_enabled[ $slot_key ] ) ) {
+				continue;
+			}
+
+			$logos[] = array(
+				'slot'      => $slot_key,
+				'url'       => $upload['url'],
+				'file'      => $upload['file'],
+				'filename'  => $upload['name'],
+				'placement' => $slot_label,
+				'notes'     => $notes,
+			);
+		}
+
+		if ( empty( $logos ) ) {
+			wc_add_notice( __( 'Please select at least one placement for your design.', 'uniform-lk' ), 'error' );
+			return $cached;
+		}
+
+		$cached = array(
+			'uniform_logos' => $logos,
+		);
+
+		return $cached;
+	}
+
+	$placements    = uniform_lk_logo_placements_for_product( $product );
+	$default       = uniform_lk_logo_default_placement( $product );
+	$placement_key = isset( $_POST['uniform_logo_placement'] ) ? sanitize_key( wp_unslash( $_POST['uniform_logo_placement'] ) ) : $default; // phpcs:ignore WordPress.Security.NonceVerification.Missing
+	$placement     = $placements[ $placement_key ] ?? $placements[ $default ];
+
 	$cached = array(
-		'uniform_logo' => array(
-			'url'       => $upload['url'],
-			'file'      => $upload['file'],
-			'filename'  => $upload['name'],
-			'placement' => $placement,
-			'notes'     => $notes,
+		'uniform_logos' => array(
+			array(
+				'slot'      => $placement_key,
+				'url'       => $upload['url'],
+				'file'      => $upload['file'],
+				'filename'  => $upload['name'],
+				'placement' => $placement,
+				'notes'     => $notes,
+			),
 		),
 	);
 
@@ -1278,11 +1931,11 @@ add_filter(
 		unset( $product_id );
 
 		$logo_data = uniform_lk_logo_cart_item_data_from_post();
-		if ( empty( $logo_data['uniform_logo'] ) ) {
+		if ( empty( $logo_data['uniform_logos'] ) ) {
 			return $cart_item_data;
 		}
 
-		$cart_item_data['uniform_logo'] = $logo_data['uniform_logo'];
+		$cart_item_data['uniform_logos'] = $logo_data['uniform_logos'];
 		$cart_item_data['unique_key']   = md5( microtime() . wp_rand() ); // phpcs:ignore WordPress.WP.AlternativeFunctions.rand_wp_rand
 
 		return $cart_item_data;
@@ -1319,21 +1972,14 @@ function uniform_lk_build_variation_map( WC_Product_Variable $product ): array {
 
 		$key = $color . '|' . $size;
 
-		$max_qty = '';
-		if ( ! empty( $variation['max_qty'] ) ) {
-			$max_qty = (int) $variation['max_qty'];
-		} elseif ( ! empty( $variation['variation_is_active'] ) && ! empty( $variation['is_in_stock'] ) ) {
-			$max_qty = 9999;
-		} else {
-			$max_qty = 0;
-		}
+		$is_available = ! empty( $variation['variation_is_active'] ) && ! empty( $variation['is_purchasable'] );
 
 		$map[ $key ] = array(
-			'variation_id' => (int) $variation['variation_id'],
-			'price'        => (float) $variation['display_price'],
-			'in_stock'     => (bool) $variation['is_in_stock'],
-			'max_qty'      => $max_qty,
-			'is_purchasable' => (bool) $variation['is_purchasable'],
+			'variation_id'   => (int) $variation['variation_id'],
+			'price'          => (float) $variation['display_price'],
+			'in_stock'       => $is_available,
+			'max_qty'        => $is_available ? 9999 : 0,
+			'is_purchasable' => $is_available,
 		);
 	}
 
@@ -1499,7 +2145,7 @@ function uniform_lk_variable_add_to_cart(): void {
 		<div class="ul-size-run" id="ul-size-run">
 			<div class="ul-variation-label ul-size-run__head">
 				<span class="ul-variation-label__name"><?php esc_html_e( 'Quantity per size', 'uniform-lk' ); ?></span>
-				<a class="ul-size-guide" href="<?php echo esc_url( home_url( '/size-guide/' ) ); ?>"><?php esc_html_e( 'Size guide', 'uniform-lk' ); ?></a>
+				<a class="ul-size-guide" href="<?php echo esc_url( uniform_lk_size_guide_url() ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Size guide', 'uniform-lk' ); ?></a>
 			</div>
 
 			<div class="ul-size-run-grid" role="group" aria-label="<?php esc_attr_e( 'Quantity per size', 'uniform-lk' ); ?>">
@@ -1608,21 +2254,11 @@ function uniform_lk_process_size_run_add_to_cart(): void {
 		$variation_id = (int) $mapped['variation_id'];
 		$variation    = wc_get_product( $variation_id );
 
-		if ( ! $variation instanceof WC_Product_Variation || ! $variation->is_purchasable() || ! $variation->is_in_stock() ) {
+		if ( ! $variation instanceof WC_Product_Variation || ! $variation->is_purchasable() ) {
 			$label = $size_labels[ $size_slug ] ?? $size_slug;
 			/* translators: %s: size label */
-			wc_add_notice( sprintf( __( '%s is out of stock for the selected color.', 'uniform-lk' ), $label ), 'error' );
+			wc_add_notice( sprintf( __( '%s is not available in the selected color.', 'uniform-lk' ), $label ), 'error' );
 			continue;
-		}
-
-		if ( $variation->managing_stock() ) {
-			$stock_qty = $variation->get_stock_quantity();
-			if ( null !== $stock_qty && $qty > $stock_qty ) {
-				$label = $size_labels[ $size_slug ] ?? $size_slug;
-				/* translators: 1: size label, 2: available quantity */
-				wc_add_notice( sprintf( __( 'Only %2$d of size %1$s are available.', 'uniform-lk' ), $label, $stock_qty ), 'error' );
-				continue;
-			}
 		}
 
 		$attributes = array(
@@ -1872,10 +2508,10 @@ add_shortcode( 'ul_mega_nav', 'uniform_lk_mega_nav_html' );
  */
 function uniform_lk_logo_html(): string {
 	return sprintf(
-		'<a class="ul-logo" href="%1$s" aria-label="%2$s"><img src="%3$s" alt="%4$s" width="160" height="40"></a>',
+		'<a class="ul-logo" href="%1$s" aria-label="%2$s"><img src="%3$s" alt="%4$s" width="180" height="54"></a>',
 		esc_url( home_url( '/' ) ),
 		esc_attr__( 'Uniform.lk home', 'uniform-lk' ),
-		esc_url( get_theme_file_uri( 'assets/images/logo.webp' ) ),
+		esc_url( uniform_lk_logo_uri() ),
 		esc_attr__( 'Uniform.lk', 'uniform-lk' )
 	);
 }
@@ -1883,8 +2519,36 @@ function uniform_lk_logo_html(): string {
 add_shortcode( 'ul_logo', 'uniform_lk_logo_html' );
 
 /**
- * Client logo grid sourced from uniform.lk notable alliances.
+ * Embedded measurement chart PDF with download link.
  */
+function uniform_lk_size_chart_html(): string {
+	$pdf_url = uniform_lk_size_chart_uri();
+
+	ob_start();
+	?>
+	<section class="ul-size-chart" aria-label="<?php esc_attr_e( 'Measurement chart', 'uniform-lk' ); ?>">
+		<div class="ul-size-chart__actions">
+			<a class="ul-btn ul-btn--primary" href="<?php echo esc_url( $pdf_url ); ?>" download>
+				<?php esc_html_e( 'Download measurement chart (PDF)', 'uniform-lk' ); ?>
+			</a>
+			<a class="ul-btn ul-btn--ghost" href="<?php echo esc_url( $pdf_url ); ?>" target="_blank" rel="noopener noreferrer">
+				<?php esc_html_e( 'Open in new tab', 'uniform-lk' ); ?>
+			</a>
+		</div>
+		<div class="ul-size-chart__viewer">
+			<iframe
+				class="ul-size-chart__frame"
+				src="<?php echo esc_url( $pdf_url ); ?>#view=FitH"
+				title="<?php esc_attr_e( 'Uniform.lk measurement chart', 'uniform-lk' ); ?>"
+				loading="lazy"
+			></iframe>
+		</div>
+	</section>
+	<?php
+	return (string) ob_get_clean();
+}
+
+add_shortcode( 'ul_size_chart', 'uniform_lk_size_chart_html' );
 function uniform_lk_client_logos_html(): string {
 	$manifest_path = get_theme_file_path( 'assets/images/client-logos/manifest.json' );
 	$entries       = array();

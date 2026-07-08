@@ -55,8 +55,8 @@ async function ensureSriLankaZone() {
         body: {
           enabled: true,
           settings: {
-            title: { value: 'Islandwide Delivery' },
-            cost: { value: '2350' },
+            title: { value: 'Free Islandwide Delivery' },
+            cost: { value: '0' },
           },
         },
       });
@@ -81,8 +81,8 @@ async function ensureSriLankaZone() {
       body: {
         enabled: true,
         settings: {
-          title: { value: 'Islandwide Delivery' },
-          cost: { value: '2350' },
+          title: { value: 'Free Islandwide Delivery' },
+          cost: { value: '0' },
         },
       },
     });
@@ -122,7 +122,7 @@ async function main() {
 
   console.log('\n=== WooCommerce setup complete ===');
   console.log(`  Shipping zone: Sri Lanka (id ${zoneId})`);
-  console.log('  Methods: Islandwide Delivery (tiered by quantity)');
+  console.log('  Methods: Free Islandwide Delivery');
   console.log('  Payments: Direct Bank Transfer only (COD disabled)');
 }
 

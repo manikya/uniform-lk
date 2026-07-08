@@ -481,6 +481,206 @@
 		return 'Rs ' + rounded.toLocaleString('en-LK');
 	}
 
+	var pricingConfig = window.uniformLkPricing || {};
+	var bulkMinQty = parseInt(pricingConfig.bulkMinQty, 10) || 10;
+	var smallOrderMarkup = parseFloat(pricingConfig.smallOrderMarkup);
+	if (Number.isNaN(smallOrderMarkup)) {
+		smallOrderMarkup = 0.4;
+	}
+	var cartQty = parseInt(pricingConfig.cartQty, 10) || 0;
+
+	function smallOrderMultiplier(itemCount) {
+		var totalQty = cartQty + itemCount;
+		if (totalQty > 0 && totalQty < bulkMinQty) {
+			return 1 + smallOrderMarkup;
+		}
+		return 1;
+	}
+
+	function smallOrderApplies(quantity) {
+		return quantity > 0 && quantity < bulkMinQty;
+	}
+
+	function getProductFormQuantity(form) {
+		if (form.classList.contains('ul-size-run-form')) {
+			var count = 0;
+			form.querySelectorAll('.ul-size-run-cell input.qty').forEach(function (input) {
+				count += parseInt(input.value, 10) || 0;
+			});
+			return cartQty + count;
+		}
+
+		var qtyInput = form.querySelector('input.qty');
+		var addQty = qtyInput ? parseInt(qtyInput.value, 10) || 1 : 1;
+		return cartQty + addQty;
+	}
+
+	function getCartFormQuantity(form) {
+		var total = 0;
+		form.querySelectorAll('input.qty').forEach(function (input) {
+			total += parseInt(input.value, 10) || 0;
+		});
+		return total;
+	}
+
+	function focusFormQuantity(form) {
+		if (!form) {
+			return;
+		}
+
+		var target = form.querySelector('.ul-size-run-grid input.qty:not([disabled]), input.qty:not([disabled])');
+		var scrollTarget = form.querySelector('.ul-size-run') || form.querySelector('.quantity') || form;
+
+		if (scrollTarget && scrollTarget.scrollIntoView) {
+			scrollTarget.scrollIntoView({ behavior: 'smooth', block: 'center' });
+		}
+
+		if (target) {
+			target.focus();
+			if (typeof target.select === 'function') {
+				target.select();
+			}
+		}
+	}
+
+	function showBulkPricingModal(onConfirm, onAdjust) {
+		var modal = document.getElementById('ul-bulk-pricing-modal');
+		if (!modal) {
+			if (typeof onConfirm === 'function') {
+				onConfirm();
+			}
+			return;
+		}
+
+		var body = modal.querySelector('.ul-bulk-pricing-modal__body');
+		var okBtn = modal.querySelector('.ul-bulk-pricing-modal__ok');
+		var adjustBtn = modal.querySelector('.ul-bulk-pricing-modal__adjust');
+		var backdrop = modal.querySelector('[data-ul-bulk-dismiss]');
+		var message = pricingConfig.modalMessage || '';
+
+		if (body) {
+			body.innerHTML = message;
+		}
+		if (okBtn && pricingConfig.okLabel) {
+			okBtn.textContent = pricingConfig.okLabel;
+		}
+		if (adjustBtn && pricingConfig.adjustLabel) {
+			adjustBtn.textContent = pricingConfig.adjustLabel;
+		}
+
+		function close() {
+			modal.hidden = true;
+			document.body.classList.remove('ul-modal-open');
+			okBtn.removeEventListener('click', handleOk);
+			if (adjustBtn) {
+				adjustBtn.removeEventListener('click', handleAdjust);
+			}
+			if (backdrop) {
+				backdrop.removeEventListener('click', handleAdjust);
+			}
+			document.removeEventListener('keydown', handleKeydown);
+		}
+
+		function handleOk() {
+			close();
+			if (typeof onConfirm === 'function') {
+				onConfirm();
+			}
+		}
+
+		function handleAdjust() {
+			close();
+			if (typeof onAdjust === 'function') {
+				onAdjust();
+			}
+		}
+
+		function handleKeydown(event) {
+			if (event.key === 'Escape') {
+				handleAdjust();
+			}
+		}
+
+		modal.hidden = false;
+		document.body.classList.add('ul-modal-open');
+		okBtn.addEventListener('click', handleOk);
+		if (adjustBtn) {
+			adjustBtn.addEventListener('click', handleAdjust);
+		}
+		if (backdrop) {
+			backdrop.addEventListener('click', handleAdjust);
+		}
+		document.addEventListener('keydown', handleKeydown);
+		if (adjustBtn) {
+			adjustBtn.focus();
+		} else {
+			okBtn.focus();
+		}
+	}
+
+	function submitFormAfterBulkConfirm(form, submitter) {
+		form.dataset.ulBulkConfirmed = '1';
+
+		var trigger = submitter && form.contains(submitter)
+			? submitter
+			: form.querySelector(
+				'button[name="uniform_lk_add_size_run"], button[name="update_cart"], button[name="add-to-cart"], button[type="submit"], input[type="submit"]'
+			);
+
+		if (typeof form.requestSubmit === 'function' && trigger) {
+			form.requestSubmit(trigger);
+			return;
+		}
+
+		if (trigger && trigger.name) {
+			var hidden = document.createElement('input');
+			hidden.type = 'hidden';
+			hidden.name = trigger.name;
+			hidden.value = trigger.value || '1';
+			form.appendChild(hidden);
+			form.submit();
+			form.removeChild(hidden);
+			return;
+		}
+
+		form.submit();
+	}
+
+	function bindBulkPricingGuard(form, getQuantity) {
+		if (!form || form.dataset.ulBulkGuardInit) {
+			return;
+		}
+
+		form.dataset.ulBulkGuardInit = '1';
+		form.addEventListener('submit', function (event) {
+			if (form.dataset.ulBulkConfirmed === '1') {
+				form.dataset.ulBulkConfirmed = '';
+				return;
+			}
+
+			var quantity = getQuantity(form);
+			if (!smallOrderApplies(quantity)) {
+				return;
+			}
+
+			event.preventDefault();
+			var submitter = event.submitter || null;
+			showBulkPricingModal(
+				function () {
+					submitFormAfterBulkConfirm(form, submitter);
+				},
+				function () {
+					focusFormQuantity(form);
+				}
+			);
+		});
+	}
+
+	function initCartBulkPricing() {
+		var cartForm = document.querySelector('form.woocommerce-cart-form');
+		bindBulkPricingGuard(cartForm, getCartFormQuantity);
+	}
+
 	function swapProductImage(url) {
 		if (!url) {
 			return;
@@ -582,7 +782,7 @@
 				totalCount.textContent = String(count);
 			}
 			if (totalPrice) {
-				totalPrice.textContent = formatPrice(price);
+				totalPrice.textContent = formatPrice(price * smallOrderMultiplier(count));
 			}
 			if (submitBtn) {
 				submitBtn.disabled = count < 1 || !color;
@@ -749,13 +949,44 @@
 			}
 		}
 
-		var logoToggle = document.getElementById('uniform_logo_enabled');
-		var logoFields = document.getElementById('ul-logo-fields');
-		if (logoToggle && logoFields) {
-			logoToggle.addEventListener('change', function () {
-				logoFields.hidden = !logoToggle.checked;
-			});
+		var logoUpload = document.getElementById('ul-logo-upload');
+		if (logoUpload && !logoUpload.dataset.ulLogoInit) {
+			logoUpload.dataset.ulLogoInit = '1';
+
+			var browseBtn = document.getElementById('uniform_design_browse');
+			var designFile = document.getElementById('uniform_design_file');
+			var designFilename = document.getElementById('uniform_design_filename');
+			var emptyLabel = designFilename ? designFilename.textContent : 'No file chosen';
+
+			if (browseBtn && designFile) {
+				browseBtn.addEventListener('click', function () {
+					designFile.click();
+				});
+			}
+
+			if (designFile) {
+				designFile.addEventListener('change', function () {
+					var file = designFile.files && designFile.files[0];
+
+					if (!designFilename) {
+						return;
+					}
+
+					if (!file) {
+						designFilename.textContent = emptyLabel;
+						designFilename.classList.remove('has-file');
+						logoUpload.classList.remove('has-design');
+						return;
+					}
+
+					designFilename.textContent = file.name;
+					designFilename.classList.add('has-file');
+					logoUpload.classList.add('has-design');
+				});
+			}
 		}
+
+		bindBulkPricingGuard(form, getProductFormQuantity);
 	}
 
 	document.querySelectorAll('.woocommerce .quantity').forEach(function (quantityEl) {
@@ -765,10 +996,12 @@
 	});
 
 	initProductForm();
+	initCartBulkPricing();
 
 	if (window.MutationObserver) {
 		var mo = new MutationObserver(function () {
 			initProductForm();
+			initCartBulkPricing();
 			document.querySelectorAll('.woocommerce-cart-form .quantity, .woocommerce .quantity').forEach(enhanceQuantity);
 		});
 		mo.observe(document.body, { childList: true, subtree: true });

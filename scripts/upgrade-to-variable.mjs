@@ -109,11 +109,6 @@ function resolveSizes(key) {
   return SIZE_RANGES[key] ?? ALL_SIZES;
 }
 
-function distributeStock(totalStock, variationCount, minimum = 5) {
-  const per = Math.max(minimum, Math.floor(Number(totalStock) / variationCount) || minimum);
-  return per;
-}
-
 async function ensureAttribute(name, slug) {
   const { data: existing } = await wcFetch('/products/attributes');
   const found = existing.find((a) => a.slug === slug || a.slug === slug.replace(/^pa_/, ''));
@@ -179,13 +174,12 @@ function buildVariationPayloads(product, config, sizeAttr, colorAttr) {
       combos.push({ size, color });
     }
   }
-  const stockEach = distributeStock(product.stock_quantity ?? 0, combos.length);
 
   return combos.map(({ size, color }) => {
     const payload = {
       regular_price: product.regular_price,
-      manage_stock: true,
-      stock_quantity: stockEach,
+      manage_stock: false,
+      stock_status: 'instock',
       attributes: [
         { id: sizeAttr.id, name: 'Size', option: size },
         { id: colorAttr.id, name: 'Color', option: color },

@@ -74,7 +74,7 @@ Image generation uses **Google Gemini** (`GOOGLE_API_KEY` in `.env`, preferred) 
 ## Store configuration
 
 - Currency LKR (`Rs 4,950`), country Sri Lanka only, timezone Asia/Colombo
-- Shipping zone "Sri Lanka": Islandwide Delivery (Rs 2,350 / Rs 5,450, then +Rs 200 per 10 items)
+- Shipping zone "Sri Lanka": Free Islandwide Delivery on all orders
 - Payments: Direct Bank Transfer only (COD disabled)
 - Content: 16 products across 8 industry categories, 10 pages, 4 SEO blog
   posts, sitemap at `/wp-sitemap.xml`
