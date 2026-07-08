@@ -181,76 +181,105 @@
 		});
 	}
 
-	var cartCount = document.getElementById('ul-cart-count');
+	var cartConfig = window.uniformLkCart || {};
+	var cartSelector = cartConfig.selector || '#ul-cart-count';
 
-	if (cartCount) {
-		var pricingConfig = window.uniformLkPricing || {};
-		var initialQty = parseInt(pricingConfig.cartQty, 10) || 0;
+	function getCartBadge() {
+		return document.querySelector(cartSelector);
+	}
 
-		var renderCount = function (count) {
-			cartCount.textContent = count > 99 ? '99+' : String(count);
-			cartCount.hidden = count < 1;
-		};
-
-		var refreshCount = function () {
-			fetch('/wp-json/uniform-lk/v1/cart-count', {
-				credentials: 'same-origin',
-				cache: 'no-store',
-				headers: { Accept: 'application/json' },
-			})
-				.then(function (res) {
-					return res.ok ? res.json() : null;
-				})
-				.then(function (data) {
-					if (data && typeof data.count === 'number') {
-						renderCount(data.count);
-					}
-				})
-				.catch(function () {
-					/* keep last known count */
-				});
-		};
-
-		renderCount(initialQty);
-
-		var scheduleRefresh = function () {
-			refreshCount();
-		};
-
-		if ('requestIdleCallback' in window) {
-			window.requestIdleCallback(scheduleRefresh, { timeout: 1500 });
-		} else {
-			window.setTimeout(scheduleRefresh, 400);
+	function applyCartBadgeHtml(html) {
+		var current = getCartBadge();
+		if (!current || !html) {
+			return;
 		}
 
-		window.addEventListener('pageshow', function (event) {
-			if (event.persisted) {
-				refreshCount();
+		var wrapper = document.createElement('div');
+		wrapper.innerHTML = html.trim();
+		var next = wrapper.querySelector('.ul-cart-count');
+		if (next && current.parentNode) {
+			current.parentNode.replaceChild(next, current);
+		}
+	}
+
+	function syncFragmentStorage(data) {
+		if (!data || !data.fragments) {
+			return;
+		}
+
+		try {
+			var params = window.wc_cart_fragments_params;
+			if (params) {
+				sessionStorage.setItem(params.fragment_name, JSON.stringify(data.fragments));
+				if (data.cart_hash) {
+					sessionStorage.setItem(params.cart_hash_key, data.cart_hash);
+					sessionStorage.setItem('wc_cart_created', String(Date.now()));
+				}
+			}
+		} catch (e) {
+			/* storage unavailable */
+		}
+	}
+
+	function refreshCartBadge() {
+		var url = cartConfig.fragmentsUrl || '/?wc-ajax=get_refreshed_fragments';
+
+		return fetch(url, {
+			method: 'POST',
+			credentials: 'same-origin',
+			cache: 'no-store',
+			headers: { 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8' },
+			body: 'time=' + Date.now(),
+		})
+			.then(function (res) {
+				return res.ok ? res.json() : null;
+			})
+			.then(function (data) {
+				if (data && data.fragments && data.fragments[cartSelector]) {
+					applyCartBadgeHtml(data.fragments[cartSelector]);
+					syncFragmentStorage(data);
+				}
+			})
+			.catch(function () {
+				/* keep last known badge */
+			});
+	}
+
+	if (getCartBadge()) {
+		refreshCartBadge();
+
+		window.addEventListener('pageshow', function () {
+			refreshCartBadge();
+		});
+
+		document.addEventListener('visibilitychange', function () {
+			if (!document.hidden) {
+				refreshCartBadge();
 			}
 		});
 
 		if (window.jQuery) {
 			window.jQuery(document.body).on(
-				'added_to_cart removed_from_cart updated_cart_totals updated_wc_div wc_fragments_refreshed',
-				function (_event, _fragments) {
-					if (_fragments && _fragments['#ul-cart-count']) {
-						var temp = document.createElement('div');
-						temp.innerHTML = _fragments['#ul-cart-count'];
-						var next = temp.querySelector('.ul-cart-count');
-						if (next) {
-							cartCount.textContent = next.textContent;
-							cartCount.hidden = next.hidden;
-							return;
-						}
+				'added_to_cart removed_from_cart updated_cart_totals updated_wc_div wc_fragments_refreshed wc_fragments_loaded',
+				function (_event, fragments) {
+					if (fragments && fragments[cartSelector]) {
+						applyCartBadgeHtml(fragments[cartSelector]);
+						return;
 					}
-					refreshCount();
+					refreshCartBadge();
 				}
 			);
 		}
 
 		document.addEventListener('click', function (e) {
 			if (e.target.closest('.add_to_cart_button, .ajax_add_to_cart, .single_add_to_cart_button')) {
-				setTimeout(refreshCount, 1200);
+				window.setTimeout(refreshCartBadge, 800);
+			}
+		});
+
+		document.addEventListener('submit', function (e) {
+			if (e.target.closest('form.cart, .ul-size-run-form')) {
+				window.setTimeout(refreshCartBadge, 1500);
 			}
 		});
 	}
@@ -1041,4 +1070,98 @@
 		});
 		mo.observe(document.body, { childList: true, subtree: true });
 	}
+
+	function initCookieConsent() {
+		var config = window.uniformLkMarketing || {};
+		var storageKey = config.consentKey || 'uniform_lk_cookie_consent';
+		var banner = document.getElementById('ul-cookie-banner');
+		var existing = '';
+
+		try {
+			existing = window.localStorage.getItem(storageKey) || '';
+		} catch (e) {
+			existing = 'accepted';
+		}
+
+		function loadGa4() {
+			var ga4Id = config.ga4Id;
+			if (!ga4Id || window.uniformLkGa4Loaded) {
+				return;
+			}
+
+			window.uniformLkGa4Loaded = true;
+			window.dataLayer = window.dataLayer || [];
+			window.gtag = window.gtag || function () {
+				window.dataLayer.push(arguments);
+			};
+
+			var script = document.createElement('script');
+			script.async = true;
+			script.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(ga4Id);
+			script.onload = function () {
+				window.gtag('js', new Date());
+				window.gtag('config', ga4Id, { anonymize_ip: true });
+			};
+			document.head.appendChild(script);
+		}
+
+		function activateDeferredScripts() {
+			document.querySelectorAll('script[data-ul-requires-consent][data-src]').forEach(function (node) {
+				var script = document.createElement('script');
+				script.async = true;
+				script.src = node.getAttribute('data-src');
+				document.head.appendChild(script);
+			});
+		}
+
+		function applyConsent(choice) {
+			try {
+				window.localStorage.setItem(storageKey, choice);
+			} catch (e) {
+				// Ignore storage failures.
+			}
+
+			if (banner) {
+				banner.hidden = true;
+			}
+
+			if (choice === 'accepted') {
+				loadGa4();
+				activateDeferredScripts();
+			}
+
+			document.dispatchEvent(new CustomEvent(config.consentEvent || 'uniform_lk_cookie_consent', {
+				detail: { choice: choice }
+			}));
+		}
+
+		if (existing === 'accepted') {
+			applyConsent('accepted');
+			return;
+		}
+
+		if (existing === 'essential') {
+			if (banner) {
+				banner.hidden = true;
+			}
+			return;
+		}
+
+		if (!banner) {
+			return;
+		}
+
+		banner.hidden = false;
+
+		banner.addEventListener('click', function (event) {
+			var button = event.target.closest('[data-ul-cookie-choice]');
+			if (!button) {
+				return;
+			}
+
+			applyConsent(button.getAttribute('data-ul-cookie-choice') || 'essential');
+		});
+	}
+
+	initCookieConsent();
 })();

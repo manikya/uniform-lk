@@ -43,6 +43,8 @@ Environment overrides (optional):
 | `HOSTINGER_WP_USER` | `uniformlk2@gmail.com` |
 | `HOSTINGER_SEED` | `1` (run page seed via REST API) |
 | `HOSTINGER_SSH_KEY` | `~/.ssh/id_ed25519` |
+| `UNIFORM_LK_GA4_ID` | Optional GA4 measurement ID (e.g. `G-XXXXXXXX`) |
+| `UNIFORM_LK_GOOGLE_SITE_VERIFICATION` | Optional Search Console HTML verification token |
 
 ## What gets synced
 
@@ -51,6 +53,37 @@ Environment overrides (optional):
 - `wp-content/uploads/` (media)
 
 Remote `wp-cli` activates WooCommerce, activates the theme, and flushes caches.
+
+## Marketing & analytics plugins
+
+Installed automatically on deploy:
+
+| Plugin | Purpose | WP Admin setup |
+|--------|---------|----------------|
+| **Microsoft Clarity** | Heatmaps, session recordings | **Settings → Clarity** — paste project ID from [clarity.microsoft.com](https://clarity.microsoft.com) |
+| **Meta for WooCommerce** | Facebook/Instagram Pixel, catalog sync, ads | **Marketing → Facebook** — connect Meta Business account + Pixel |
+| **Google for WooCommerce** | Merchant Center product feed, free listings, Google Ads | **Marketing → Google** — connect Google account + Merchant Center |
+
+### One-time setup checklist
+
+1. **Microsoft Clarity** — create project for `uniform.lk`, copy ID into plugin settings.
+2. **Meta** — create/use [Meta Business Suite](https://business.facebook.com), add Pixel, connect catalog (WooCommerce syncs products automatically).
+3. **Google Merchant** — create [Merchant Center](https://merchants.google.com) account, verify domain, link in **Marketing → Google**. Ensure product titles, prices, GTIN/SKU, and images are complete.
+4. **Google Analytics 4** — optional but recommended; connect via Google for WooCommerce or [Site Kit](https://wordpress.org/plugins/google-site-kit/).
+5. **Cookie consent** — add a banner before tracking fires (e.g. Complianz or CookieYes) if you run EU/UK traffic or want best practice.
+6. **Zoho SMTP** — finish email: `ZOHO_SMTP_APP_PASSWORD=... bash scripts/setup-zoho-smtp.sh`
+
+## Other plugins worth adding (not auto-installed)
+
+| Area | Suggested plugin | Why |
+|------|------------------|-----|
+| SEO | Rank Math or keep theme SEO | Sitemaps, schema, Search Console |
+| Security | Wordfence or Cloudflare WAF | Brute-force / bot protection |
+| Backups | UpdraftPlus | Off-site backups beyond Hostinger |
+| Reviews | Judge.me or WooCommerce reviews | Social proof on product pages |
+| Cart recovery | Klaviyo or WooCommerce abandoned cart | Recover lost checkouts |
+| Payments | PayHere / WebXPay | Card payments in Sri Lanka (currently BACS only) |
+| CAPTCHA | reCAPTCHA on checkout | Reduce fake orders |
 
 ## After first deploy
 

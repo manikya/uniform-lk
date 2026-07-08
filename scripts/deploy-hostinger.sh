@@ -61,6 +61,15 @@ DOMAIN="${DOMAIN}"
 
 \${WP} plugin activate woocommerce --quiet 2>/dev/null || true
 \${WP} plugin is-active wp-mail-smtp >/dev/null 2>&1 || \${WP} plugin install wp-mail-smtp --activate --quiet 2>/dev/null || true
+for plugin in microsoft-clarity facebook-for-woocommerce google-listings-and-ads; do
+  \${WP} plugin is-active "\${plugin}" >/dev/null 2>&1 || \${WP} plugin install "\${plugin}" --activate --quiet 2>/dev/null || true
+done
+if [[ -n "\${UNIFORM_LK_GA4_ID:-}" ]]; then
+  \${WP} option update uniform_lk_ga4_id "\${UNIFORM_LK_GA4_ID}" --quiet
+fi
+if [[ -n "\${UNIFORM_LK_GOOGLE_SITE_VERIFICATION:-}" ]]; then
+  \${WP} option update uniform_lk_google_site_verification "\${UNIFORM_LK_GOOGLE_SITE_VERIFICATION}" --quiet
+fi
 \${WP} theme activate uniform-lk --quiet
 \${WP} option update timezone_string 'Asia/Colombo' --quiet
 \${WP} option update blogdescription "Sri Lanka's Professional Uniform Manufacturer & Supplier" --quiet

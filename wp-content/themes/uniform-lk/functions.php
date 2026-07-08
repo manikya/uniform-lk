@@ -5,9 +5,11 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'UNIFORM_LK_VERSION', '1.6.1' );
+define( 'UNIFORM_LK_VERSION', '1.7.1' );
 define( 'UNIFORM_LK_BULK_MIN_QTY', 10 );
 define( 'UNIFORM_LK_SMALL_ORDER_MARKUP', 0.4 );
+
+require_once get_theme_file_path( 'inc/marketing.php' );
 
 /**
  * Theme logo asset URL.
@@ -78,6 +80,15 @@ add_action(
 
 		wp_localize_script(
 			'uniform-lk-main',
+			'uniformLkCart',
+			array(
+				'fragmentsUrl' => home_url( '/?wc-ajax=get_refreshed_fragments' ),
+				'selector'     => '#ul-cart-count',
+			)
+		);
+
+		wp_localize_script(
+			'uniform-lk-main',
 			'uniformLkPricing',
 			array(
 				'bulkMinQty'       => UNIFORM_LK_BULK_MIN_QTY,
@@ -92,6 +103,23 @@ add_action(
 );
 
 /**
+ * Ensure WooCommerce session + cart are loaded (REST and early hooks).
+ */
+function uniform_lk_bootstrap_cart(): void {
+	if ( ! function_exists( 'WC' ) || ! WC() ) {
+		return;
+	}
+
+	if ( ! did_action( 'woocommerce_init' ) && method_exists( WC(), 'init' ) ) {
+		WC()->init();
+	}
+
+	if ( null === WC()->cart ) {
+		wc_load_cart();
+	}
+}
+
+/**
  * Cart item count from the classic WooCommerce session cart.
  */
 function uniform_lk_cart_contents_count(): int {
@@ -99,9 +127,7 @@ function uniform_lk_cart_contents_count(): int {
 		return 0;
 	}
 
-	if ( null === WC()->cart ) {
-		wc_load_cart();
-	}
+	uniform_lk_bootstrap_cart();
 
 	return WC()->cart ? (int) WC()->cart->get_cart_contents_count() : 0;
 }
@@ -133,17 +159,35 @@ add_action(
 				'methods'             => 'GET',
 				'permission_callback' => '__return_true',
 				'callback'            => function () {
+					if ( defined( 'LSCWP_V' ) ) {
+						do_action( 'litespeed_control_set_nocache', 'uniform-lk cart count API' );
+					}
+
 					$response = new WP_REST_Response(
 						array(
 							'count' => uniform_lk_cart_contents_count(),
 						)
 					);
 					$response->header( 'Cache-Control', 'no-store, no-cache, must-revalidate' );
+					$response->header( 'X-LiteSpeed-Cache-Control', 'no-cache' );
 
 					return $response;
 				},
 			)
 		);
+	}
+);
+
+/**
+ * Never page-cache the cart-count REST route (LiteSpeed was serving count:0 to everyone).
+ */
+add_action(
+	'litespeed_init',
+	function () {
+		$uri = isset( $_SERVER['REQUEST_URI'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '';
+		if ( str_contains( $uri, '/wp-json/uniform-lk/v1/cart-count' ) ) {
+			do_action( 'litespeed_control_set_nocache', 'uniform-lk cart count API' );
+		}
 	}
 );
 
@@ -182,14 +226,9 @@ add_action(
 			wp_dequeue_style( 'woocommerce-blocktheme' );
 		}
 
-		$needs_cart_fragments = is_cart()
-			|| is_checkout()
-			|| ( function_exists( 'is_account_page' ) && is_account_page() )
-			|| ( function_exists( 'is_woocommerce' ) && is_woocommerce() )
-			|| is_front_page();
-
-		if ( ! $needs_cart_fragments ) {
-			wp_dequeue_script( 'wc-cart-fragments' );
+		// Always load cart fragments — header badge is filled via live wc-ajax on cached pages.
+		if ( ! is_admin() && function_exists( 'WC' ) ) {
+			wp_enqueue_script( 'wc-cart-fragments' );
 		}
 
 		if ( ! is_product() ) {
@@ -401,8 +440,8 @@ add_action(
 			return;
 		}
 
-		$phone = '+94777713314';
-		$wa    = 'https://wa.me/94777713314';
+		$phone = '+' . uniform_lk_whatsapp_number();
+		$wa    = uniform_lk_whatsapp_url();
 		?>
 		<section class="ul-bulk-card reveal" aria-label="<?php esc_attr_e( 'Bulk pricing', 'uniform-lk' ); ?>">
 			<div class="ul-container">
@@ -1414,8 +1453,17 @@ add_action(
 	function () {
 		?>
 		<ul class="ul-product-trust" aria-label="<?php esc_attr_e( 'Purchase benefits', 'uniform-lk' ); ?>">
-			<li><?php esc_html_e( 'Islandwide delivery', 'uniform-lk' ); ?></li>
-			<li><?php esc_html_e( 'Bulk discounts 20+', 'uniform-lk' ); ?></li>
+			<li><?php esc_html_e( 'Free islandwide delivery', 'uniform-lk' ); ?></li>
+			<li>
+				<?php
+				printf(
+					/* translators: %d: minimum quantity for team-rate pricing */
+					esc_html__( 'Best price from %d+ pieces', 'uniform-lk' ),
+					UNIFORM_LK_BULK_MIN_QTY
+				);
+				?>
+			</li>
+			<li><?php esc_html_e( 'Made in Sri Lanka', 'uniform-lk' ); ?></li>
 			<li><?php esc_html_e( 'Custom embroidery', 'uniform-lk' ); ?></li>
 		</ul>
 		<?php
@@ -3055,6 +3103,19 @@ function uniform_lk_header_actions_html(): string {
 }
 
 add_shortcode( 'ul_header_actions', 'uniform_lk_header_actions_html' );
+
+add_filter(
+	'do_shortcode_tag',
+	function ( $output, $tag ) {
+		if ( 'ul_header_actions' === $tag ) {
+			return uniform_lk_clean_header_html( (string) $output );
+		}
+
+		return $output;
+	},
+	10,
+	2
+);
 
 /**
  * Strip autop artifacts from header shortcode output.

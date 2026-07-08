@@ -2972,3 +2972,191 @@ body.ul-modal-open {
 	background: var(--navy);
 	color: var(--paper);
 }
+
+.ul-btn--sm {
+	padding: 10px 16px;
+	font-size: 0.875rem;
+}
+
+.ul-product-purchase-ctas {
+	margin-top: 16px;
+	padding-top: 16px;
+	border-top: 1px solid var(--line);
+}
+
+.ul-product-bulk-nudge {
+	margin: 0 0 12px;
+	font-size: 0.92rem;
+	color: var(--slate);
+	line-height: 1.5;
+}
+
+.ul-product-purchase-ctas__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+}
+
+.ul-shop-cta {
+	margin: clamp(32px, 5vw, 56px) 0 0;
+	padding: clamp(24px, 4vw, 40px);
+	background: linear-gradient(135deg, var(--navy) 0%, #1e3a5f 100%);
+	border-radius: var(--radius-lg);
+	color: var(--paper);
+}
+
+.ul-shop-cta__inner {
+	display: grid;
+	gap: 20px;
+	align-items: center;
+}
+
+.ul-shop-cta__copy h2 {
+	margin: 8px 0 10px;
+	color: var(--paper);
+	font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+}
+
+.ul-shop-cta__copy p {
+	margin: 0;
+	color: rgba(255, 255, 255, 0.88);
+	max-width: 52ch;
+}
+
+.ul-shop-cta__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+}
+
+.ul-whatsapp-fab {
+	position: fixed;
+	right: 18px;
+	bottom: 18px;
+	z-index: 240;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 56px;
+	height: 56px;
+	border-radius: 999px;
+	background: #25d366;
+	color: #fff;
+	box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18);
+	transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ul-whatsapp-fab:hover {
+	color: #fff;
+	transform: translateY(-2px);
+	box-shadow: 0 14px 32px rgba(0, 0, 0, 0.22);
+}
+
+.ul-cookie-banner {
+	position: fixed;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	z-index: 260;
+	padding: 14px 16px;
+	background: rgba(17, 24, 39, 0.96);
+	color: #fff;
+	box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.2);
+}
+
+.ul-cookie-banner__inner {
+	max-width: var(--container);
+	margin: 0 auto;
+	display: grid;
+	gap: 14px;
+	align-items: center;
+}
+
+.ul-cookie-banner__text {
+	margin: 0;
+	font-size: 0.9rem;
+	line-height: 1.5;
+	color: rgba(255, 255, 255, 0.92);
+}
+
+.ul-cookie-banner__text a {
+	color: #fff;
+	text-decoration: underline;
+}
+
+.ul-cookie-banner__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+}
+
+.ul-checkout-honeypot {
+	position: absolute;
+	left: -9999px;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	opacity: 0;
+	pointer-events: none;
+}
+
+.ul-faq {
+	margin: clamp(40px, 6vw, 72px) 0 0;
+	padding: clamp(32px, 5vw, 48px) 0;
+	background: var(--cloud);
+}
+
+.ul-faq__title {
+	margin: 0 0 20px;
+	font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+}
+
+.ul-faq__list {
+	display: grid;
+	gap: 10px;
+}
+
+.ul-faq__item {
+	background: var(--paper);
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
+	padding: 0 16px;
+}
+
+.ul-faq__question {
+	cursor: pointer;
+	font-weight: 600;
+	padding: 16px 0;
+	list-style: none;
+}
+
+.ul-faq__question::-webkit-details-marker {
+	display: none;
+}
+
+.ul-faq__answer {
+	padding: 0 0 16px;
+	color: var(--slate);
+	line-height: 1.6;
+}
+
+.ul-faq__answer p {
+	margin: 0;
+}
+
+@media (min-width: 768px) {
+	.ul-shop-cta__inner {
+		grid-template-columns: 1fr auto;
+	}
+
+	.ul-cookie-banner__inner {
+		grid-template-columns: 1fr auto;
+	}
+}
+
+@media (min-width: 1024px) {
+	.ul-whatsapp-fab {
+		right: 24px;
+		bottom: 24px;
+	}
+}
