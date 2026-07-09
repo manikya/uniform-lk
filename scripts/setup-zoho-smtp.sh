@@ -17,7 +17,7 @@ WP="wp --path=${REMOTE_WP}"
 
 ZOHO_SMTP_USER="${ZOHO_SMTP_USER:-info@uniform.lk}"
 ZOHO_SMTP_FROM_NAME="${ZOHO_SMTP_FROM_NAME:-Uniform.lk}"
-ZOHO_SMTP_HOST="${ZOHO_SMTP_HOST:-smtppro.zoho.com}"
+ZOHO_SMTP_HOST="${ZOHO_SMTP_HOST:-smtp.zoho.com}"
 ZOHO_SMTP_PORT="${ZOHO_SMTP_PORT:-465}"
 ZOHO_SMTP_ENCRYPTION="${ZOHO_SMTP_ENCRYPTION:-ssl}"
 ZOHO_SMTP_APP_PASSWORD="${ZOHO_SMTP_APP_PASSWORD:-}"
@@ -46,11 +46,11 @@ ssh "${SSH_OPTS[@]}" "${REMOTE_USER}@${REMOTE_HOST}" \
 set -euo pipefail
 WP="wp --path=domains/uniform.lk/public_html"
 
-"${WP}" eval '
+wp --path=domains/uniform.lk/public_html eval '
 $pass = getenv("ZOHO_SMTP_APP_PASSWORD");
 $user = getenv("ZOHO_SMTP_USER") ?: "info@uniform.lk";
 $from_name = getenv("ZOHO_SMTP_FROM_NAME") ?: "Uniform.lk";
-$host = getenv("ZOHO_SMTP_HOST") ?: "smtppro.zoho.com";
+$host = getenv("ZOHO_SMTP_HOST") ?: "smtp.zoho.com";
 $port = (int) (getenv("ZOHO_SMTP_PORT") ?: 465);
 $encryption = getenv("ZOHO_SMTP_ENCRYPTION") ?: "ssl";
 
@@ -83,7 +83,7 @@ echo "SMTP configured for {$user}\n";
 '
 
 echo "==> Sending test email"
-"${WP}" eval "
+wp --path=domains/uniform.lk/public_html eval "
 \$sent = wp_mail(getenv('ZOHO_SMTP_USER') ?: 'info@uniform.lk', 'Uniform.lk SMTP test', 'Zoho SMTP is configured on uniform.lk.');
 echo \$sent ? \"Test email sent\n\" : \"Test email failed — check WP Mail SMTP → Email Log\n\";
 "

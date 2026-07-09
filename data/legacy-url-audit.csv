@@ -1,0 +1,51 @@
+old_url,old_path,live_status,live_redirect,match_type,confidence,suggested_url,notes
+https://uniform.lk/blogs/news,/blogs/news,404,,blog-fallback,medium,https://uniform.lk/blog/,
+https://uniform.lk/collections/frontpage,/collections/frontpage,404,,collection-map,high,https://uniform.lk/shop/,
+https://uniform.lk/collections/healthcare,/collections/healthcare,301,https://uniform.lk/healthcare-uniform-hygiene-guide-sri-lanka/,collection-map,high,https://uniform.lk/product-category/healthcare-uniforms/,
+https://uniform.lk/collections/hospitality-uniforms,/collections/hospitality-uniforms,404,,collection-map,high,https://uniform.lk/product-category/hotel-hospitality-uniforms/,
+https://uniform.lk/collections/industrial-uniforms,/collections/industrial-uniforms,404,,collection-map,high,https://uniform.lk/product-category/industrial-workwear/,
+https://uniform.lk/collections/promotional-t-shirts,/collections/promotional-t-shirts,404,,collection-map,high,https://uniform.lk/product-category/t-shirts-polos/,
+https://uniform.lk/collections/spa-salon-uniforms,/collections/spa-salon-uniforms,404,,collection-map,high,https://uniform.lk/product-category/spa-salon-uniforms/,
+https://uniform.lk/pages/about-us,/pages/about-us,404,,page-map,high,https://uniform.lk/about/,
+https://uniform.lk/pages/aboutus.html,/pages/aboutus.html,404,,page-map,high,https://uniform.lk/about/,
+https://uniform.lk/pages/antimaca.html,/pages/antimaca.html,404,,unmappable,none,,No equivalent category/product on current site
+https://uniform.lk/pages/apron.html,/pages/apron.html,404,,page-map,high,https://uniform.lk/product-category/hotel-hospitality-uniforms/chef-aprons/,
+https://uniform.lk/pages/badges.html,/pages/badges.html,404,,unmappable,none,,No equivalent category/product on current site
+https://uniform.lk/pages/belts.html,/pages/belts.html,404,,unmappable,none,,No equivalent category/product on current site
+https://uniform.lk/pages/boots.html,/pages/boots.html,404,,unmappable,none,,No equivalent category/product on current site
+https://uniform.lk/pages/cleaning.html,/pages/cleaning.html,404,,unmappable,none,,No equivalent category/product on current site
+https://uniform.lk/pages/contact,/pages/contact,301,https://uniform.lk/contact/,page-map,high,https://uniform.lk/contact/,
+https://uniform.lk/pages/corporate,/pages/corporate,301,https://uniform.lk/corporate-uniform-fabrics-gsm-blends-sri-lanka/,page-map,high,https://uniform.lk/product-category/corporate-uniforms/,
+https://uniform.lk/pages/full-width.html,/pages/full-width.html,404,,unmappable,none,,No equivalent category/product on current site
+https://uniform.lk/pages/gallery%20images/1.png,/pages/gallery%20images/1.png,404,,unmappable,none,,No equivalent category/product on current site
+https://uniform.lk/pages/gallery%20images/10.png,/pages/gallery%20images/10.png,404,,unmappable,none,,No equivalent category/product on current site
+https://uniform.lk/pages/gallery%20images/2.png,/pages/gallery%20images/2.png,404,,unmappable,none,,No equivalent category/product on current site
+https://uniform.lk/pages/gallery%20images/4.png,/pages/gallery%20images/4.png,404,,unmappable,none,,No equivalent category/product on current site
+https://uniform.lk/pages/gallery%20images/8.png,/pages/gallery%20images/8.png,404,,unmappable,none,,No equivalent category/product on current site
+https://uniform.lk/pages/gallery%20images/side.jpg,/pages/gallery%20images/side.jpg,404,,unmappable,none,,No equivalent category/product on current site
+https://uniform.lk/pages/gallery%20images/sidegrl.jpg,/pages/gallery%20images/sidegrl.jpg,404,,unmappable,none,,No equivalent category/product on current site
+https://uniform.lk/pages/hospital,/pages/hospital,301,https://uniform.lk/product/hospitality-tie-scarf-set/,page-map,high,https://uniform.lk/product-category/healthcare-uniforms/,
+https://uniform.lk/pages/hotel,/pages/hotel,301,https://uniform.lk/hotel-hospitality-uniform-guide-sri-lanka/,page-map,high,https://uniform.lk/product-category/hotel-hospitality-uniforms/,
+https://uniform.lk/pages/index.html,/pages/index.html,404,,page-map,high,https://uniform.lk/,
+https://uniform.lk/pages/industrial,/pages/industrial,301,https://uniform.lk/industrial-workwear-safety-guide-sri-lanka/,page-map,high,https://uniform.lk/product-category/industrial-workwear/,
+https://uniform.lk/pages/jso&lsokit.html,/pages/jso&lsokit.html,404,,unmappable,none,,No equivalent category/product on current site
+https://uniform.lk/pages/lanyards.html,/pages/lanyards.html,404,,unmappable,none,,No equivalent category/product on current site
+https://uniform.lk/pages/profession,/pages/profession,404,,page-map,high,https://uniform.lk/shop/,
+https://uniform.lk/pages/raincoat.html,/pages/raincoat.html,404,,unmappable,none,,No equivalent category/product on current site
+https://uniform.lk/pages/scripts/lightbox.js,/pages/scripts/lightbox.js,404,,unmappable,none,,No equivalent category/product on current site
+https://uniform.lk/pages/security,/pages/security,404,,page-map,high,https://uniform.lk/product-category/security-uniforms/,
+https://uniform.lk/pages/spa-salon,/pages/spa-salon,404,,page-map,high,https://uniform.lk/product-category/spa-salon-uniforms/,
+https://uniform.lk/pages/style-demo.html,/pages/style-demo.html,404,,unmappable,none,,No equivalent category/product on current site
+https://uniform.lk/pages/t-shirts,/pages/t-shirts,404,,page-map,high,https://uniform.lk/product-category/t-shirts-polos/,
+https://uniform.lk/pages/tee,/pages/tee,404,,page-map,high,https://uniform.lk/product-category/t-shirts-polos/,
+https://uniform.lk/pages/ties.html,/pages/ties.html,404,,unmappable,none,,No equivalent category/product on current site
+https://uniform.lk/pages/vipkit.html,/pages/vipkit.html,404,,unmappable,none,,No equivalent category/product on current site
+https://uniform.lk/pages/wistle.html,/pages/wistle.html,404,,unmappable,none,,No equivalent category/product on current site
+https://uniform.lk/products/classic-plain-long-sleeve-shirt,/products/classic-plain-long-sleeve-shirt,404,,product-fuzzy,medium,https://uniform.lk/product/colombo-classic-oxford-shirt/,
+https://uniform.lk/products/classic-polo-t-shirt,/products/classic-polo-t-shirt,404,,product-fuzzy,medium,https://uniform.lk/product/colombo-classic-oxford-shirt/,
+https://uniform.lk/products/classic-white-shirt-with-black-trims,/products/classic-white-shirt-with-black-trims,404,,product-fuzzy,medium,https://uniform.lk/product/colombo-classic-oxford-shirt/,
+https://uniform.lk/products/cross-panel-cut-designer-t-shirt-with-front-zip,/products/cross-panel-cut-designer-t-shirt-with-front-zip,404,,product-category-keyword,low,https://uniform.lk/product-category/t-shirts-polos/,
+https://uniform.lk/products/custom-design-polo-t-shirt,/products/custom-design-polo-t-shirt,404,,product-fuzzy,low,https://uniform.lk/product/colombo-classic-oxford-shirt/,
+https://uniform.lk/products/lapel-notch-long-lab-coat,/products/lapel-notch-long-lab-coat,404,,product-fuzzy,medium,https://uniform.lk/product/purecare-lab-coat/,
+https://uniform.lk/products/notched-collar-half-sleeve-dungaree,/products/notched-collar-half-sleeve-dungaree,404,,product-fuzzy,low,https://uniform.lk/product/teamwear-full-sleeve-tshirt/,
+https://uniform.lk/products/plain-polo-uniform-t-shirt,/products/plain-polo-uniform-t-shirt,404,,product-fuzzy,low,https://uniform.lk/product/colombo-classic-oxford-shirt/,

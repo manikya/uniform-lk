@@ -1,46 +1,40 @@
-# Uniform.lk VPS deployment
+# Uniform.lk VPS staging (decommissioned)
 
-**Host:** `root@187.127.113.23`  
-**Path:** `/opt/uniformlk`  
-**Domain:** `https://uniformlk.capricon.lk`  
-**WordPress bind:** `127.0.0.1:8091` (proxied by host nginx)
+**Status:** Removed on 2026-07-08. Production is [https://uniform.lk](https://uniform.lk) on Hostinger — use `npm run deploy:hostinger`.
 
-## DNS (Cloudflare — `capricon.lk`)
+The former staging stack on `uniformlk.capricon.lk` (`187.127.113.23`) has been torn down:
 
-Add an **A** record:
+- Docker containers `lanka_uniform_*` stopped and removed
+- `/opt/uniformlk` deleted (~3.4 GB)
+- Nginx vhost for `uniformlk.capricon.lk` removed from `edge.conf`
 
-| Name | Type | Content | Proxy |
-|------|------|---------|-------|
-| `uniformlk` | A | `187.127.113.23` | DNS only (grey cloud) |
+## Optional DNS cleanup
 
-## Deploy
+In Cloudflare for `capricon.lk`, you can delete the **A** record:
 
-```bash
-npm run deploy
-```
+| Name | Type | Content |
+|------|------|---------|
+| `uniformlk` | A | `187.127.113.23` |
 
-## TLS certificate
+## Local development
 
-After DNS propagates:
+Docker Compose in this repo is still for **local** work only:
 
 ```bash
-ssh root@187.127.113.23
-sudo certbot certonly --nginx --expand \
-  -d registry.elysiancrest.com \
-  -d jetwing-ai.capricon.lk \
-  -d supabase.jetwing-ai.capricon.lk \
-  -d localstack.capricon.lk \
-  -d uniformlk.capricon.lk
-sudo nginx -t && sudo systemctl reload nginx
+npm run docker:up
+open http://localhost:8091
 ```
 
-Nginx snippet: [uniformlk.nginx.conf](uniformlk.nginx.conf)
-
-## Operations
+Deploy to production:
 
 ```bash
-cd /opt/uniformlk
-docker compose -f docker-compose.yml -f docker-compose.prod.yml ps
-docker compose -f docker-compose.yml -f docker-compose.prod.yml logs -f wordpress
-docker compose -f docker-compose.yml -f docker-compose.prod.yml restart
+npm run deploy:hostinger
 ```
+
+See [infra/hostinger/README.md](../hostinger/README.md).
+
+## Archive
+
+Nginx backup before removal: `/root/edge.conf.bak-uniformlk-20260708` on the VPS (if still present).
+
+The snippet file [uniformlk.nginx.conf](uniformlk.nginx.conf) is kept for reference only.

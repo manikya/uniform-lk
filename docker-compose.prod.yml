@@ -1,7 +1,7 @@
-# Production overrides — use with:
-#   docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d
+# Optional production-like overrides for local Docker only.
+# VPS staging (uniformlk.capricon.lk) was removed — production is uniform.lk on Hostinger.
 #
-# WordPress binds localhost only; nginx on the host terminates TLS.
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d
 
 services:
   wordpress:
@@ -10,9 +10,9 @@ services:
     environment:
       WORDPRESS_DEBUG: "0"
       WORDPRESS_CONFIG_EXTRA: |
-        define('WP_HOME', 'https://uniformlk.capricon.lk');
-        define('WP_SITEURL', 'https://uniformlk.capricon.lk');
-        define('WP_ENVIRONMENT_TYPE', 'production');
+        define('WP_HOME', 'http://localhost:8091');
+        define('WP_SITEURL', 'http://localhost:8091');
+        define('WP_ENVIRONMENT_TYPE', 'local');
 
   phpmyadmin:
     ports: !override

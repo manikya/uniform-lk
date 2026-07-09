@@ -61,9 +61,17 @@ DOMAIN="${DOMAIN}"
 
 \${WP} plugin activate woocommerce --quiet 2>/dev/null || true
 \${WP} plugin is-active wp-mail-smtp >/dev/null 2>&1 || \${WP} plugin install wp-mail-smtp --activate --quiet 2>/dev/null || true
-for plugin in microsoft-clarity facebook-for-woocommerce google-listings-and-ads; do
+for plugin in microsoft-clarity facebook-for-woocommerce google-listings-and-ads redirection; do
   \${WP} plugin is-active "\${plugin}" >/dev/null 2>&1 || \${WP} plugin install "\${plugin}" --activate --quiet 2>/dev/null || true
 done
+\${WP} plugin is-active redirection >/dev/null 2>&1 && \${WP} eval '
+if (class_exists("Red_Latest_Database")) {
+  \$latest = new Red_Latest_Database();
+  if (!empty(\$latest->get_missing_tables())) {
+    \$latest->install();
+  }
+}
+' --quiet 2>/dev/null || true
 if [[ -n "\${UNIFORM_LK_GA4_ID:-}" ]]; then
   \${WP} option update uniform_lk_ga4_id "\${UNIFORM_LK_GA4_ID}" --quiet
 fi

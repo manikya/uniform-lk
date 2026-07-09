@@ -20,7 +20,9 @@
     "organize:images": "node scripts/organize-product-images.mjs",
     "build:favicon": "node scripts/build-favicon.mjs",
     "deploy": "bash scripts/deploy.sh",
-    "deploy:hostinger": "bash scripts/deploy-hostinger.sh"
+    "deploy:hostinger": "bash scripts/deploy-hostinger.sh",
+    "audit:legacy-urls": "node scripts/audit-legacy-urls.mjs",
+    "setup:legacy-redirects": "bash scripts/setup-legacy-redirects.sh"
   },
   "dependencies": {
     "dotenv": "^16.4.5",

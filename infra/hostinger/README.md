@@ -102,10 +102,23 @@ node scripts/setup-woocommerce.mjs
 WP_URL=https://uniform.lk WC_CONSUMER_KEY=... WC_CONSUMER_SECRET=... node scripts/create-products.mjs
 ```
 
+## Production deploy
+
+**Live site:** https://uniform.lk — Hostinger only.
+
+```bash
+npm run deploy:hostinger
+```
+
+See [infra/hostinger/README.md](infra/hostinger/README.md).
+
+Local Docker (`npm run docker:up`) is for development on `localhost:8091` only. The former VPS staging site (`uniformlk.capricon.lk`) was removed; see [infra/vps/README.md](infra/vps/README.md).
+
 ## VPS vs Hostinger
 
-| | VPS (`npm run deploy`) | Hostinger (`npm run deploy:hostinger`) |
+| | VPS staging (removed) | Hostinger (`npm run deploy:hostinger`) |
 |--|------------------------|----------------------------------------|
-| Stack | Docker + MariaDB | Managed WordPress + LiteSpeed |
-| Path | `/opt/uniformlk` | `~/domains/uniform.lk/public_html` |
+| Status | Decommissioned 2026-07-08 | **Production** |
+| Stack | Was Docker + MariaDB | Managed WordPress + LiteSpeed |
+| Path | Was `/opt/uniformlk` | `~/domains/uniform.lk/public_html` |
 | SSH port | 22 | 65002 |

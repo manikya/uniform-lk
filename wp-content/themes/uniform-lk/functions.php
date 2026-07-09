@@ -2045,6 +2045,98 @@ add_action(
 );
 
 /**
+ * Decode logo customization payload from order item meta.
+ *
+ * @param WC_Order_Item_Product $item Order item.
+ * @return array<int, array<string, string>>
+ */
+function uniform_lk_order_item_logos( WC_Order_Item_Product $item ): array {
+	$meta = $item->get_meta( '_uniform_logos', true );
+
+	if ( is_string( $meta ) && '' !== $meta ) {
+		$decoded = json_decode( $meta, true );
+		if ( is_array( $decoded ) ) {
+			return array_values(
+				array_filter(
+					$decoded,
+					static function ( $logo ): bool {
+						return is_array( $logo ) && ! empty( $logo['filename'] );
+					}
+				)
+			);
+		}
+	}
+
+	// Backward compatibility for older single-logo orders.
+	$legacy_filename  = (string) $item->get_meta( '_uniform_logo_filename', true );
+	$legacy_url       = (string) $item->get_meta( '_uniform_logo_url', true );
+	$legacy_placement = (string) $item->get_meta( '_uniform_logo_placement', true );
+	$legacy_notes     = (string) $item->get_meta( '_uniform_logo_notes', true );
+
+	if ( '' === $legacy_filename && '' === $legacy_url ) {
+		return array();
+	}
+
+	return array(
+		array(
+			'filename'  => $legacy_filename,
+			'url'       => $legacy_url,
+			'placement' => $legacy_placement,
+			'notes'     => $legacy_notes,
+		),
+	);
+}
+
+/**
+ * Admin order line item: render customization summary card.
+ *
+ * @param int                   $item_id Order item ID.
+ * @param WC_Order_Item_Product $item    Order item.
+ * @param WC_Product|false      $product Product object.
+ */
+add_action(
+	'woocommerce_after_order_itemmeta',
+	function ( int $item_id, $item, $product ): void {
+		unset( $item_id, $product );
+
+		if ( ! is_admin() || ! $item instanceof WC_Order_Item_Product ) {
+			return;
+		}
+
+		$logos = uniform_lk_order_item_logos( $item );
+		if ( empty( $logos ) ) {
+			return;
+		}
+		?>
+		<div class="ul-order-customization" style="margin-top:8px;padding:10px;border:1px solid #dcdcde;border-radius:6px;background:#fff;">
+			<strong style="display:block;margin-bottom:6px;"><?php esc_html_e( 'Customization details', 'uniform-lk' ); ?></strong>
+			<?php foreach ( $logos as $index => $logo ) : ?>
+				<div style="margin-top:<?php echo 0 === $index ? '0' : '8px'; ?>;">
+					<?php if ( ! empty( $logo['filename'] ) ) : ?>
+						<div><strong><?php esc_html_e( 'Design file:', 'uniform-lk' ); ?></strong> <?php echo esc_html( $logo['filename'] ); ?></div>
+					<?php endif; ?>
+					<?php if ( ! empty( $logo['placement'] ) ) : ?>
+						<div><strong><?php esc_html_e( 'Placement:', 'uniform-lk' ); ?></strong> <?php echo esc_html( $logo['placement'] ); ?></div>
+					<?php endif; ?>
+					<?php if ( ! empty( $logo['notes'] ) ) : ?>
+						<div><strong><?php esc_html_e( 'Notes:', 'uniform-lk' ); ?></strong> <?php echo esc_html( $logo['notes'] ); ?></div>
+					<?php endif; ?>
+					<?php if ( ! empty( $logo['url'] ) ) : ?>
+						<div>
+							<strong><?php esc_html_e( 'File URL:', 'uniform-lk' ); ?></strong>
+							<a href="<?php echo esc_url( $logo['url'] ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Open file', 'uniform-lk' ); ?></a>
+						</div>
+					<?php endif; ?>
+				</div>
+			<?php endforeach; ?>
+		</div>
+		<?php
+	},
+	20,
+	3
+);
+
+/**
  * Register quote_request custom post type.
  */
 add_action(
