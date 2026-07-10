@@ -28,7 +28,7 @@ Uniform.lk is operated by S.U.G. INTERNATIONAL (PVT) LTD. Tagline: "Uniforms Des
 
 - **Ship to:** Sri Lanka only
 - **Shipping:** Free islandwide delivery
-- **Payment:** Direct bank transfer (BACS) at checkout — no card payments online
+- **Payment:** Card and bank-account payments via OnePay (Visa, Mastercard, AMEX, Lanka QR)
 - **Guest checkout:** Available; email and phone required
 - **Small orders:** Orders below 10 pieces per style may include a small-order adjustment at checkout
 - **Bulk pricing:** Best per-piece rates from 10+ pieces; volume discounts for larger teams

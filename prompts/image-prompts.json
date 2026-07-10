@@ -77,6 +77,27 @@
       "resolution": "2K",
       "seed": 1011,
       "prompt": "Bright photo of a South Asian tailor carefully measuring premium fabric with a measuring tape on a cutting table, rolls of navy and white fabric nearby, warm workshop daylight, craftsmanship focus, shallow depth of field, no logos, no readable text"
+    },
+    {
+      "name": "blog-security-hotels-events",
+      "ratio": "16:9",
+      "resolution": "2K",
+      "seed": 1101,
+      "prompt": "Wide editorial photo of a professional South Asian security officer in a sharp dark navy duty shirt with epaulettes standing at a luxury hotel entrance during golden hour, tropical resort architecture softly blurred behind, confident posture, warm natural light, premium hospitality security atmosphere, no logos, no readable text"
+    },
+    {
+      "name": "blog-spa-salon-uniforms",
+      "ratio": "16:9",
+      "resolution": "2K",
+      "seed": 1102,
+      "prompt": "Wide serene photo of a South Asian spa therapist in an elegant soft sage mandarin-collar tunic preparing a treatment room with white towels and frangipani flowers, calm tropical spa interior, soft warm daylight through sheer curtains, wellness and comfort mood, shallow depth of field, no logos, no readable text"
+    },
+    {
+      "name": "blog-event-polos",
+      "ratio": "16:9",
+      "resolution": "2K",
+      "seed": 1103,
+      "prompt": "Wide bright commercial photo of a diverse South Asian event crew wearing matching navy and maroon pique polo shirts coordinating at an outdoor hotel event setup, soft daylight, energetic professional atmosphere, neatly pressed polos, shallow depth of field, promotional apparel catalog style, no logos, no readable text"
     }
   ]
 }

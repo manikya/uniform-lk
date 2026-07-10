@@ -768,6 +768,39 @@
 		});
 	}
 
+	function refreshSizeRunNonce(form) {
+		var config = window.uniformLkSizeRun || {};
+		var url = config.nonceUrl;
+		if (!url || !form) {
+			return Promise.resolve(false);
+		}
+
+		return fetch(url, {
+			credentials: 'same-origin',
+			cache: 'no-store',
+			headers: { Accept: 'application/json' },
+		})
+			.then(function (res) {
+				if (!res.ok) {
+					throw new Error('nonce fetch failed');
+				}
+				return res.json();
+			})
+			.then(function (data) {
+				if (!data || !data.nonce) {
+					return false;
+				}
+				var field = form.querySelector('input[name="uniform_lk_size_run_nonce"]');
+				if (field) {
+					field.value = data.nonce;
+				}
+				return true;
+			})
+			.catch(function () {
+				return false;
+			});
+	}
+
 	function initSizeRunForm(form) {
 		if (!form || form.dataset.ulSizeRunInit) {
 			return;
@@ -794,6 +827,27 @@
 		if (!grid) {
 			return;
 		}
+
+		// Cached product HTML can carry an expired nonce — refresh before use.
+		refreshSizeRunNonce(form);
+
+		form.addEventListener('submit', function (event) {
+			if (form.dataset.ulNonceReady === '1') {
+				return;
+			}
+			event.preventDefault();
+			if (submitBtn) {
+				submitBtn.disabled = true;
+			}
+			refreshSizeRunNonce(form).finally(function () {
+				form.dataset.ulNonceReady = '1';
+				if (typeof form.requestSubmit === 'function') {
+					form.requestSubmit(submitBtn || undefined);
+				} else {
+					HTMLFormElement.prototype.submit.call(form);
+				}
+			});
+		});
 
 		grid.querySelectorAll('.quantity').forEach(enhanceQuantity);
 

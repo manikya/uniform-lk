@@ -75,6 +75,6 @@ Image generation uses **Google Gemini** (`GOOGLE_API_KEY` in `.env`, preferred) 
 
 - Currency LKR (`Rs 4,950`), country Sri Lanka only, timezone Asia/Colombo
 - Shipping zone "Sri Lanka": Free Islandwide Delivery on all orders
-- Payments: Direct Bank Transfer only (COD disabled)
+- Payments: OnePay (BACS and COD disabled)
 - Content: 16 products across 8 industry categories, 10 pages, 4 SEO blog
   posts, sitemap at `/wp-sitemap.xml`

@@ -5,7 +5,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'UNIFORM_LK_VERSION', '1.7.1' );
+define( 'UNIFORM_LK_VERSION', '1.7.2' );
 define( 'UNIFORM_LK_BULK_MIN_QTY', 10 );
 define( 'UNIFORM_LK_SMALL_ORDER_MARKUP', 0.4 );
 
@@ -84,6 +84,14 @@ add_action(
 			array(
 				'fragmentsUrl' => home_url( '/?wc-ajax=get_refreshed_fragments' ),
 				'selector'     => '#ul-cart-count',
+			)
+		);
+
+		wp_localize_script(
+			'uniform-lk-main',
+			'uniformLkSizeRun',
+			array(
+				'nonceUrl' => esc_url_raw( rest_url( 'uniform-lk/v1/size-run-nonce' ) ),
 			)
 		);
 
@@ -185,9 +193,65 @@ add_action(
 	'litespeed_init',
 	function () {
 		$uri = isset( $_SERVER['REQUEST_URI'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '';
-		if ( str_contains( $uri, '/wp-json/uniform-lk/v1/cart-count' ) ) {
-			do_action( 'litespeed_control_set_nocache', 'uniform-lk cart count API' );
+		if ( str_contains( $uri, '/wp-json/uniform-lk/v1/cart-count' ) || str_contains( $uri, '/wp-json/uniform-lk/v1/size-run-nonce' ) ) {
+			do_action( 'litespeed_control_set_nocache', 'uniform-lk dynamic API' );
 		}
+	}
+);
+
+/**
+ * Product pages embed add-to-cart nonces — do not serve them from full-page cache.
+ * Stale LiteSpeed HTML was causing "Security check failed" on mobile add-to-cart.
+ */
+add_action(
+	'template_redirect',
+	function (): void {
+		if ( ! function_exists( 'is_product' ) || ! is_product() ) {
+			return;
+		}
+
+		if ( ! defined( 'DONOTCACHEPAGE' ) ) {
+			define( 'DONOTCACHEPAGE', true );
+		}
+
+		nocache_headers();
+
+		if ( defined( 'LSCWP_V' ) ) {
+			do_action( 'litespeed_control_set_nocache', 'uniform-lk product page nonce form' );
+		}
+	},
+	0
+);
+
+/**
+ * Fresh size-run nonce for product forms (bypasses stale cached HTML).
+ */
+add_action(
+	'rest_api_init',
+	function () {
+		register_rest_route(
+			'uniform-lk/v1',
+			'/size-run-nonce',
+			array(
+				'methods'             => 'GET',
+				'permission_callback' => '__return_true',
+				'callback'            => function () {
+					if ( defined( 'LSCWP_V' ) ) {
+						do_action( 'litespeed_control_set_nocache', 'uniform-lk size-run nonce API' );
+					}
+
+					$response = new WP_REST_Response(
+						array(
+							'nonce' => wp_create_nonce( 'uniform_lk_size_run' ),
+						)
+					);
+					$response->header( 'Cache-Control', 'no-store, no-cache, must-revalidate' );
+					$response->header( 'X-LiteSpeed-Cache-Control', 'no-cache' );
+
+					return $response;
+				},
+			)
+		);
 	}
 );
 

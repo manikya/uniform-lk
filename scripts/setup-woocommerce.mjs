@@ -106,9 +106,9 @@ async function ensurePaymentGateways() {
     if (gw.id === 'bacs') {
       await wcFetch('/payment_gateways/bacs', {
         method: 'PUT',
-        body: { enabled: true, title: 'Direct Bank Transfer' },
+        body: { enabled: false, title: 'Direct Bank Transfer' },
       });
-      console.log('  = Enabled BACS (Direct Bank Transfer)');
+      console.log('  = Disabled BACS (Direct Bank Transfer)');
     }
   }
 }
@@ -151,7 +151,7 @@ async function main() {
   console.log('\n=== WooCommerce setup complete ===');
   console.log(`  Shipping zone: Sri Lanka (id ${zoneId})`);
   console.log('  Methods: Free Islandwide Delivery');
-  console.log('  Payments: Direct Bank Transfer only (COD disabled)');
+  console.log('  Payments: OnePay / card gateways (BACS and COD disabled)');
 }
 
 main().catch((err) => {

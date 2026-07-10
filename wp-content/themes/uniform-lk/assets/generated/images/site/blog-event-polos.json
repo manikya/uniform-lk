@@ -1,0 +1,12 @@
+{
+  "filename": "blog-event-polos.webp",
+  "provider": "openrouter",
+  "model": "google/gemini-3.1-flash-image",
+  "prompt": "Wide bright commercial photo of a diverse South Asian event crew wearing matching navy and maroon pique polo shirts coordinating at an outdoor hotel event setup, soft daylight, energetic professional atmosphere, neatly pressed polos, shallow depth of field, promotional apparel catalog style, no logos, no readable text",
+  "ratio": "16:9",
+  "resolution": "2K",
+  "seed": 1103,
+  "width": 1376,
+  "height": 768,
+  "createdAt": "2026-07-10T09:10:12.367Z"
+}

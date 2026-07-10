@@ -1,0 +1,12 @@
+{
+  "filename": "blog-spa-salon-uniforms.webp",
+  "provider": "openrouter",
+  "model": "google/gemini-3.1-flash-image",
+  "prompt": "Wide serene photo of a South Asian spa therapist in an elegant soft sage mandarin-collar tunic preparing a treatment room with white towels and frangipani flowers, calm tropical spa interior, soft warm daylight through sheer curtains, wellness and comfort mood, shallow depth of field, no logos, no readable text",
+  "ratio": "16:9",
+  "resolution": "2K",
+  "seed": 1102,
+  "width": 1376,
+  "height": 768,
+  "createdAt": "2026-07-10T09:09:46.862Z"
+}

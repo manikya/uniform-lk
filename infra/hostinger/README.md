@@ -82,7 +82,7 @@ Installed automatically on deploy:
 | Backups | UpdraftPlus | Off-site backups beyond Hostinger |
 | Reviews | Judge.me or WooCommerce reviews | Social proof on product pages |
 | Cart recovery | Klaviyo or WooCommerce abandoned cart | Recover lost checkouts |
-| Payments | PayHere / WebXPay | Card payments in Sri Lanka (currently BACS only) |
+| Payments | OnePay | Card / Lanka QR (BACS disabled) |
 | CAPTCHA | reCAPTCHA on checkout | Reduce fake orders |
 
 ## After first deploy

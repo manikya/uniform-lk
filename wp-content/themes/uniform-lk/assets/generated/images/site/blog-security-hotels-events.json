@@ -1,0 +1,12 @@
+{
+  "filename": "blog-security-hotels-events.webp",
+  "provider": "google",
+  "model": "gemini-3.1-flash-image",
+  "prompt": "Wide editorial photo of a professional South Asian security officer in a sharp dark navy duty shirt with epaulettes standing at a luxury hotel entrance during golden hour, tropical resort architecture softly blurred behind, confident posture, warm natural light, premium hospitality security atmosphere, no logos, no readable text",
+  "ratio": "16:9",
+  "resolution": "2K",
+  "seed": 1101,
+  "width": 1376,
+  "height": 768,
+  "createdAt": "2026-07-10T09:09:06.094Z"
+}

@@ -24,13 +24,28 @@ if (!args.name || !args.prompt) {
 const googleApiKey = process.env.GOOGLE_API_KEY || process.env.GEMINI_API_KEY;
 const openRouterApiKey = process.env.OPENROUTER_API_KEY;
 const imageModel = process.env.IMAGE_MODEL || 'gemini-3.1-flash-image';
+const forceProvider = (process.env.IMAGE_PROVIDER || '').toLowerCase();
 
 if (!googleApiKey && !openRouterApiKey) {
   console.error('Missing image API credentials. Set GOOGLE_API_KEY or OPENROUTER_API_KEY in .env');
   process.exit(1);
 }
 
-const provider = googleApiKey ? 'google' : 'openrouter';
+let provider = 'openrouter';
+if (forceProvider === 'google' || forceProvider === 'openrouter') {
+  provider = forceProvider;
+} else if (googleApiKey) {
+  provider = 'google';
+}
+
+if (provider === 'google' && !googleApiKey) {
+  console.error('IMAGE_PROVIDER=google but GOOGLE_API_KEY is missing');
+  process.exit(1);
+}
+if (provider === 'openrouter' && !openRouterApiKey) {
+  console.error('IMAGE_PROVIDER=openrouter but OPENROUTER_API_KEY is missing');
+  process.exit(1);
+}
 const name = String(args.name).toLowerCase().replace(/[^a-z0-9-]+/g, '-');
 const ratio = args.ratio || '1:1';
 const resolution = args.resolution || '2K';

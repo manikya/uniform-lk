@@ -74,7 +74,7 @@ function uniform_lk_site_faq_entries(): array {
 		),
 		array(
 			'question' => __( 'How do I pay for my order?', 'uniform-lk' ),
-			'answer'   => __( 'Checkout currently accepts direct bank transfer (BACS). Order details and payment instructions are emailed after you place an order. For quotes and large teams, contact us on WhatsApp.', 'uniform-lk' ),
+			'answer'   => __( 'Checkout accepts card and bank-account payments via OnePay (Visa, Mastercard, AMEX, Lanka QR). For quotes and large teams, contact us on WhatsApp.', 'uniform-lk' ),
 		),
 		array(
 			'question' => __( 'How do I choose the right size?', 'uniform-lk' ),

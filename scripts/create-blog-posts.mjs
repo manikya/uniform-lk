@@ -648,6 +648,211 @@ const POSTS = [
 <p>Browse <a href="/product-category/industrial-workwear/">industrial and workwear</a> including coveralls, hi-vis vests, work shirts and site jackets. For site-wide contracts, <a href="/contact/">contact us</a> for a tailored quote.</p>
 <!-- /wp:paragraph -->`,
   },
+  {
+    slug: 'security-uniforms-hotels-events-sri-lanka',
+    title: 'Security Uniforms for Hotels & Events in Sri Lanka',
+    excerpt:
+      'Peak season staffing needs professional security uniforms — what hotels, venues and event organisers should specify for visibility, comfort and brand trust.',
+    image: 'blog-security-hotels-events',
+    imageAlt: 'Security officer in navy duty uniform at a Sri Lankan hotel entrance',
+    content: `<!-- wp:paragraph -->
+<p>July and August bring Sri Lanka's busiest visitor weeks — coastal resorts fill up, Colombo venues host conferences, and festival seasons push temporary security teams onto hotel gates and event perimeters. Guests notice uniforms first. A sharp, consistent security look signals control; mismatched or faded kit does the opposite.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Why hospitality security uniforms matter</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Hotel and event security sit at the intersection of safety and guest experience. Staff must look authoritative enough to deter issues, approachable enough for guest questions, and comfortable enough for long outdoor posts in tropical heat. That combination is hard to get from generic workwear — dedicated security uniforms are built for it.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Core garments for hotel and venue teams</h2>
+<!-- /wp:heading -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Duty shirts and tactical polos</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Short-sleeve duty shirts or tactical polos in navy, black or charcoal are the standard for lobby, gate and floor patrol. Look for reinforced stitching, epaulette options and fabric that holds embroidery without puckering. Poly-cotton blends around 180–220 GSM balance structure with breathability for Sri Lankan shifts.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Duty trousers</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Cargo or duty trousers with secure pockets keep radios, notebooks and access cards organised without looking bulky. Dark colours hide dust from outdoor posts. Confirm trouser length against footwear policy — boots and formal shoes need different hems.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Jackets and outer layers</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Evening events, hill-country venues and air-conditioned lobbies all need a light jacket or softshell option. Keep the same colour family as the shirt so temporary staff still look part of the team. Reflective accents help on car-park and roadside posts without turning the kit into full industrial hi-vis.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Event and seasonal surge staffing</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Peak tourism and festival weeks often mean short-term contractors. Plan a central size stock — especially M, L and XL — so induction is same-day. Embroider the property or event logo on the chest; sleeve badges can mark "Security" or "Steward" for guest clarity. Temporary staff in branded kit look intentional; borrowed mismatched shirts look improvised.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Practical checklist for procurement</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><li>Separate guest-facing lobby kit from outdoor gate / car-park kit if roles differ</li><li>Order 10–15% spare shirts in peak sizes before high season</li><li>Approve logo embroidery on a sample before bulk production</li><li>Match belt, cap and footwear colours to the uniform palette</li><li>Document size runs for each property if you manage a hotel group</li></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>Browse our <a href="/product-category/security-uniforms/">security uniform range</a> for duty shirts, trousers and patrol jackets. Pair with <a href="/product-category/hotel-hospitality-uniforms/">hospitality uniforms</a> for a full property look. For venue or multi-site quotes, call <a href="tel:+94777713314">+94 77 771 3314</a> or use the <a href="/bulk-orders/">bulk orders page</a>.</p>
+<!-- /wp:paragraph -->`,
+  },
+  {
+    slug: 'spa-salon-uniforms-comfort-branding-sri-lanka',
+    title: 'Spa & Salon Uniforms: Comfort, Branding and Laundry Cycles',
+    excerpt:
+      'Therapist tunics, salon smocks and spa wear — how to choose fabrics that stay fresh through tropical shifts, frequent washes and guest-facing brand standards.',
+    image: 'blog-spa-salon-uniforms',
+    imageAlt: 'Spa therapist in sage tunic preparing a tropical treatment room',
+    content: `<!-- wp:paragraph -->
+<p>Spa and salon uniforms have a different job from corporate shirts or chef coats. Guests expect calm, clean presentation at close range — often during treatments that last an hour or more. Fabrics must feel soft, resist product stains, survive frequent laundry, and still carry your brand without looking clinical or stiff.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">What spa and salon teams actually need</h2>
+<!-- /wp:heading -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Therapist tunics and spa tops</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Tunics with easy movement at the shoulders matter for massage and body treatments. Soft poly-cotton or cotton-rich blends at 150–180 GSM stay comfortable in warm treatment rooms. Soft neutrals — ivory, soft grey, sage, blush — photograph well and match most spa interiors. Avoid heavy structured fabrics that trap heat during hands-on work.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Salon smocks and stylist wear</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Salon teams need stain resistance against colour, bleach and product splash. Darker smocks or wrap styles hide marks between washes; lighter spa-style tunics suit reception and nail stations. Zip or wrap fronts make changing between clients faster. Keep pockets deep enough for combs and clips without sagging.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Reception and retail</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Front-desk staff can wear a sharper version of the same colour story — a tailored tunic or polo with embroidered logo — so the brand feels consistent from lobby to treatment room without forcing therapists into formal shirts.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Laundry cycles in tropical spas</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Spa uniforms often wash daily. Specify colourfast dyes and fabrics that tolerate warm washes without shrinking. Plan two full sets per therapist so one is always clean. Replacement every 12–18 months is typical for high-rotation tunics; thinner fashion fabrics fail sooner under commercial laundry.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Branding without breaking the calm</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Embroidery works best small and tonal — left chest, 60–80 mm, in a thread colour close to the garment. Loud contrast logos can feel retail rather than wellness. Hotel spa groups should keep the same placement and size across properties so guest photos and brand guidelines stay consistent.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Buying checklist</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><li>Sample tunics on therapists during a real treatment shift</li><li>Confirm wash instructions with your laundry partner before bulk order</li><li>Order two sets per full-time therapist; one set for part-time</li><li>Match reception kit to treatment colours, not a separate corporate palette</li><li>Approve a soft logo mock-up before embroidery</li></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>Explore <a href="/product-category/spa-salon-uniforms/">spa and salon uniforms</a> including therapist tunics and salon smocks. Hotel groups can coordinate with our <a href="/product-category/hotel-hospitality-uniforms/">hospitality range</a>. For spa-chain or salon-group pricing, <a href="/bulk-orders/">request a bulk quote</a> or call <a href="tel:+94777713314">+94 77 771 3314</a>.</p>
+<!-- /wp:paragraph -->`,
+  },
+  {
+    slug: 'event-promotional-tshirts-polos-sri-lanka',
+    title: 'Event & Promotional T-Shirts and Polos for Staff and Crews',
+    excerpt:
+      'Festivals, hotel events and brand activations need crew tees and polos that look sharp, wash well and carry logos clearly — a practical buying guide for Sri Lanka.',
+    image: 'blog-event-polos',
+    imageAlt: 'Event crew in matching navy and maroon polo shirts at a hotel venue',
+    content: `<!-- wp:paragraph -->
+<p>Event crews, hotel activation teams, festival stewards and brand ambassadors need uniforms that are fast to issue, easy to wash and clear to read from a distance. T-shirts and polos are the workhorses of promotional staffing — cheaper than full corporate kits, still professional when fabric, fit and print quality are right.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">When to choose polos vs crew tees</h2>
+<!-- /wp:heading -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Polos</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Polos suit guest-facing roles: registration desks, hotel event hosts, VIP lounges and retail activations. A collar reads more polished than a crew neck, and embroidery sits cleanly on the placket or left chest. Aim for 200–220 GSM so the polo keeps shape after repeated washes in Sri Lankan humidity.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Crew-neck T-shirts</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Crew tees work for backstage crews, runners, logistics teams and large volunteer groups. They are quicker to size, cheaper per unit at volume, and take large back prints well. Choose mid-weight cotton or cotton-rich blends — ultra-thin fashion tees wrinkle and go translucent after a few washes.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Logo methods that hold up</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><li><strong>Embroidery</strong> — best for polos and small chest logos; premium look for hotels and corporate events</li><li><strong>Screen print</strong> — strong for large back designs and single-colour event marks at high volume</li><li><strong>DTF / digital print</strong> — useful for multi-colour artwork and shorter runs</li></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>Approve a sample with your actual artwork before the full run. Event dates do not move for reprint delays.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Sizing for mixed crews</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Event teams often include temporary staff with unknown sizes. Order a wide size run — S through 2XL as a minimum — and keep a labelled spare box on site. Use the <a href="/size-guide/">Uniform.lk size guide</a> when collecting measurements in advance. For one-day events, slightly roomier fits beat tight fashion cuts.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Peak-season planning tips</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Tourism and festival weeks fill supplier calendars fast. Lock artwork and quantities at least 2–3 weeks before the event for embroidered polos; printed tees can sometimes turn faster but should not be left to the last weekend. Reuse core brand colours across events so leftover stock still works next month.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Quick order checklist</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><li>Decide polo vs tee by guest-facing vs back-of-house roles</li><li>Confirm print or embroidery method against artwork complexity</li><li>Build a size run with spares, not exact headcount only</li><li>Schedule sample approval before production</li><li>Plan collection or delivery to the venue, not only the office</li></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>Shop <a href="/product-category/t-shirts-polos/">T-shirts and polos</a> for team and event wear, or combine with <a href="/product-category/security-uniforms/">security uniforms</a> for stewarding crews. Volume pricing starts from 10+ pieces — <a href="/bulk-orders/">request a bulk quote</a> or call <a href="tel:+94777713314">+94 77 771 3314</a>.</p>
+<!-- /wp:paragraph -->`,
+  },
 ];
 
 async function ensureCategory(name) {
