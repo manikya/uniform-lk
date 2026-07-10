@@ -5,7 +5,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'UNIFORM_LK_VERSION', '1.7.3' );
+define( 'UNIFORM_LK_VERSION', '1.7.7' );
 define( 'UNIFORM_LK_BULK_MIN_QTY', 10 );
 define( 'UNIFORM_LK_SMALL_ORDER_MARKUP', 0.4 );
 

@@ -1125,17 +1125,8 @@
 		mo.observe(document.body, { childList: true, subtree: true });
 	}
 
-	function initCookieConsent() {
+	function initMarketingTracking() {
 		var config = window.uniformLkMarketing || {};
-		var storageKey = config.consentKey || 'uniform_lk_cookie_consent';
-		var banner = document.getElementById('ul-cookie-banner');
-		var existing = '';
-
-		try {
-			existing = window.localStorage.getItem(storageKey) || '';
-		} catch (e) {
-			existing = 'accepted';
-		}
 
 		function loadGa4() {
 			var ga4Id = config.ga4Id;
@@ -1151,6 +1142,7 @@
 
 			var script = document.createElement('script');
 			script.async = true;
+			script.setAttribute('data-no-optimize', '1');
 			script.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(ga4Id);
 			script.onload = function () {
 				window.gtag('js', new Date());
@@ -1159,63 +1151,8 @@
 			document.head.appendChild(script);
 		}
 
-		function activateDeferredScripts() {
-			document.querySelectorAll('script[data-ul-requires-consent][data-src]').forEach(function (node) {
-				var script = document.createElement('script');
-				script.async = true;
-				script.src = node.getAttribute('data-src');
-				document.head.appendChild(script);
-			});
-		}
-
-		function applyConsent(choice) {
-			try {
-				window.localStorage.setItem(storageKey, choice);
-			} catch (e) {
-				// Ignore storage failures.
-			}
-
-			if (banner) {
-				banner.hidden = true;
-			}
-
-			if (choice === 'accepted') {
-				loadGa4();
-				activateDeferredScripts();
-			}
-
-			document.dispatchEvent(new CustomEvent(config.consentEvent || 'uniform_lk_cookie_consent', {
-				detail: { choice: choice }
-			}));
-		}
-
-		if (existing === 'accepted') {
-			applyConsent('accepted');
-			return;
-		}
-
-		if (existing === 'essential') {
-			if (banner) {
-				banner.hidden = true;
-			}
-			return;
-		}
-
-		if (!banner) {
-			return;
-		}
-
-		banner.hidden = false;
-
-		banner.addEventListener('click', function (event) {
-			var button = event.target.closest('[data-ul-cookie-choice]');
-			if (!button) {
-				return;
-			}
-
-			applyConsent(button.getAttribute('data-ul-cookie-choice') || 'essential');
-		});
+		loadGa4();
 	}
 
-	initCookieConsent();
+	initMarketingTracking();
 })();

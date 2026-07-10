@@ -321,32 +321,8 @@ function uniform_lk_render_whatsapp_fab(): void {
 add_action( 'wp_footer', 'uniform_lk_render_whatsapp_fab', 15 );
 
 /**
- * Cookie consent banner markup.
- */
-function uniform_lk_render_cookie_banner(): void {
-	if ( is_admin() ) {
-		return;
-	}
-	?>
-	<div class="ul-cookie-banner" id="ul-cookie-banner" hidden role="dialog" aria-live="polite" aria-label="<?php esc_attr_e( 'Cookie consent', 'uniform-lk' ); ?>">
-		<div class="ul-cookie-banner__inner">
-			<p class="ul-cookie-banner__text">
-				<?php esc_html_e( 'We use cookies for analytics and ads to improve our store. You can accept all cookies or continue with essential cookies only.', 'uniform-lk' ); ?>
-				<a href="<?php echo esc_url( home_url( '/privacy-policy/' ) ); ?>"><?php esc_html_e( 'Privacy policy', 'uniform-lk' ); ?></a>
-			</p>
-			<div class="ul-cookie-banner__actions">
-				<button type="button" class="ul-btn ul-btn--ghost-dark ul-btn--sm" data-ul-cookie-choice="essential"><?php esc_html_e( 'Essential only', 'uniform-lk' ); ?></button>
-				<button type="button" class="ul-btn ul-btn--primary ul-btn--sm" data-ul-cookie-choice="accepted"><?php esc_html_e( 'Accept all', 'uniform-lk' ); ?></button>
-			</div>
-		</div>
-	</div>
-	<?php
-}
-
-add_action( 'wp_footer', 'uniform_lk_render_cookie_banner', 5 );
-
-/**
  * Pass tracking config to front-end script.
+ * Cookie consent banner is not used for Sri Lanka storefront visitors.
  */
 add_action(
 	'wp_enqueue_scripts',
@@ -355,9 +331,7 @@ add_action(
 			'uniform-lk-main',
 			'uniformLkMarketing',
 			array(
-				'ga4Id'        => uniform_lk_ga4_measurement_id(),
-				'consentKey'   => 'uniform_lk_cookie_consent',
-				'consentEvent' => 'uniform_lk_cookie_consent',
+				'ga4Id' => uniform_lk_ga4_measurement_id(),
 			)
 		);
 	},
@@ -506,36 +480,3 @@ function uniform_lk_product_image_alt( array $attr, WP_Post $attachment ): array
 }
 
 add_filter( 'wp_get_attachment_image_attributes', 'uniform_lk_product_image_alt', 20, 2 );
-
-/**
- * Delay third-party marketing scripts until cookie consent (Clarity / Meta plugin tags).
- *
- * @param string $tag    Script tag HTML.
- * @param string $handle Script handle.
- * @param string $src    Script source URL.
- */
-function uniform_lk_gate_marketing_script_tag( string $tag, string $handle, string $src ): string {
-	unset( $handle );
-
-	$needles = array( 'clarity.ms', 'connect.facebook.net', 'fbevents.js', 'google-analytics.com', 'googletagmanager.com' );
-	$match   = false;
-
-	foreach ( $needles as $needle ) {
-		if ( false !== strpos( $src, $needle ) ) {
-			$match = true;
-			break;
-		}
-	}
-
-	if ( ! $match ) {
-		return $tag;
-	}
-
-	if ( false !== strpos( $tag, 'data-ul-requires-consent' ) ) {
-		return $tag;
-	}
-
-	return str_replace( ' src=', ' data-ul-requires-consent="marketing" type="text/plain" data-src=', $tag );
-}
-
-add_filter( 'script_loader_tag', 'uniform_lk_gate_marketing_script_tag', 20, 3 );

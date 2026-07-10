@@ -60,18 +60,15 @@ Installed automatically on deploy:
 
 | Plugin | Purpose | WP Admin setup |
 |--------|---------|----------------|
-| **Microsoft Clarity** | Heatmaps, session recordings | **Settings → Clarity** — paste project ID from [clarity.microsoft.com](https://clarity.microsoft.com) |
 | **Meta for WooCommerce** | Facebook/Instagram Pixel, catalog sync, ads | **Marketing → Facebook** — connect Meta Business account + Pixel |
 | **Google for WooCommerce** | Merchant Center product feed, free listings, Google Ads | **Marketing → Google** — connect Google account + Merchant Center |
 
 ### One-time setup checklist
 
-1. **Microsoft Clarity** — create project for `uniform.lk`, copy ID into plugin settings.
-2. **Meta** — create/use [Meta Business Suite](https://business.facebook.com), add Pixel, connect catalog (WooCommerce syncs products automatically).
-3. **Google Merchant** — create [Merchant Center](https://merchants.google.com) account, verify domain, link in **Marketing → Google**. Ensure product titles, prices, GTIN/SKU, and images are complete.
-4. **Google Analytics 4** — optional but recommended; connect via Google for WooCommerce or [Site Kit](https://wordpress.org/plugins/google-site-kit/).
-5. **Cookie consent** — add a banner before tracking fires (e.g. Complianz or CookieYes) if you run EU/UK traffic or want best practice.
-6. **Zoho SMTP** — finish email: `ZOHO_SMTP_APP_PASSWORD=... bash scripts/setup-zoho-smtp.sh`
+1. **Meta** — create/use [Meta Business Suite](https://business.facebook.com), add Pixel, connect catalog (WooCommerce syncs products automatically).
+2. **Google Merchant** — create [Merchant Center](https://merchants.google.com) account, verify domain, link in **Marketing → Google**. Ensure product titles, prices, GTIN/SKU, and images are complete.
+3. **Google Analytics 4** — optional but recommended; connect via Google for WooCommerce or [Site Kit](https://wordpress.org/plugins/google-site-kit/).
+4. **Zoho SMTP** — finish email: `ZOHO_SMTP_APP_PASSWORD=... bash scripts/setup-zoho-smtp.sh`
 
 ## Other plugins worth adding (not auto-installed)
 
