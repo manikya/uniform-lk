@@ -1289,14 +1289,13 @@ header.wp-block-template-part {
 	width: auto;
 	height: auto;
 	object-fit: contain;
-	filter: grayscale(1);
-	opacity: 0.88;
-	transition: filter 0.2s ease, opacity 0.2s ease;
+	opacity: 1;
+	transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
 .ul-client-logos__item:hover img {
-	filter: grayscale(0);
 	opacity: 1;
+	transform: scale(1.03);
 }
 
 .ul-search {
