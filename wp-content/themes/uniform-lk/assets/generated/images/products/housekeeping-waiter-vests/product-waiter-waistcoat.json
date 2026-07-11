@@ -1,0 +1,12 @@
+{
+  "filename": "product-waiter-waistcoat.webp",
+  "provider": "google",
+  "model": "gemini-3.1-flash-image",
+  "prompt": "Bright ecommerce product photo of a black waiter waistcoat with satin back on an invisible mannequin, hospitality F&B uniform, light gray seamless studio background, soft daylight lighting, centered composition, sharp focus, catalog style, no logos, no readable text",
+  "ratio": "4:5",
+  "resolution": "2K",
+  "seed": null,
+  "width": 928,
+  "height": 1152,
+  "createdAt": "2026-07-11T04:21:39.244Z"
+}

@@ -11,11 +11,15 @@ import { PROFESSION_TAGS } from './profession-tags.mjs';
 
 requireEnv('WP_URL', 'WC_CONSUMER_KEY', 'WC_CONSUMER_SECRET');
 
-const ALL_SIZES = ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL', '4XL'];
+const ALL_SIZES = ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL', '4XL', '5XL'];
 
 const SIZE_RANGES = {
-  'XS-4XL': ALL_SIZES,
+  'XS-5XL': ALL_SIZES,
+  'XS-4XL': ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL', '4XL'],
+  'XS-3XL': ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL'],
   'XS-2XL': ['XS', 'S', 'M', 'L', 'XL', '2XL'],
+  'XS-XL': ['XS', 'S', 'M', 'L', 'XL'],
+  'XS-L': ['XS', 'S', 'M', 'L'],
   'S-4XL': ['S', 'M', 'L', 'XL', '2XL', '3XL', '4XL'],
   'M-4XL': ['M', 'L', 'XL', '2XL', '3XL', '4XL'],
   'SML': ['S', 'M', 'L'],
@@ -28,6 +32,7 @@ const COLOR_TERMS = [
   'Espresso Brown', 'Stone',
   'Black Check', 'Lilac', 'Sand', 'Surgical Green', 'Mint Green',
   'Blush Pink', 'Hi-Vis Orange', 'Khaki', 'Silver Gray',
+  'Grey', 'Light Grey', 'Blue', 'Green', 'Yellow', 'White / Navy',
 ];
 
 /** Per-SKU catalog config: sizes key, colors list. */
@@ -47,6 +52,8 @@ const PRODUCT_CONFIG = {
   'UNLK-HTL-006': { sizes: 'XS-4XL', colors: ['White', 'Sky Blue', 'Burgundy'] },
   'UNLK-HTL-007': { sizes: 'XS-4XL', colors: ['Black', 'Charcoal', 'Navy'] },
   'UNLK-HTL-008': { sizes: 'XS-2XL', colors: ['Teal', 'White', 'Sand'] },
+  'UNLK-HTL-011': { sizes: 'XS-3XL', colors: ['Black', 'Navy', 'Burgundy'] },
+  'UNLK-HTL-012': { sizes: 'S-4XL', colors: ['Navy', 'White', 'Light Grey'] },
   'UNLK-MED-001': { sizes: 'XS-4XL', colors: ['Teal', 'Navy', 'Burgundy', 'Ceil Blue'] },
   'UNLK-MED-002': { sizes: 'XS-4XL', colors: ['White'] },
   'UNLK-MED-003': { sizes: 'XS-4XL', colors: ['White', 'Ceil Blue', 'Teal'] },
@@ -71,9 +78,15 @@ const PRODUCT_CONFIG = {
   'UNLK-SEC-003': { sizes: 'S-4XL', colors: ['Navy', 'Black'] },
   'UNLK-SCH-001': { sizes: 'XS-2XL', colors: ['White'] },
   'UNLK-SCH-002': { sizes: 'XS-2XL', colors: ['Navy', 'White', 'Black'] },
+  'UNLK-SCH-003': { sizes: 'XS-XL', colors: ['Red', 'Blue', 'Green', 'Yellow'] },
+  'UNLK-SCH-004': { sizes: 'XS-L', colors: ['White / Navy'] },
+  'UNLK-SCH-005': { sizes: 'XS-L', colors: ['White / Navy'] },
+  'UNLK-SCH-006': { sizes: 'XS-XL', colors: ['Navy', 'Maroon', 'Green', 'Red'] },
+  'UNLK-SCH-007': { sizes: 'SML', colors: ['White', 'Navy', 'Grey'] },
   'UNLK-TSH-001': { sizes: 'XS-4XL', colors: ['Maroon', 'Navy', 'White', 'Red', 'Black'] },
   'UNLK-TSH-002': { sizes: 'XS-4XL', colors: ['Red', 'White', 'Navy', 'Black', 'Maroon'] },
   'UNLK-TSH-003': { sizes: 'XS-4XL', colors: ['White', 'Navy', 'Black', 'Maroon'] },
+  'UNLK-TSH-004': { sizes: 'XS-5XL', colors: ['White', 'Black', 'Navy', 'Grey', 'Maroon'] },
 };
 
 const CHUNK_SIZE = 50;

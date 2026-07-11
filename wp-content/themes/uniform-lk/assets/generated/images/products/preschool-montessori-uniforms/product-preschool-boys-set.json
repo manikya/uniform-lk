@@ -1,0 +1,12 @@
+{
+  "filename": "product-preschool-boys-set.webp",
+  "provider": "google",
+  "model": "gemini-3.1-flash-image",
+  "prompt": "Bright ecommerce product photo of a preschool boys uniform set: white short-sleeve shirt and navy blue shorts displayed neatly on a light gray seamless studio background, soft daylight lighting, centered composition, sharp focus, kids school catalog style, no logos, no readable text, no faces",
+  "ratio": "4:5",
+  "resolution": "2K",
+  "seed": null,
+  "width": 928,
+  "height": 1152,
+  "createdAt": "2026-07-11T04:16:14.203Z"
+}

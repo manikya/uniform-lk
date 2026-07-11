@@ -33,7 +33,7 @@
     {
       "name": "School Uniforms",
       "slug": "school-uniforms",
-      "description": "Comfortable, hard-wearing school and institutional uniforms in international sizes."
+      "description": "School, preschool and Montessori uniforms — shirts, frocks, PE kits and accessories in international sizes."
     },
     {
       "name": "T-Shirts & Polos",
@@ -319,6 +319,24 @@
       "slug": "school-trousers-skirts",
       "parent": "school-uniforms",
       "description": "School trousers and skirts in standard colours for bulk institutional orders."
+    },
+    {
+      "name": "Preschool & Montessori",
+      "slug": "preschool-montessori-uniforms",
+      "parent": "school-uniforms",
+      "description": "Soft, durable preschool and Montessori uniforms — frocks, shirt-and-shorts sets sized for early years."
+    },
+    {
+      "name": "School PE & Sports",
+      "slug": "school-pe-sports",
+      "parent": "school-uniforms",
+      "description": "PE kits, house-colour sports tees and activewear for school sports days and weekly games."
+    },
+    {
+      "name": "School Accessories",
+      "slug": "school-accessories",
+      "parent": "school-uniforms",
+      "description": "School socks, belts and finishing accessories for complete uniform kits."
     },
     {
       "name": "Polo T-Shirts",
@@ -2024,6 +2042,327 @@
       "professions": [
         "Office Staff",
         "Event Crew"
+      ]
+    },
+    {
+      "name": "TeamWear Classic Round Neck Tee",
+      "slug": "teamwear-classic-round-neck-tee",
+      "sku": "UNLK-TSH-004",
+      "category": "T-Shirts & Polos",
+      "subcategory": "round-neck-t-shirts",
+      "extra_categories": [
+        "New Arrivals"
+      ],
+      "regular_price": "1850",
+      "sale_price": null,
+      "stock_quantity": 500,
+      "tags": [
+        "round neck t-shirt",
+        "crew neck",
+        "promotional tee",
+        "bulk t-shirt",
+        "staff t-shirt"
+      ],
+      "short_description": "A plain 190gsm half-sleeve crew-neck tee in core colours — the blank every print shop and HR team needs in stock.",
+      "description": "The TeamWear Classic Round Neck Tee is built for bulk branding: 190gsm ring-spun cotton/poly blend, smooth print face, taped shoulder seams and a ribbed crew neck that holds shape after repeated washes in Sri Lankan humidity.\n\nStock colours cover the colours teams actually reorder — white, black, navy, grey and maroon. Sizes XS–5XL.\n\nScreen print, DTF and embroidery ready from 20 pieces. Ideal for staff kits, events and giveaways. Islandwide delivery across Sri Lanka.",
+      "image": "product-classic-round-neck-tee",
+      "image_prompt": "Bright ecommerce product photo of a plain navy blue half-sleeve round-neck cotton t-shirt on an invisible mannequin, clean crew neck, light gray seamless studio background, soft daylight lighting, centered composition, sharp focus, catalog style, no logos, no readable text",
+      "colors": [
+        "White",
+        "Black",
+        "Navy",
+        "Grey",
+        "Maroon"
+      ],
+      "professions": [
+        "Event Crew",
+        "Office Staff"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL",
+        "4XL",
+        "5XL"
+      ]
+    },
+    {
+      "name": "Scholar House Colour Kids Tee",
+      "slug": "scholar-house-colour-kids-tee",
+      "sku": "UNLK-SCH-003",
+      "category": "School Uniforms",
+      "subcategory": "school-pe-sports",
+      "extra_subcategories": [
+        "round-neck-t-shirts"
+      ],
+      "extra_categories": [
+        "New Arrivals"
+      ],
+      "regular_price": "1450",
+      "sale_price": null,
+      "stock_quantity": 400,
+      "tags": [
+        "school house t-shirt",
+        "kids t-shirt",
+        "house colour",
+        "pe t-shirt",
+        "montessori"
+      ],
+      "short_description": "Youth round-neck tees in classic house colours — red, blue, green and yellow for sports days and weekly PE.",
+      "description": "The Scholar House Colour Kids Tee gives every house a clear colour without custom dyeing delays: soft 180gsm cotton-rich fabric, kid-friendly crew neck and durable seams for playground wear.\n\nAvailable in red, blue, green and yellow house colours. Youth sizes covering roughly ages 4–14.\n\nSchool crest or house name print available on bulk orders. Pair with the Scholar PE Kit for a full sports uniform. Islandwide delivery across Sri Lanka.",
+      "image": "product-kids-house-tee",
+      "image_prompt": "Bright ecommerce product photo of a plain red kids round-neck t-shirt on a small invisible mannequin, soft cotton fabric, light gray seamless studio background, soft daylight lighting, centered composition, sharp focus, school sports catalog style, no logos, no readable text",
+      "colors": [
+        "Red",
+        "Blue",
+        "Green",
+        "Yellow"
+      ],
+      "professions": [
+        "Teacher & Student"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ]
+    },
+    {
+      "name": "LittleScholar Boys Preschool Set",
+      "slug": "littlescholar-boys-preschool-set",
+      "sku": "UNLK-SCH-004",
+      "category": "School Uniforms",
+      "subcategory": "preschool-montessori-uniforms",
+      "extra_categories": [
+        "New Arrivals"
+      ],
+      "regular_price": "3950",
+      "sale_price": null,
+      "stock_quantity": 180,
+      "tags": [
+        "preschool uniform",
+        "montessori uniform",
+        "kindergarten",
+        "boys school set",
+        "nursery uniform"
+      ],
+      "short_description": "A soft white shirt and navy shorts set sized for preschool and Montessori boys — easy washes, easy movement.",
+      "description": "The LittleScholar Boys Preschool Set is made for early years: a soft easy-care white short-sleeve shirt paired with comfortable navy shorts with an elastic waist for independent dressing.\n\nFabric is gentle on skin yet tough enough for daily nursery laundry cycles. Sized for preschool and kindergarten (approx. ages 2–6).\n\nSchool badge embroidery available. Bulk packs for Montessori and preschool centres welcome. Islandwide delivery across Sri Lanka.",
+      "image": "product-preschool-boys-set",
+      "image_prompt": "Bright ecommerce product photo of a preschool boys uniform set: white short-sleeve shirt and navy blue shorts displayed neatly on a light gray seamless studio background, soft daylight lighting, centered composition, sharp focus, kids school catalog style, no logos, no readable text, no faces",
+      "colors": [
+        "White / Navy"
+      ],
+      "professions": [
+        "Teacher & Student"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L"
+      ]
+    },
+    {
+      "name": "LittleScholar Girls Preschool Frock",
+      "slug": "littlescholar-girls-preschool-frock",
+      "sku": "UNLK-SCH-005",
+      "category": "School Uniforms",
+      "subcategory": "preschool-montessori-uniforms",
+      "extra_categories": [
+        "New Arrivals"
+      ],
+      "regular_price": "3750",
+      "sale_price": null,
+      "stock_quantity": 180,
+      "tags": [
+        "preschool frock",
+        "montessori uniform",
+        "kindergarten",
+        "girls school frock",
+        "nursery uniform"
+      ],
+      "short_description": "A classic white-and-navy preschool frock with easy movement for Montessori and kindergarten girls.",
+      "description": "The LittleScholar Girls Preschool Frock follows the familiar Sri Lankan early-years look: a soft white bodice with a navy skirt panel, comfortable fit for play-based learning and easy care for parents.\n\nPoly-cotton blend that washes well and resists playground stains better than thin fashion fabrics. Sized for preschool and kindergarten (approx. ages 2–6).\n\nBadge embroidery and bulk preschool orders available. Islandwide delivery across Sri Lanka.",
+      "image": "product-preschool-girls-frock",
+      "image_prompt": "Bright ecommerce product photo of a preschool girls school frock with white bodice and navy skirt on an invisible child mannequin, neat collar, light gray seamless studio background, soft daylight lighting, centered composition, sharp focus, kids school catalog style, no logos, no readable text",
+      "colors": [
+        "White / Navy"
+      ],
+      "professions": [
+        "Teacher & Student"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L"
+      ]
+    },
+    {
+      "name": "Scholar PE Kit Set",
+      "slug": "scholar-pe-kit-set",
+      "sku": "UNLK-SCH-006",
+      "category": "School Uniforms",
+      "subcategory": "school-pe-sports",
+      "extra_categories": [
+        "New Arrivals"
+      ],
+      "regular_price": "3450",
+      "sale_price": null,
+      "stock_quantity": 220,
+      "tags": [
+        "pe kit",
+        "school sports",
+        "sports uniform",
+        "pe t-shirt",
+        "school shorts"
+      ],
+      "short_description": "A breathable PE T-shirt and shorts set for weekly games, sports meets and house competitions.",
+      "description": "The Scholar PE Kit Set keeps students cool on Sri Lankan sports fields: a moisture-managing round-neck tee paired with elastic-waist sports shorts in matching school colours.\n\nBuilt for weekly PE and term sports meets — quick-dry fabric, reinforced seams and colourfast dyes. Youth and junior sizes.\n\nHouse-colour variants and school crest print available on bulk orders. Islandwide delivery across Sri Lanka.",
+      "image": "product-school-pe-kit",
+      "image_prompt": "Bright ecommerce product photo of a school PE kit: navy sports t-shirt and matching navy shorts laid neatly on a light gray seamless studio background, soft daylight lighting, centered composition, sharp focus, school sports catalog style, no logos, no readable text",
+      "colors": [
+        "Navy",
+        "Maroon",
+        "Green",
+        "Red"
+      ],
+      "professions": [
+        "Teacher & Student"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ]
+    },
+    {
+      "name": "Scholar School Socks 3-Pack",
+      "slug": "scholar-school-socks-3-pack",
+      "sku": "UNLK-SCH-007",
+      "category": "School Uniforms",
+      "subcategory": "school-accessories",
+      "regular_price": "950",
+      "sale_price": null,
+      "stock_quantity": 600,
+      "tags": [
+        "school socks",
+        "school accessories",
+        "uniform socks",
+        "kids socks"
+      ],
+      "short_description": "A 3-pack of hard-wearing white school socks — the finishing piece every uniform kit needs.",
+      "description": "The Scholar School Socks 3-Pack covers a school week without constant laundry panic: soft cotton-rich yarn, reinforced heel and toe, and a secure cuff that stays up in sandals or shoes.\n\nWhite as standard; navy and grey available for PE or house kits. Kids and youth sizes.\n\nAdd to any school bulk order for a complete kit. Islandwide delivery across Sri Lanka.",
+      "image": "product-school-socks",
+      "image_prompt": "Bright ecommerce product photo of a neat stack of three pairs of white school socks on a light gray seamless studio background, soft daylight lighting, centered composition, sharp focus, catalog style, no logos, no readable text",
+      "colors": [
+        "White",
+        "Navy",
+        "Grey"
+      ],
+      "professions": [
+        "Teacher & Student"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ]
+    },
+    {
+      "name": "Lagoon Waiter Waistcoat",
+      "slug": "lagoon-waiter-waistcoat",
+      "sku": "UNLK-HTL-011",
+      "category": "Hotel & Hospitality",
+      "subcategory": "housekeeping-waiter-vests",
+      "extra_categories": [
+        "New Arrivals"
+      ],
+      "regular_price": "4250",
+      "sale_price": null,
+      "stock_quantity": 120,
+      "tags": [
+        "waiter waistcoat",
+        "waiter vest",
+        "f&b uniform",
+        "restaurant uniform",
+        "hospitality"
+      ],
+      "short_description": "A sharp standalone waiter waistcoat for F&B floor teams — structured front, breathable back, tropical-ready.",
+      "description": "The Lagoon Waiter Waistcoat is the classic F&B layer without a full vest-set commitment: structured suiting front, satin or mesh back for Sri Lankan service floors, and an adjustable strap for a clean fit across shifts.\n\nBlack, navy and burgundy stock colours. Pair with Lagoon Service Shirt and Trousers for a complete restaurant look.\n\nChest embroidery available. Bulk pricing for restaurant and hotel F&B teams. Islandwide delivery across Sri Lanka.",
+      "image": "product-waiter-waistcoat",
+      "image_prompt": "Bright ecommerce product photo of a black waiter waistcoat with satin back on an invisible mannequin, hospitality F&B uniform, light gray seamless studio background, soft daylight lighting, centered composition, sharp focus, catalog style, no logos, no readable text",
+      "colors": [
+        "Black",
+        "Navy",
+        "Burgundy"
+      ],
+      "professions": [
+        "Waiter",
+        "Front Office"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL"
+      ]
+    },
+    {
+      "name": "Metro Driver Shirt",
+      "slug": "metro-driver-shirt",
+      "sku": "UNLK-HTL-012",
+      "category": "Hotel & Hospitality",
+      "subcategory": "housekeeping-waiter-shirts",
+      "extra_subcategories": [
+        "corporate-shirts"
+      ],
+      "extra_categories": [
+        "New Arrivals"
+      ],
+      "regular_price": "3650",
+      "sale_price": null,
+      "stock_quantity": 140,
+      "tags": [
+        "driver uniform",
+        "chauffeur shirt",
+        "fleet uniform",
+        "hotel driver",
+        "corporate driver"
+      ],
+      "short_description": "A durable short-sleeve driver shirt for hotel fleets, corporate cars and chauffeur teams — neat, cool and logo-ready.",
+      "description": "The Metro Driver Shirt is cut for long days behind the wheel: breathable poly-cotton, reinforced seams, chest pocket for pens or a phone, and a collar that stays presentable after AC-to-sun transitions.\n\nNavy, white and light grey stock colours. Epaulette option on request for hotel fleets.\n\nCompany embroidery from 20 pieces. Ideal for hotels, corporates and transport operators. Islandwide delivery across Sri Lanka.",
+      "image": "product-driver-shirt",
+      "image_prompt": "Bright ecommerce product photo of a navy short-sleeve chauffeur driver uniform shirt with collar and chest pocket on an invisible mannequin, light gray seamless studio background, soft daylight lighting, centered composition, sharp focus, catalog style, no logos, no readable text",
+      "colors": [
+        "Navy",
+        "White",
+        "Light Grey"
+      ],
+      "professions": [
+        "Front Office",
+        "Office Staff"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL",
+        "4XL"
       ]
     }
   ]

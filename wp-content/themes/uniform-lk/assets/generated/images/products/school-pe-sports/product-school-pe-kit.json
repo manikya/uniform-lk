@@ -1,0 +1,12 @@
+{
+  "filename": "product-school-pe-kit.webp",
+  "provider": "google",
+  "model": "gemini-3.1-flash-image",
+  "prompt": "Bright ecommerce product photo of a school PE kit: navy sports t-shirt and matching navy shorts laid neatly on a light gray seamless studio background, soft daylight lighting, centered composition, sharp focus, school sports catalog style, no logos, no readable text",
+  "ratio": "4:5",
+  "resolution": "2K",
+  "seed": null,
+  "width": 928,
+  "height": 1152,
+  "createdAt": "2026-07-11T04:18:54.777Z"
+}
