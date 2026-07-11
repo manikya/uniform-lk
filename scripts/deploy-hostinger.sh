@@ -139,6 +139,12 @@ if [[ "${RUN_SEED}" == "1" ]]; then
   WP_APP_PASSWORD="${APP_PASS}" \
     node "${ROOT}/scripts/create-blog-posts.mjs" || echo "  ! create-blog-posts failed"
 
+  echo "==> Seeding keyword research blog posts"
+  WP_URL="${DOMAIN}" \
+  WP_USERNAME="${WP_USER}" \
+  WP_APP_PASSWORD="${APP_PASS}" \
+    node "${ROOT}/scripts/create-keyword-blog-posts.mjs" || echo "  ! create-keyword-blog-posts failed"
+
   run_wc_script() {
     local label="$1"
     local script="$2"

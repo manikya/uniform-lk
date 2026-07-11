@@ -1,0 +1,12 @@
+{
+  "filename": "blog-hotel-uniforms-by-role.webp",
+  "provider": "google",
+  "model": "gemini-3.1-flash-image",
+  "prompt": "Wide bright hospitality photo showing three South Asian hotel staff roles in one composition: front desk attendant in a teal waistcoat, housekeeping attendant in a practical light tunic, and a chef in whites slightly behind, luxury tropical hotel corridor, warm natural light, professional role-based uniform catalog mood, no logos, no readable text. bright clean commercial photography, soft natural daylight, premium professional atmosphere, Sri Lankan context, photorealistic, no logos, no readable text, no watermarks, no brand marks",
+  "ratio": "16:9",
+  "resolution": "2K",
+  "seed": 1106,
+  "width": 1376,
+  "height": 768,
+  "createdAt": "2026-07-11T03:15:50.823Z"
+}

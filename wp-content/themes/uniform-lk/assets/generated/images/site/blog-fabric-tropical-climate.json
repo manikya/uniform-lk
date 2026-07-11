@@ -1,0 +1,12 @@
+{
+  "filename": "blog-fabric-tropical-climate.webp",
+  "provider": "google",
+  "model": "gemini-3.1-flash-image",
+  "prompt": "Wide editorial close-up of breathable poly-cotton uniform fabric samples in soft sky blue, white and light khaki draped over a cutting table, with a South Asian tailor’s hands checking weave texture, bright tropical daylight through a workshop window, shallow depth of field, textile quality mood for a climate fabric guide, no logos, no readable text. bright clean commercial photography, soft natural daylight, premium professional atmosphere, Sri Lankan context, photorealistic, no logos, no readable text, no watermarks, no brand marks",
+  "ratio": "16:9",
+  "resolution": "2K",
+  "seed": 1104,
+  "width": 1376,
+  "height": 768,
+  "createdAt": "2026-07-11T03:10:19.601Z"
+}

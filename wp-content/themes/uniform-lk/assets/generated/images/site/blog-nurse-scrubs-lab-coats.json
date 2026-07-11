@@ -1,0 +1,12 @@
+{
+  "filename": "blog-nurse-scrubs-lab-coats.webp",
+  "provider": "google",
+  "model": "gemini-3.1-flash-image",
+  "prompt": "Wide clean healthcare photo of a South Asian nurse in teal scrubs and a clinician in a white lab coat walking a bright modern hospital corridor, soft daylight, calm professional medical atmosphere, shallow depth of field, healthcare uniform buying guide style, no logos, no readable text. bright clean commercial photography, soft natural daylight, premium professional atmosphere, Sri Lankan context, photorealistic, no logos, no readable text, no watermarks, no brand marks",
+  "ratio": "16:9",
+  "resolution": "2K",
+  "seed": 1117,
+  "width": 1376,
+  "height": 768,
+  "createdAt": "2026-07-11T03:27:00.765Z"
+}

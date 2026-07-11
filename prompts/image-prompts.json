@@ -98,6 +98,48 @@
       "resolution": "2K",
       "seed": 1103,
       "prompt": "Wide bright commercial photo of a diverse South Asian event crew wearing matching navy and maroon pique polo shirts coordinating at an outdoor hotel event setup, soft daylight, energetic professional atmosphere, neatly pressed polos, shallow depth of field, promotional apparel catalog style, no logos, no readable text"
+    },
+    {
+      "name": "blog-fabric-tropical-climate",
+      "ratio": "16:9",
+      "resolution": "2K",
+      "seed": 1104,
+      "prompt": "Wide editorial close-up of breathable poly-cotton uniform fabric samples in soft sky blue, white and light khaki draped over a cutting table, with a South Asian tailor’s hands checking weave texture, bright tropical daylight through a workshop window, shallow depth of field, textile quality mood for a climate fabric guide, no logos, no readable text"
+    },
+    {
+      "name": "blog-custom-uniform-cost",
+      "ratio": "16:9",
+      "resolution": "2K",
+      "seed": 1105,
+      "prompt": "Wide commercial photo of neatly folded custom staff polo shirts and dress shirts stacked beside an embroidery hoop with thread spools in navy and teal, South Asian workshop table, soft daylight, premium bulk-order and branding atmosphere, shallow depth of field, no logos, no readable text, no price tags"
+    },
+    {
+      "name": "blog-hotel-uniforms-by-role",
+      "ratio": "16:9",
+      "resolution": "2K",
+      "seed": 1106,
+      "prompt": "Wide bright hospitality photo showing three South Asian hotel staff roles in one composition: front desk attendant in a teal waistcoat, housekeeping attendant in a practical light tunic, and a chef in whites slightly behind, luxury tropical hotel corridor, warm natural light, professional role-based uniform catalog mood, no logos, no readable text"
+    },
+    {
+      "name": "blog-nurse-scrubs-lab-coats",
+      "ratio": "16:9",
+      "resolution": "2K",
+      "seed": 1107,
+      "prompt": "Wide clean healthcare photo of a South Asian nurse in teal scrubs and a clinician in a white lab coat walking a bright modern hospital corridor, soft daylight, calm professional medical atmosphere, shallow depth of field, healthcare uniform buying guide style, no logos, no readable text"
+    },
+    {
+      "name": "blog-school-uniform-ordering",
+      "ratio": "16:9",
+      "resolution": "2K",
+      "seed": 1108,
+      "prompt": "Wide cheerful photo of neatly pressed white school shirts and navy trousers folded on a wooden table with a soft measuring tape nearby, bright Sri Lankan morning light, clean classroom-adjacent background softly blurred, school uniform ordering and price guide mood, no logos, no readable text, no faces"
+    },
+    {
+      "name": "blog-el-nino-heat-uniforms",
+      "ratio": "16:9",
+      "resolution": "2K",
+      "seed": 1109,
+      "prompt": "Wide editorial photo of a South Asian outdoor security officer and a delivery staff member in light-coloured breathable duty shirts standing in strong tropical sun near a building entrance with sparse shade, hot dry afternoon light, heat-aware workwear mood, professional and protective atmosphere, no logos, no readable text"
     }
   ]
 }

@@ -1,0 +1,12 @@
+{
+  "filename": "blog-custom-uniform-cost.webp",
+  "provider": "google",
+  "model": "gemini-3.1-flash-image",
+  "prompt": "Wide commercial photo of neatly folded custom staff polo shirts and dress shirts stacked beside an embroidery hoop with thread spools in navy and teal, South Asian workshop table, soft daylight, premium bulk-order and branding atmosphere, shallow depth of field, no logos, no readable text, no price tags. bright clean commercial photography, soft natural daylight, premium professional atmosphere, Sri Lankan context, photorealistic, no logos, no readable text, no watermarks, no brand marks",
+  "ratio": "16:9",
+  "resolution": "2K",
+  "seed": 1105,
+  "width": 1376,
+  "height": 768,
+  "createdAt": "2026-07-11T03:13:04.625Z"
+}

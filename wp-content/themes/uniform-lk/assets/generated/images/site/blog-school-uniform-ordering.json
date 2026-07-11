@@ -1,0 +1,12 @@
+{
+  "filename": "blog-school-uniform-ordering.webp",
+  "provider": "google",
+  "model": "gemini-3.1-flash-image",
+  "prompt": "Wide cheerful photo of neatly pressed white school shirts and navy trousers folded on a wooden table with a soft measuring tape nearby, bright Sri Lankan morning light, clean classroom-adjacent background softly blurred, school uniform ordering mood, absolutely no price tags, no paper labels, no readable text, no logos, no faces",
+  "ratio": "16:9",
+  "resolution": "2K",
+  "seed": 1128,
+  "width": 1376,
+  "height": 768,
+  "createdAt": "2026-07-11T03:30:52.336Z"
+}
