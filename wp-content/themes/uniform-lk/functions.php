@@ -5,7 +5,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'UNIFORM_LK_VERSION', '1.7.7' );
+define( 'UNIFORM_LK_VERSION', '1.7.8' );
 define( 'UNIFORM_LK_BULK_MIN_QTY', 10 );
 define( 'UNIFORM_LK_SMALL_ORDER_MARKUP', 0.4 );
 
@@ -996,7 +996,7 @@ function uniform_lk_document_title_parts( array $parts ): array {
 	unset( $parts['tagline'] );
 
 	if ( is_front_page() ) {
-		$parts['title'] = __( 'Professional Uniforms Manufacturer Sri Lanka', 'uniform-lk' );
+		$parts['title'] = __( 'Uniforms Sri Lanka | Professional Manufacturer & Supplier', 'uniform-lk' );
 	} elseif ( function_exists( 'is_shop' ) && is_shop() ) {
 		$parts['title'] = __( 'Buy Uniforms Online Sri Lanka', 'uniform-lk' );
 	} elseif ( is_home() && ! is_front_page() ) {
@@ -1179,7 +1179,7 @@ function uniform_lk_meta_description(): string {
 	$description = '';
 
 	if ( is_front_page() ) {
-		$description = __( 'Shop corporate, hotel, healthcare and industrial uniforms made in Sri Lanka. Bulk pricing, custom embroidery, free islandwide delivery. Request a quote today.', 'uniform-lk' );
+		$description = __( 'Uniforms Sri Lanka — shop corporate, hotel, healthcare and industrial uniforms from a local manufacturer. Bulk pricing, custom embroidery, free islandwide delivery.', 'uniform-lk' );
 	} elseif ( is_home() && ! is_front_page() ) {
 		$description = __( 'Uniform industry guides, sizing tips, fabric advice and bulk ordering insights for Sri Lankan businesses from Uniform.lk.', 'uniform-lk' );
 	} elseif ( is_singular() ) {

@@ -853,6 +853,53 @@ const POSTS = [
 <p>Shop <a href="/product-category/t-shirts-polos/">T-shirts and polos</a> for team and event wear, or combine with <a href="/product-category/security-uniforms/">security uniforms</a> for stewarding crews. Volume pricing starts from 10+ pieces — <a href="/bulk-orders/">request a bulk quote</a> or call <a href="tel:+94777713314">+94 77 771 3314</a>.</p>
 <!-- /wp:paragraph -->`,
   },
+  {
+    slug: 'uniform-suppliers-sri-lanka',
+    title: 'Uniform Suppliers in Sri Lanka: How to Choose the Right Partner',
+    excerpt:
+      'Comparing uniform suppliers in Sri Lanka? What HR and procurement teams should check for quality, lead times, embroidery, bulk pricing and islandwide delivery.',
+    image: 'category-corporate',
+    imageAlt: 'Professional uniform supplier team fitting corporate staff in Sri Lanka',
+    content: `<!-- wp:paragraph -->
+<p>Searching for uniform suppliers in Sri Lanka — or comparing names you already know — usually comes down to the same questions: Will the garments last through tropical laundry cycles? Can they embroider our logo cleanly? How fast can they deliver to Colombo and outstation branches?</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">What to look for in a Sri Lankan uniform supplier</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><li><strong>Local manufacturing</strong> — faster sampling, easier reorders, and fabrics chosen for Sri Lankan heat and humidity</li><li><strong>Industry range</strong> — corporate, hotel, healthcare, industrial, security, school and spa kits under one supplier</li><li><strong>Size consistency</strong> — international size charts and spare stock for new hires</li><li><strong>Branding capability</strong> — embroidery and print with artwork approval before bulk production</li><li><strong>Clear bulk pricing</strong> — transparent LKR rates from 10+ pieces, not vague “call for price” only</li></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Manufacturer vs trader</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Some suppliers resell imported stock; others cut and sew locally. A manufacturer can usually adjust GSM, colour and fit, hold size runs for reorders, and fix quality issues without waiting on overseas inventory. Uniform.lk manufactures in Sri Lanka for teams that need that control.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Questions to ask before you order</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><li>Can we approve a sample with our logo before full production?</li><li>What is the lead time after artwork sign-off?</li><li>Do you deliver islandwide, and is delivery included?</li><li>How do you handle size exchanges and reorders six months later?</li><li>Which fabrics do you recommend for air-conditioned offices vs outdoor posts?</li></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Why teams choose Uniform.lk</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>We supply corporate shirts, hospitality wear, healthcare scrubs, industrial workwear, security uniforms and more — with custom embroidery, bulk discounts and free islandwide delivery. Start with the <a href="/shop/">online catalogue</a>, read the <a href="/size-guide/">size guide</a>, or request a <a href="/bulk-orders/">corporate quote</a>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Talk to our team on <a href="tel:+94777713314">+94 77 771 3314</a> or WhatsApp — mention your industry and headcount for a faster recommendation.</p>
+<!-- /wp:paragraph -->`,
+  },
 ];
 
 async function ensureCategory(name) {

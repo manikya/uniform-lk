@@ -566,6 +566,76 @@ const PAGES = [
     content: '',
   },
   {
+    slug: 'uniform-rentals',
+    title: 'Uniform Rentals vs Buying in Sri Lanka',
+    content: `<!-- wp:paragraph -->
+<p>Searching for uniform rentals in Sri Lanka usually means you need staff clothing quickly, want to control cost, or are comparing rental programmes with buying your own stock. Uniform.lk manufactures and sells professional uniforms — we do not operate a rental fleet — but for most Sri Lankan teams, <strong>buying is the clearer long-term choice</strong>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">When rental seems attractive</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Rental can look useful for short events, temporary contractors, or one-off launches. You avoid holding inventory and someone else handles laundry. The trade-off is ongoing fees, less control over branding quality, and garments that may not match your brand standards week after week.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Why most businesses buy instead</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><li><strong>Brand ownership</strong> — your logo, colours and fit stay consistent across branches</li><li><strong>Lower lifetime cost</strong> — after a few months, owned uniforms usually cost less than recurring rental</li><li><strong>Tax treatment</strong> — company-provided workwear is typically easier to classify as a business expense than open-ended rental fees</li><li><strong>Spare stock</strong> — keep sizes on hand for new hires without waiting on a rental cycle</li></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">A practical alternative to rental</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>If you need speed without a rental contract, order a starter size run from Uniform.lk, embroider your logo, and keep 10% spare stock in your top sizes. Bulk pricing starts from 10+ pieces per style, with free islandwide delivery across Sri Lanka.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Explore the <a href="/shop/">full uniform catalogue</a>, request a <a href="/bulk-orders/">bulk quote</a>, or call <a href="tel:+94777713314">+94 77 771 3314</a>.</p>
+<!-- /wp:paragraph -->`,
+  },
+  {
+    slug: 'uniform-laundry-care',
+    title: 'Uniform Laundry & Care Guide for Sri Lankan Teams',
+    content: `<!-- wp:paragraph -->
+<p>Uniforms only look professional if they survive Sri Lanka’s heat, humidity and frequent washing. Whether you launder in-house or use a commercial laundry, the right fabric choice and wash routine keep colours sharp and seams intact for longer.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Wash temperatures by garment type</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><li><strong>Corporate shirts and polos</strong> — warm wash (30–40°C), mild detergent, hang dry where possible</li><li><strong>Healthcare scrubs</strong> — hotter institutional washes are common; choose colourfast poly-cotton blends</li><li><strong>Chef coats and aprons</strong> — pretreat oil stains; avoid over-drying which hardens fabrics</li><li><strong>Industrial coveralls</strong> — heavy soil needs stronger cycles; reinforce knees and zips at purchase</li></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Embroidery and logo care</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Turn garments inside out before washing when possible. Avoid harsh bleach on embroidered areas. Matching thread to fabric at production time reduces puckering after repeated laundry cycles.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Replacement planning</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>High-rotation roles (housekeeping, kitchen, ward staff) often need replacement every 12–18 months. Buying slightly better fabric upfront usually costs less than replacing thin garments twice a year.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Need uniforms built for frequent washing? Browse <a href="/shop/">shop uniforms</a> or read our <a href="/corporate-uniform-fabrics-gsm-blends-sri-lanka/">fabric GSM guide</a>. For team orders, use the <a href="/bulk-orders/">bulk orders page</a>.</p>
+<!-- /wp:paragraph -->`,
+  },
+  {
     slug: 'home',
     title: 'Home',
     content: '',
